@@ -24,6 +24,7 @@
 
 :root {
   --rpi-red: #d6001c;
+  --control-radius: 2px;
   --rcos-red: #d52129;
   --rpi-white: #ffffff;
   --rpi-black: #000000;
@@ -652,7 +653,7 @@ img {
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    border-radius: 50%;
+    border-radius: var(--control-radius);
     color: inherit;
     background: transparent;
     border: 1px solid var(--launcher-hairline);

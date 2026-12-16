@@ -8,12 +8,52 @@
     return { visible, top: Math.max(0, boundary - sidebarTop - 24),
       availableHeight: Math.max(0, boundary - scrollerTop) };
   }
+  function readingState({ scrollHeight, clientHeight, scrollTop }) {
+    const range = scrollHeight - clientHeight;
+    if (!clientHeight || range <= 1) return null;
+    const top = Math.min(range, Math.max(0, scrollTop));
+    return {
+      above: top < 1 ? 0 : top,
+      below: range - top < 1 ? 0 : range - top,
+      length: clientHeight / scrollHeight,
+      position: top / range
+    };
+  }
+
+  function watchReading(content) {
+    const reader = content?.parentElement;
+    if (!reader) return;
+    // This text scrolls independently of the parameter list. System scrollbars
+    // with a reserved gutter already show position; overlay scrollbars vanish.
+    const update = () => {
+      const state = readingState(content);
+      reader.toggleAttribute('data-overflow', !!state);
+      reader.toggleAttribute('data-meter', !!state && content.clientWidth === content.offsetWidth);
+      if (!state) return;
+      reader.style.setProperty('--read-above', state.above + 'px');
+      reader.style.setProperty('--read-below', state.below + 'px');
+      reader.style.setProperty('--read-length', state.length * 100 + '%');
+      reader.style.setProperty('--read-position', state.position * 100 + '%');
+    };
+    if (typeof scope.ResizeObserver === 'function') {
+      const observer = new scope.ResizeObserver(update);
+      observer.observe(content);
+      for (const block of content.children) observer.observe(block);
+    } else {
+      scope.addEventListener('resize', update, { passive: true });
+    }
+    content.addEventListener('scroll', update, { passive: true });
+    reader.closest('details').addEventListener('toggle', update);
+    update();
+  }
+
   function init(documentRef = document) {
     const sidebar = documentRef.getElementById('app-sidebar');
     const scroller = documentRef.getElementById('sidebar-scroll');
     const content = scroller?.querySelector('.sidebar-content');
     const footer = sidebar?.querySelector('.sidebar-footer');
     if (!sidebar || !scroller || !content || !footer || sidebar.querySelector('[data-scroll-cue]')) return;
+    watchReading(documentRef.getElementById('bar-information-content'));
     const cue = documentRef.createElement('span');
     cue.className = 'sidebar_scroll-cue';
     cue.dataset.scrollCue = '';
@@ -52,7 +92,7 @@
     documentRef.fonts?.ready.then(schedule);
     schedule();
   }
-  const api = { measure, init };
+  const api = { measure, readingState, init };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   scope.SidebarScrollCue = api;
   if (typeof document !== 'undefined') {

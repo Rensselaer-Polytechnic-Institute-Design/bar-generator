@@ -1,4 +1,19 @@
-const { measure } = require('../js/utils/sidebarScrollCue');
+const { measure, readingState } = require('../js/utils/sidebarScrollCue');
+
+test('About only cues hidden text, excluding closed and fitting descriptions', () => {
+  const content = { scrollHeight: 100, clientHeight: 0, scrollTop: 0 };
+  expect(readingState(content)).toBeNull();
+  expect(readingState({ ...content, clientHeight: 100 })).toBeNull();
+  expect(readingState({ ...content, clientHeight: 150 })).toBeNull();
+});
+test('About fades follow reading progress and clamp overscroll at both ends', () => {
+  const at = scrollTop => readingState({ scrollHeight: 400, clientHeight: 100, scrollTop });
+  expect(at(-20)).toEqual({ above: 0, below: 300, length: 0.25, position: 0 });
+  expect(at(150)).toEqual({ above: 150, below: 150, length: 0.25, position: 0.5 });
+  expect(at(320)).toEqual({ above: 300, below: 0, length: 0.25, position: 1 });
+  expect(at(299.8).below).toBe(0);
+});
+
 const base = { scrollHeight: 1000, clientHeight: 600, scrollTop: 0, scrollerTop: 56,
   scrollerBottom: 656, contentBottom: 856, footerTop: 456, sidebarTop: 56 };
 test('remaining parameters cue sits above the sticky footer', () => {

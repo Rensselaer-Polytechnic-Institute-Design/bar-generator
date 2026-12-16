@@ -103,10 +103,12 @@ async function main() {
       await zoom.tap();
       await page.locator('[data-zoom="200"]').tap();
       assert.equal(await zoom.innerText(), '200%');
+      assert.equal(await page.locator('#zoom-menu [aria-current="true"]').getAttribute('data-zoom'), '200');
       assert.equal(await page.locator('#zoom-menu').isVisible(), false);
       await zoom.tap();
       await page.locator('#zoom-reset-btn').tap();
       assert.equal(await zoom.innerText(), '100%');
+      assert.equal(await page.locator('#zoom-menu [aria-current="true"]').getAttribute('id'), 'zoom-reset-btn');
       await zoom.tap();
       await page.locator('#zoom-level').tap();
       assert.equal(await page.locator('#zoom-level').evaluate(e => getComputedStyle(e).boxShadow), 'none');

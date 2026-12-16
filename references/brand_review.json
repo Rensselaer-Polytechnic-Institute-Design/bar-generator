@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-16",
   "reviewer": "OpenAI GPT-6 via Codex, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "ec6db0bc707e2e9ae3d11f3d2a82ae5c4f96efebc27e02b3431a94ad275a6ae9",
+  "changeFingerprint": "fe52fe3662846f2c5a33fd162c7b367bae8c8633b750c13924b17a663d2d86e8",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Short action labels describe the task. The style list takes names and group labels from the shared picker, including the existing organization names and Under Construction status. The launcher and both pickers preserve the established capitalization of Rensselaer Union. Keyboard and touch instructions describe the implemented gestures.",
+      "rationale": "Short action labels describe the task. The style list takes names and group labels from the shared picker, including the existing organization names and Under Construction status. The launcher and both pickers preserve the established capitalization of Rensselaer Union. Keyboard and touch instructions describe the implemented gestures. The size switch keeps a single visible label with a device-specific description for assistive technology.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "The launcher prioritizes the generated bars, with a visually hidden heading and one link per named sample. RPIGeist values and RPIGeistMono labels distinguish levels of information. Touch and mouse use the same neutral compact listboxes with selection marks and keyboard focus. Zoom presets use the existing preview scale. A passive fade indicates more Export content. Reduced motion, pause and keyboard controls remain available. Music is absent from the launcher, both style pickers and sequential navigation. The workspace is fixed to the viewport. Export and Done sit outside the scrolling options, with native radio segments and a second column where space permits. Only the visible grip handles vertical sheet drags.",
+      "rationale": "The launcher prioritizes the generated bars, with a visually hidden heading and one link per named sample. RPIGeist values and RPIGeistMono labels distinguish levels of information. Touch and mouse use the same neutral compact listboxes with selection marks and keyboard focus. Zoom presets use the existing preview scale. A passive fade indicates more Export content. Reduced motion, pause and keyboard controls remain available. Music is absent from the launcher, both style pickers and sequential navigation. The workspace is fixed to the viewport. Export and Done sit outside the scrolling options, with native radio segments and a second column where space permits. Only the visible grip handles vertical sheet drags. Compact controls use the desktop borders and small radii. Square switches pair color with position and a keyboard outline. About preserves native scrolling and shows progress at the edge of long text. The More menu stays clear of scroll cues. Fit and percentage presets use a common current-state mark.",
       "sources": [
         "design-principles",
         "color",
@@ -88,17 +88,17 @@
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "Node 22.22.0 ran 1,311 Jest tests in 107 suites, including deliberate swipes, gesture exclusions, launcher markup, hidden Music routes, About cards, saved state and scoped progress scrolling."
+      "evidence": "Node 22.22.0 ran 1,313 Jest tests in 107 suites, including deliberate swipes, gesture exclusions, launcher markup, hidden Music routes, About cards, reading progress at both scroll limits, saved state and scoped progress scrolling."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium and WebKit covered narrow phones, short landscape, the 837 × 785 layout, tablet, desktop and embedded layouts. Inspected the launcher, dock, style and color lists, adjustments, zoom and export in rendered views. Verified Rensselaer Union casing, keyboard focus and Escape, theme changes, launcher link contrast of at least 4.5:1, simulated keyboard height and reduced motion. At 320 × 568 Chromium checked 23 styles and opened 15 visible parameter menus, checking for clipping and 44 px minimum rows. Checked Export in light, dark and red themes, large and standard control sizes, keyboard focus after arrow selection and contrast of at least 4.5:1 on tested text and action pairs."
+      "evidence": "Chromium and WebKit covered narrow phones, short landscape, the 837 × 785 layout, tablet, desktop and embedded layouts. Inspected the launcher, dock, style and color lists, adjustments, zoom and export in rendered views. Verified Rensselaer Union casing, keyboard focus and Escape, theme changes, launcher link contrast of at least 4.5:1, simulated keyboard height and reduced motion. At 320 × 568 Chromium checked 23 styles and opened 15 visible parameter menus, checking for clipping and 44 px minimum rows. Checked Export in light, dark and red themes, large and standard control sizes, keyboard focus after arrow selection and contrast of at least 4.5:1 on tested text and action pairs. Inspected Well Modes, Solid and Artemis II. At 390 × 844 the Well Modes copy spans the sheet below the header. Chromium contrast measurements on light and dark menus were above 16:1 for About and menu text and 5.4:1 for the active switch thumb. Checked reduced motion, 2 px zoom corners and Fit and 200% marks."
     },
     {
       "name": "interaction",
       "result": "passed",
-      "evidence": "In Chromium and WebKit checked hit targets on every named launcher row, then opened samples through text, image and arrow by mouse and touch at 837 × 785. Tested dropdown commitment, focus, zoom presets, outside dismissal and fade removal after scrolling Export. Chromium dispatched touch gestures for scrolling, swipe, slider editing, panel expansion and dismissal, pinch, pan, cancellation and rotation. Also checked interrupted motion and red canvas continuity. Chromium and WebKit confirmed Music was absent on mobile and desktop, style navigation skipped it, and direct URLs, style queries and saved links opened Solid. Chromium and WebKit wheel checks kept document offsets, Export, Done and dock stationary across both scroll edges on six compact layouts. Tested launcher list, style picker and short desktop. Chromium touch checks verified title vs grip drag and contained Export scrolling. Both engines also scrolled the actual review frame at six sizes, including 320 × 568 and 844 × 390. The host stayed still."
+      "evidence": "In Chromium and WebKit checked hit targets on every named launcher row, then opened samples through text, image and arrow by mouse and touch at 837 × 785. Tested dropdown commitment, focus, zoom presets, outside dismissal and fade removal after scrolling Export. Chromium dispatched touch gestures for scrolling, swipe, slider editing, panel expansion and dismissal, pinch, pan, cancellation and rotation. Also checked interrupted motion and red canvas continuity. Chromium and WebKit confirmed Music was absent on mobile and desktop, style navigation skipped it, and direct URLs, style queries and saved links opened Solid. Chromium and WebKit wheel checks kept document offsets, Export, Done and dock stationary across both scroll edges on six compact layouts. Tested launcher list, style picker and short desktop. Chromium touch checks verified title vs grip drag and contained Export scrolling. Both engines also scrolled the actual review frame at six sizes, including 320 × 568 and 844 × 390. The host stayed still. Chromium and WebKit exercised About at 320 × 568, 390 × 844, 844 × 390, 1280 × 540 and 1280 × 800. End scrolls the text alone. Fitting copy has no indicator. The More trigger remains usable at both control sizes with About open or closed. Checked tap, click and keyboard changes to Reverse and the editor size preference. The sidebar smoke now waits for the artwork canvas and uses the current red theme and compact color picker. Both engines passed six layouts and three themes. In both preview frames, checked More. In the phone frame, checked the reading cue clearing on expansion, stationary Export heading, launcher selection and Union casing."
     },
     {
       "name": "preview-export-parity",

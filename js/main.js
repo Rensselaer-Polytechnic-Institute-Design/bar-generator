@@ -6666,6 +6666,7 @@ function updateZoomControls() {
   if (readout && readout.textContent !== percent + '%') {
     readout.textContent = percent + '%';
     readout.parentElement.setAttribute('aria-label', 'Preview zoom, ' + percent + '%');
+    zoomResetBtn?.setAttribute('aria-current', String(fitted));
     for (const preset of document.querySelectorAll('#zoom-menu [data-zoom]')) {
       preset.setAttribute('aria-current', String(Number(preset.dataset.zoom) === percent));
     }

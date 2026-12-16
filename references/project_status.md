@@ -1,3 +1,19 @@
+## December 16 shared editor controls and About scrolling
+
+Compact panels have straight edges. The zoom menu, switches, sliders and
+picker rows use the desktop control radius and borders, with larger touch
+targets on compact screens. Zoom marks the current preset, including Fit.
+Switches indicate state with thumb position and color. A keyboard outline
+replaces the previous focus dot.
+
+About uses the full width below its heading. When the description overflows,
+each edge fades only while text remains in that direction. On systems with
+overlay scrollbars, a narrow indicator tracks reading position. The controls,
+About heading and toolbar stay in place as the description scrolls.
+Opening More options hides the parameter fade. The menu leaves its trigger
+clear, opening beside it on short landscape screens with About expanded.
+The size preference retains its accessible description and switch state.
+
 ## December 16 editor scrolling and Export
 
 The launcher and editor use a fixed viewport. The alphabetical list,

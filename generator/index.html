@@ -15,9 +15,9 @@
   <link rel="preload" href="assets/fonts/RPIGeist-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/RPIGeist-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/RPIGeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="css/style.css?v=20261216-panel-scroll" rel="stylesheet" type="text/css" />
-  <link href="css/editor-accessibility.css?v=20261216-snap-waveform" rel="stylesheet" type="text/css">
-  <link href="css/studio.css?v=20261216-panel-scroll" rel="stylesheet">
+  <link href="css/style.css?v=20261216-editor-edges" rel="stylesheet" type="text/css" />
+  <link href="css/editor-accessibility.css?v=20261216-editor-edges" rel="stylesheet" type="text/css">
+  <link href="css/studio.css?v=20261216-editor-edges" rel="stylesheet">
   <script src="js/utils/editorAccessibility.js?v=20261110-larger-controls-release"></script>
   <link href="css/page-entrance.css?v=20261104-letter-resolve" rel="stylesheet" type="text/css">
   <script src="js/utils/asciiEntrance.js?v=20261110-combined-brand-refinement"></script>
@@ -446,14 +446,14 @@
               <label for="ticker-motion-toggle" class="control-label control_row-label">LOOP</label>
               <label class="switch">
                 <input type="checkbox" id="ticker-motion-toggle" checked>
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control control_row control_row-toggle">
               <label for="ticker-reverse-toggle" class="control-label control_row-label">REVERSE</label>
               <label class="switch">
                 <input type="checkbox" id="ticker-reverse-toggle" data-url-parameter="tickerReverse">
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control slider-control runtime_speed-control">
@@ -473,14 +473,14 @@
               <label for="quantum-motion-toggle" class="control-label control_row-label">LOOP</label>
               <label class="switch">
                 <input type="checkbox" id="quantum-motion-toggle" checked aria-label="Loop Ring Wavefunction animation">
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control control_row control_row-toggle">
               <label for="quantum-reverse-toggle" class="control-label control_row-label">REVERSE</label>
               <label class="switch">
                 <input type="checkbox" id="quantum-reverse-toggle" aria-label="Reverse Ring Wavefunction animation">
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control slider-control runtime_speed-control">
@@ -507,8 +507,8 @@
 <p id="well-description" class="control-hint">Two distinct infinite-well modes. Thickness is probability density at a fixed scale, mirrored for drawing. Endpoints and true nodes stay empty. Equal mode selections move the other mode.</p>
 <p id="well-notice" class="u-sr-only" aria-live="polite"></p>
 <div class="runtime_section motion_section"><div class="control-header">MOTION</div>
-<div class="control control_row control_row-toggle"><label for="well-motion-toggle" class="control-label control_row-label">LOOP</label><label class="switch"><input type="checkbox" id="well-motion-toggle" checked aria-label="Loop Well Modes animation"><span class="slider round"></span></label></div>
-<div class="control control_row control_row-toggle"><label for="well-reverse-toggle" class="control-label control_row-label">REVERSE</label><label class="switch"><input type="checkbox" id="well-reverse-toggle" data-url-parameter="wellReverse" aria-label="Reverse Well Modes playback"><span class="slider round"></span></label></div>
+<div class="control control_row control_row-toggle"><label for="well-motion-toggle" class="control-label control_row-label">LOOP</label><label class="switch"><input type="checkbox" id="well-motion-toggle" checked aria-label="Loop Well Modes animation"><span class="slider"></span></label></div>
+<div class="control control_row control_row-toggle"><label for="well-reverse-toggle" class="control-label control_row-label">REVERSE</label><label class="switch"><input type="checkbox" id="well-reverse-toggle" data-url-parameter="wellReverse" aria-label="Reverse Well Modes playback"><span class="slider"></span></label></div>
 <div class="control slider-control"><label for="well-speed-slider" class="control-label">SPEED <span id="well-speed-slider-display" data-slider-value>1</span></label>
 <input id="well-speed-slider" data-url-parameter="wellSpeed" type="range" min="0.2" max="4" step="0.001" value="1" class="control-slider" aria-describedby="well-description"></div>
 <div class="control slider-control"><label for="well-phase" class="control-label">CYCLE <span id="well-phase-display" data-slider-value>0.15</span></label>
@@ -524,8 +524,8 @@
 <p id="rabi-description" class="control-hint">Solid height is excited-state probability; the hatched complement is ground-state probability. Left to right means pulse duration, not position. Motion scans repeated pulse settings.</p>
 <p id="rabi-notice" class="u-sr-only" aria-live="polite"></p>
 <div class="runtime_section motion_section"><div class="control-header">MOTION</div>
-<div class="control control_row control_row-toggle"><label for="rabi-motion-toggle" class="control-label control_row-label">LOOP</label><label class="switch"><input type="checkbox" id="rabi-motion-toggle" checked aria-label="Loop Rabi animation"><span class="slider round"></span></label></div>
-<div class="control control_row control_row-toggle"><label for="rabi-reverse-toggle" class="control-label control_row-label">REVERSE</label><label class="switch"><input type="checkbox" id="rabi-reverse-toggle" data-url-parameter="rabiReverse" aria-label="Reverse Rabi playback"><span class="slider round"></span></label></div>
+<div class="control control_row control_row-toggle"><label for="rabi-motion-toggle" class="control-label control_row-label">LOOP</label><label class="switch"><input type="checkbox" id="rabi-motion-toggle" checked aria-label="Loop Rabi animation"><span class="slider"></span></label></div>
+<div class="control control_row control_row-toggle"><label for="rabi-reverse-toggle" class="control-label control_row-label">REVERSE</label><label class="switch"><input type="checkbox" id="rabi-reverse-toggle" data-url-parameter="rabiReverse" aria-label="Reverse Rabi playback"><span class="slider"></span></label></div>
 <div class="control slider-control"><label for="rabi-speed-slider" class="control-label">SPEED <span id="rabi-speed-slider-display" data-slider-value>1</span></label>
 <input id="rabi-speed-slider" data-url-parameter="rabiSpeed" type="range" min="0.2" max="4" step="0.001" value="1" class="control-slider" aria-describedby="rabi-description"></div>
 <div class="control slider-control"><label for="rabi-phase" class="control-label">CYCLE <span id="rabi-phase-display" data-slider-value>0.12</span></label>
@@ -548,7 +548,7 @@
           </div>
           <div class="control control_row control_row-toggle">
             <label for="waveform-snap-toggle" class="control-label control_row-label">SNAP TO WAVEFORM</label>
-            <label class="switch"><input type="checkbox" id="waveform-snap-toggle" data-url-parameter="waveformSnap"><span class="slider round"></span></label>
+            <label class="switch"><input type="checkbox" id="waveform-snap-toggle" data-url-parameter="waveformSnap"><span class="slider"></span></label>
           </div>
 
           <div class="control slider-control">
@@ -565,14 +565,14 @@
               <label for="waveform-motion-toggle" class="control-label control_row-label">LOOP</label>
               <label class="switch">
                 <input type="checkbox" id="waveform-motion-toggle" checked>
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control control_row control_row-toggle">
               <label for="waveform-reverse-toggle" class="control-label control_row-label">REVERSE</label>
               <label class="switch">
                 <input type="checkbox" id="waveform-reverse-toggle" data-url-parameter="waveformReverse">
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control slider-control runtime_speed-control">
@@ -739,14 +739,14 @@
             <label for="staff-reverb-toggle" class="control-label control_row-label">REVERB</label>
             <label class="switch">
               <input type="checkbox" id="staff-reverb-toggle" data-url-parameter="staffReverb">
-              <span class="slider round"></span>
+              <span class="slider"></span>
             </label>
           </div>
           <div class="control control_row control_row-toggle">
             <label for="staff-tremolo-toggle" class="control-label control_row-label">TREMOLO</label>
             <label class="switch">
               <input type="checkbox" id="staff-tremolo-toggle" data-url-parameter="staffTremolo">
-              <span class="slider round"></span>
+              <span class="slider"></span>
             </label>
           </div>
           <div class="control slider-control">
@@ -776,7 +776,7 @@
           </div>
           <div class="control control_row control_row-toggle">
             <label for="graph-multi-toggle" class="control-label control_row-label">COMPARE SERIES</label>
-            <label class="switch"><input type="checkbox" id="graph-multi-toggle" data-url-parameter="graphMulti"><span class="slider round"></span></label>
+            <label class="switch"><input type="checkbox" id="graph-multi-toggle" data-url-parameter="graphMulti"><span class="slider"></span></label>
           </div>
           <div id="graph-multi-inputs" class="control_subgroup" hidden>
             <div class="control">
@@ -850,7 +850,7 @@
           </div>
           <div class="control control_row control_row-toggle">
             <label for="circles-gradient-reverse" class="control-label control_row-label">REVERSE</label>
-            <label class="switch"><input type="checkbox" id="circles-gradient-reverse" data-url-parameter="circlesGradientReverse"><span class="slider round"></span></label>
+            <label class="switch"><input type="checkbox" id="circles-gradient-reverse" data-url-parameter="circlesGradientReverse"><span class="slider"></span></label>
           </div>
         </div>
 
@@ -950,7 +950,7 @@
               <label for="triangle-grid-motion-toggle" class="control-label control_row-label">LOOP</label>
               <label class="switch">
                 <input type="checkbox" id="triangle-grid-motion-toggle" data-url-parameter="triangleGridLoop">
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control slider-control runtime_speed-control">
@@ -990,20 +990,22 @@
                 <span>About <span id="bar-information-title">Solid</span></span>
                 <span class="sidebar_section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></span>
               </summary>
-              <div id="bar-information-content" class="bar_information-content" tabindex="0" role="region" aria-labelledby="bar-information-toggle">
-                <p id="bar-information-description"></p>
-                <details id="artemis-information" class="bar_information-details" hidden>
-                  <summary>Learn about RPI × Artemis II</summary>
-                  <ul class="bar_information-people">
-                    <li><a href="https://news.rpi.edu/2026/04/13/engineers-who-reached-moon-how-rpi-became-launchpad-stars" target="_blank" rel="noopener noreferrer">Reid Wiseman '97</a><span>Commander</span></li>
-                    <li><a href="https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back" target="_blank" rel="noopener noreferrer">Maeve Marshall '23, M.Eng. '24</a><span>GNC Engineer</span></li>
-                    <li><a href="https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back" target="_blank" rel="noopener noreferrer">Paul McKee '17, MS '18, Ph.D. '23</a><span>Orion Optical Navigation Engineer</span></li>
-                  </ul>
-                </details>
-                <p class="bar_information-credit">Mission Control surface: thesis imagery by Maeve Marshall.
-                  <a href="https://github.com/the-astronot/boromir/blob/main/README.md" target="_blank"
-                    rel="noopener noreferrer">View BOROMIR source code</a>
-                </p>
+              <div class="bar_information-reader">
+                <div id="bar-information-content" class="bar_information-content" tabindex="0" role="region" aria-labelledby="bar-information-toggle">
+                  <p id="bar-information-description"></p>
+                  <details id="artemis-information" class="bar_information-details" hidden>
+                    <summary>Learn about RPI × Artemis II</summary>
+                    <ul class="bar_information-people">
+                      <li><a href="https://news.rpi.edu/2026/04/13/engineers-who-reached-moon-how-rpi-became-launchpad-stars" target="_blank" rel="noopener noreferrer">Reid Wiseman '97</a><span>Commander</span></li>
+                      <li><a href="https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back" target="_blank" rel="noopener noreferrer">Maeve Marshall '23, M.Eng. '24</a><span>GNC Engineer</span></li>
+                      <li><a href="https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back" target="_blank" rel="noopener noreferrer">Paul McKee '17, MS '18, Ph.D. '23</a><span>Orion Optical Navigation Engineer</span></li>
+                    </ul>
+                  </details>
+                  <p class="bar_information-credit">Mission Control surface: thesis imagery by Maeve Marshall.
+                    <a href="https://github.com/the-astronot/boromir/blob/main/README.md" target="_blank"
+                      rel="noopener noreferrer">View BOROMIR source code</a>
+                  </p>
+                </div>
               </div>
             </details>
             <div id="bar-information-audio" class="bar_information-audio" hidden>
@@ -1028,9 +1030,9 @@
                 role="switch" aria-checked="false" aria-labelledby="editor-size-label" aria-describedby="editor-size-description">
                 <span class="editor_size-copy">
                   <span id="editor-size-label" class="editor_size-label">Larger controls and text</span>
-                  <span id="editor-size-description" class="editor_size-description">Larger controls and labels.</span>
+                  <span id="editor-size-description" class="u-sr-only">Applies to the editor on this device.</span>
                 </span>
-                <span class="editor_size-indicator" aria-hidden="true"><span class="editor_size-track"></span><span id="editor-size-state">Off</span></span>
+                <span class="editor_size-indicator" aria-hidden="true"><span class="editor_size-track"></span><span id="editor-size-state" class="u-sr-only">Off</span></span>
               </button>
               <button id="ascii-intro-trigger" class="sidebar_more-option" type="button"
                 aria-haspopup="dialog" aria-expanded="false" aria-controls="logo-animation-overlay">Why not...</button>
@@ -1079,7 +1081,7 @@
               <svg data-feather="plus" class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </button>
           </div>
-          <button type="button" id="zoom-reset-btn" aria-keyshortcuts="0">Fit to view <span>100%</span></button>
+          <button type="button" id="zoom-reset-btn" aria-current="true" aria-keyshortcuts="0">Fit to view <span>100%</span></button>
           <button type="button" data-zoom="150">150%</button>
           <button type="button" data-zoom="200">200%</button>
           <button type="button" data-zoom="300">300%</button>
@@ -1190,7 +1192,7 @@
   <script src="js/utils/viewportZoom.js?v=20261103-save-removal"></script>
   <script src="js/utils/viewerTouch.js?v=20261216-studio-menus"></script>
   <script src="js/utils/themeMotion.js"></script>
-  <script src="js/utils/sidebarScrollCue.js?v=20261110-compact-sidebar-footer"></script>
+  <script src="js/utils/sidebarScrollCue.js?v=20261216-editor-edges"></script>
   <script src="js/ui.js?v=20261110-quiet-undo-r3"></script>
   <script src="js/utils/logoGeometry.js?v=20261103-save-removal"></script>
   <script src="js/utils/urlState.js?v=20261103-save-removal"></script>
@@ -1205,7 +1207,7 @@
   <script src="js/utils/keyboardShortcuts.js?v=20261111-menu-consistency"></script>
   <script src="js/utils/inputLimitFeedback.js?v=20261110-input-limit-feedback"></script>
   <script src="js/utils/mobileStudio.js?v=20261216-panel-scroll"></script>
-  <script src="js/main.js?v=20261216-panel-scroll"></script>
+  <script src="js/main.js?v=20261216-editor-edges"></script>
   <script src="js/utils/logoClipboard.js?v=20261209-current-bar-swatches"></script>
   <script src="js/drawing.js?v=20261209-download-all"></script>
   <script>

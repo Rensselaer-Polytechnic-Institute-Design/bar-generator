@@ -94,6 +94,10 @@
   --input-focus-bg: var(--rpi-white);
   --input-border: transparent;
   --control-radius: 2px;
+  --switch-width: 2.375rem;
+  --switch-height: 1.375rem;
+  --switch-pad: 0.1875rem;
+  --switch-target: 2rem;
 
   /* Layout */
   --zoom-control-size: 2.25rem;
@@ -569,15 +573,46 @@ body {
   outline-offset: 2px;
 }
 
+/* Native scrolling, with persistent feedback on systems that hide the
+   scrollbar. The transparent edges never cover the last line at rest. */
+.bar_information-reader {
+  position: relative;
+  --reading-fade: min(2.25rem, 28%);
+  margin-bottom: 0.75rem;
+}
+.bar_information-reader[data-overflow]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--bg-sidebar), transparent) top / 100% min(var(--reading-fade), var(--read-above)) no-repeat,
+    linear-gradient(transparent, var(--bg-sidebar)) bottom / 100% min(var(--reading-fade), var(--read-below)) no-repeat;
+}
+.bar_information-reader[data-meter]::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.5rem 0 auto;
+  width: 0.1875rem;
+  pointer-events: none;
+  background: linear-gradient(var(--text-secondary) 0 0) 0 var(--read-position)
+    / 100% max(1rem, var(--read-length)) no-repeat, var(--border-color);
+}
+@media (forced-colors: active) {
+  .bar_information-reader[data-meter]::before { background-color: Canvas; border-inline-end: 2px solid CanvasText; }
+}
+
 /* Keep the footer actions and controls reachable even in short touch sheets.
    Native details hides this focusable reading region while collapsed. */
 .bar_information-content {
   max-height: min(18rem, 25vh);
   max-height: min(18rem, 25dvh);
   overflow-y: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior: none;
+  scroll-padding-block: 1rem;
+  touch-action: pan-y pinch-zoom;
   overflow-wrap: anywhere;
-  padding: 0.125rem 0.25rem 0.75rem;
+  padding: 0.125rem 0.25rem;
   margin-inline: -0.25rem;
   scrollbar-width: thin;
 }
@@ -910,56 +945,81 @@ body.theme-lunar .bar_information-credit { display: block; }
    Toggle Switch
    ──────────────────────────────────────── */
 
+/* One track and thumb geometry for parameter switches and the size preference.
+   The input spans its target independently of the visible track. */
 .switch {
   position: relative;
-  display: inline-block;
-  width: 36px;
-  height: 20px;
+  display: grid;
+  align-items: center;
+  flex: none;
+  width: var(--switch-width);
+  height: var(--switch-target);
 }
-
 .switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.slider {
-  position: absolute;
   cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--neutral-300);
-  transition: .4s;
 }
-
-.slider:before {
-  position: absolute;
+.switch .slider, .editor_size-track {
+  display: block;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  padding: var(--switch-pad);
+  background: var(--control-surface);
+  border-radius: var(--control-radius);
+  box-shadow: inset 0 0 0 1px var(--toggle-track);
+  pointer-events: none;
+}
+.switch .slider::before, .editor_size-track::before {
   content: "";
-  height: 14px;
-  width: 14px;
-  left: 3px;
-  bottom: 3px;
-  background-color: var(--rpi-white);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-  transition: .4s;
+  display: block;
+  width: calc(var(--switch-height) - 2 * var(--switch-pad));
+  height: 100%;
+  background: var(--text-secondary);
+  border-radius: 1px;
 }
-
-input:checked+.slider {
-  background-color: var(--accent-color);
+.switch input:checked + .slider, .editor_size-toggle[aria-checked="true"] .editor_size-track {
+  background: var(--toggle-track-active);
+  box-shadow: none;
 }
-
-input:checked+.slider:before {
-  transform: translateX(16px);
+.switch input:checked + .slider::before, .editor_size-toggle[aria-checked="true"] .editor_size-track::before {
+  transform: translateX(calc(var(--switch-width) - var(--switch-height)));
+  background: var(--toggle-knob-active);
 }
-
-.slider.round {
-  border-radius: 20px;
+.switch input:focus-visible + .slider {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
 }
-
-.slider.round:before {
-  border-radius: 50%;
+.switch:has(:disabled) { opacity: 0.6; }
+.switch input:disabled { cursor: default; }
+.control_row-toggle > .control_row-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-height: var(--switch-target);
+  cursor: pointer;
+}
+[data-parameter-actions] .control_row-toggle:has(+ .control_row-toggle) { margin-bottom: 0.25rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .switch .slider, .editor_size-track { transition: background-color 160ms ease, box-shadow 160ms ease; }
+  .switch .slider::before, .editor_size-track::before {
+    transition: transform 220ms var(--ease-out-expo), background-color 160ms ease, scale 160ms ease;
+  }
+  .switch input:enabled:active + .slider::before, .editor_size-toggle:active .editor_size-track::before { scale: 0.9; }
+}
+@media (forced-colors: active) {
+  .switch .slider, .editor_size-track {
+    --toggle-track-active: Highlight;
+    --toggle-knob-active: HighlightText;
+    --toggle-track: CanvasText;
+    --text-secondary: CanvasText;
+    --control-surface: Canvas;
+    forced-color-adjust: none;
+  }
 }
 
 .save-divider {
@@ -2065,7 +2125,7 @@ body.has-logo-animation {
 .sidebar-footer {
   flex: 0 0 auto;
   position: relative;
-  z-index: 3;
+  z-index: 5;
   padding: 0.5rem 1.25rem 0.75rem;
   background: var(--bg-sidebar);
   border-top: 1px solid color-mix(in srgb, var(--border-color) 70%, transparent);
@@ -3363,36 +3423,6 @@ body.theme-lunar .lunar_counter {
   transform: scale(1.08);
 }
 
-.slider {
-  background: var(--toggle-track);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--toggle-track) 40%, var(--control-border) 60%);
-}
-
-.slider:before {
-  background: var(--toggle-knob);
-}
-
-input:checked + .slider {
-  background: var(--toggle-track-active);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--toggle-track-active) 84%, #000000 16%);
-}
-
-input:checked + .slider:before {
-  background: var(--toggle-knob-active);
-}
-
-/* Keyboard focus adds a mark inside the thumb without changing the track. */
-.switch input:focus-visible + .slider::before {
-  background-image: radial-gradient(circle, var(--rpi-black) 0 26%, transparent 31%);
-}
-
-@media (forced-colors: active) {
-  .switch input:focus-visible + .slider::before {
-    forced-color-adjust: none;
-    background: radial-gradient(circle, CanvasText 0 26%, Canvas 31%);
-  }
-}
-
 /* ────────────────────────────────────────
    Responsive / Mobile
    ──────────────────────────────────────── */
@@ -3647,10 +3677,6 @@ body:has(.app-header) {
   .control-slider::-moz-range-track { height: 2px; background: var(--slider-track); }
   .control-slider::-moz-range-thumb { width: 1.25rem; height: 1.75rem; border-radius: 0.25rem; }
   .slider_value-group { align-items: center; }
-  .switch { width: 3rem; min-height: 2.75rem; flex-shrink: 0; }
-  .switch .slider { top: 0.5625rem; bottom: 0.5625rem; border-radius: 2rem; }
-  .switch .slider:before { width: 1.25rem; height: 1.25rem; left: 0.1875rem; bottom: 0.1875rem; }
-  .switch input:checked + .slider:before { transform: translateX(1.375rem); }
   .zoom_controls .workspace-btn[data-tooltip]::after { display: none; }
 }
 
@@ -4029,7 +4055,8 @@ body:is(.theme-white-on-red, .theme-gray-on-red) .header_launcher-link {
   cursor: pointer;
   touch-action: manipulation;
 }
-.sidebar_more-option:hover { background: var(--menu-option-hover-bg); color: var(--menu-option-hover-text); }
+.sidebar_more-option.editor_size-toggle:hover { background: var(--surface-subtle-hover); }
+.sidebar_more-option:not(.editor_size-toggle):hover { background: var(--menu-option-hover-bg); color: var(--menu-option-hover-text); }
 .sidebar_more-toggle:focus-visible,
 .sidebar_more-option:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 
@@ -4418,7 +4445,8 @@ body:is(.theme-white, .theme-silver, .theme-gray, .theme-lunar) { --color-ready:
 }
 .sidebar_scroll-cue[hidden] { display: none; }
 /* Keep the open dropdown's anchor visible at the bottom of the sidebar. */
-#app-sidebar:has(.custom-select-wrapper.open) .sidebar_scroll-cue { visibility: hidden; }
+#app-sidebar:has(.custom-select-wrapper.open) .sidebar_scroll-cue,
+#app-sidebar:has(#sidebar-more[open]) .sidebar_scroll-cue { visibility: hidden; }
 .sidebar_scroll-cue-icon { width: 1rem; height: 1rem; }
 .sidebar-scroll:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
 
