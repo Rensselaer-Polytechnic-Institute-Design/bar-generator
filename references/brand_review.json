@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-16",
-  "reviewer": "OpenAI Codex, self-review",
+  "reviewer": "Anthropic claude-opus-5-5 via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "db42ddd6eee29849214ab0749b3b33e28e61a51e94625c76eaa0ec50ed638aef",
+  "changeFingerprint": "5c678feafb408231ab5085921b2b2ed0707fe63afb2f47e259ac7457b6ead658",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "Contributors can trace the generator and host to their RPI Design repositories.",
+      "rationale": "Release guidance keeps the Brand Hub embed tied to the reviewed block commit, supporting an accurate, evidence-based handoff.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Manual and agent instructions identify the source, access route, checks and deployment order.",
+      "rationale": "Plain, specific contributor instructions name the failure, its cause and the recovery step without hyperbole. RPI naming unchanged.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -44,7 +44,7 @@
     },
     "governance": {
       "status": "reviewed",
-      "rationale": "The public project directs agents to the private repository for wrapper changes and keeps private evidence there.",
+      "rationale": "Documents a release safeguard and a known issue in project_status. No brand source, policy, adapter or check changes; private release evidence stays in the private repository.",
       "sources": [
         "home",
         "about-our-brand",
@@ -80,13 +80,13 @@
       "B09",
       "B10"
     ],
-    "disposition": "The decorative UI icon does not rely on any interpretation currently open in B01\u2013B10."
+    "disposition": "Release documentation does not rely on any interpretation currently open in B01–B10."
   },
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-contributor-documentation",
-  "approvalRationale": "Contributor verification and handoff text only. No change to the generator or its artwork.",
+  "approvalRationale": "Contributor release instructions only. No change to the generator or its artwork.",
   "approvalEvidence": "No formal institutional approval claimed.",
-  "publicationScope": "Local workflow documentation. Private source stays in the private repository.",
+  "publicationScope": "Public release-guide documentation. Private source and release evidence stay in the private repository.",
   "checks": [
     {
       "name": "brand-policy",
@@ -96,12 +96,12 @@
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "All 1,298 tests passed across 106 suites on Node 24."
+      "evidence": "All 1,298 tests passed across 106 suites on Node 22 in the cloud container; CI runs the required check."
     },
     {
       "name": "documentation-links",
       "result": "passed",
-      "evidence": "Verified cross-repository guide anchors, local paths and command syntax."
+      "evidence": "Verified guide anchors, the private README release steps and command syntax against the frontify-cli output seen in the failed release."
     },
     {
       "name": "rendered-ui",

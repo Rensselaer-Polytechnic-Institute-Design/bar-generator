@@ -1,3 +1,14 @@
+## December 16 Content Block deploy safeguards
+
+A local Node version file inside the block folder made a Frontify deploy
+fail with an unsupported-file error. The dry run had passed because it
+doesn't upload. A publish pasted after the failed deploy still reported
+success, which releases the previous draft. The [release guide](frontify_integration.md#deploy-and-publish-privately)
+now asks for Node 24 without a version file in the block folder, a
+clean-folder check before deploy, and deploy and publish run separately.
+The block source adds a matching `release:check`. Don't apply a
+Marketplace update unless the newest version carries the current release notes.
+
 ## December 16 Frontify source ownership
 
 RPI Design maintains the [private Content Block](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator-frontify)

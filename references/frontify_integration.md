@@ -206,6 +206,12 @@ at step 6. For older archives, use the individual checks below.
    node --version
    ```
 
+   If it prints an older version, run each Node command with
+   `mise exec node@24 --` in front, or switch with `nvm use 24`. Don't leave
+   a version file such as `mise.toml` or `.tool-versions` in
+   `frontify-block`. Deploy uploads that folder, and Frontify rejects
+   unsupported files.
+
 2. Install the exact dependencies from the lockfile.
 
    ```sh
@@ -256,6 +262,16 @@ at step 6. For older archives, use the individual checks below.
    ls dist
    ```
 
+10. Confirm the folder holds only the reviewed commit. The dry run builds
+    locally and doesn't catch extra files that the real upload rejects.
+    If `package.json` has a `release:check` script, run it. Otherwise run
+    `git status --short --ignored .` and expect only `node_modules/` and
+    `dist/`.
+
+    ```sh
+    npm run release:check
+    ```
+
 If you get `policy 'account' not fulfilled`, stop the release. RPI’s release
 attempt reached this error even after browser sign-in succeeded. Ask the RPI
 Frontify Account Admin to verify release access to the existing app. If the
@@ -271,21 +287,28 @@ and route the release to Dakota or the designated RPI backup.
 
 ### Deploy and publish privately
 
+Run deploy and publish separately, one command at a time. Don't paste them
+together: the shell runs publish even when deploy fails.
+
 1. After approval, deploy the reviewed source.
 
    ```sh
    ./node_modules/.bin/frontify-cli deploy --entryPath src/index.ts --instance https://brand.rpi.edu
    ```
 
-2. Wait for deploy to succeed. Then publish privately with the release note
+2. Read the end of the deploy output. Continue only if it has no
+   `An error occurred` line. Then publish privately with the release note
    from the handoff in place of the example text.
 
    ```sh
    ./node_modules/.bin/frontify-cli publish --availability PRIVATE --instance https://brand.rpi.edu --release-notes "Describe this release."
    ```
 
-Use the existing app and deploy the current candidate before publishing so an
-older uploaded draft does not go live.
+Publish releases the last draft that uploaded successfully. If deploy failed,
+publish can still report success with an older draft. In that case, don't
+apply the Marketplace update. Fix the cause, deploy again, and publish again.
+Before selecting **Update**, check that the newest version in the
+Marketplace history has this release's notes.
 
 ## Apply the update in RPI’s Brand Hub
 
