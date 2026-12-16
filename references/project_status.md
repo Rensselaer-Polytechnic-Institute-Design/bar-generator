@@ -1,3 +1,15 @@
+## December 16 Waveform Pure Shapes
+
+Waveform's Type slider still blends neighboring shapes by default. A new
+**Pure Shapes** toggle (issue #281) limits Type to its four whole stops,
+Sine, Sawtooth, Square and Pulse, each a single unblended oscillator.
+Turning it on snaps to the nearest stop; turning it off keeps the shape
+and restores 0.01 steps. Between stops the label names both neighbors
+(for example SINE–SAWTOOTH) and screen readers hear the gain shares,
+instead of the nearest pure name. Share links keep the fine step, so
+existing blended links still open with the toggle off. The audio graph,
+scope, GIF and static exports are unchanged. See [Waveform notes](waveform_notes.md#pure-shapes).
+
 ## December 16 Frontify source ownership
 
 RPI Design maintains the [private Content Block](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator-frontify)

@@ -65,6 +65,7 @@ function fixture(random = 0) {
     normalizeCirclesGradientSettings: require('../js/utils/barPattern').normalizeCirclesGradientSettings,
     quantumModel: require('../js/utils/quantumModel'),
     updateWaveformScopeControls: jest.fn(),
+    WaveformShapes: require('../js/utils/waveformShapes'),
     applyTickerWidthRatioBounds: () => {}, getTickerBottomSpan: require('../js/utils/tickerDisplay').getTickerBottomSpan, stopAudio: jest.fn() };
   context.window = context;
   for (const field of Object.values(fields)) context[field.id.replace(/-([a-z])/g, (_, char) => char.toUpperCase())] = field;
@@ -73,7 +74,7 @@ function fixture(random = 0) {
   context.gradientSpeedDisplay = { textContent: '' };
   context.updateUrlParameters = () => { if (context.currentStaffNotes.length) fields['staff-notes-input'].value = context.MusicStyle.serialize(context.currentStaffNotes); context.ParameterControls.refresh(); };
   for (const name of source.slice(source.indexOf('function resetStyleParameters'), source.indexOf('function getBugReportContextLabel'))
-    .matchAll(/\b(update\w+|syncMotionToggleState|syncAllCustomSelects|resetCirclePatternCache|resetSequencePreviewState|handleBinaryInput|requestUpdate)\(/g)) {
+    .matchAll(/\b(update\w+|syncMotionToggleState|syncWaveformPureMode|syncAllCustomSelects|resetCirclePatternCache|resetSequencePreviewState|handleBinaryInput|requestUpdate)\(/g)) {
     context[name[1]] ||= jest.fn();
   }
   vm.createContext(context);

@@ -46,6 +46,7 @@ let waveformSpeedSlider;
 let waveformSpeedDisplay;
 let waveformMotionToggle;
 let waveformReverseToggle;
+let waveformPureToggle;
 let waveformAudioBtn;
 let circlesGroup;
 let circlesDensitySlider;
@@ -1264,6 +1265,8 @@ function resetStyleParameters(style) {
       if (waveformNoteSlider) waveformNoteSlider.value = 24;
       if (waveformSpeedSlider) waveformSpeedSlider.value = getDefaultLoopSpeed('waveform');
       if (waveformReverseToggle) waveformReverseToggle.checked = false;
+      if (waveformPureToggle) waveformPureToggle.checked = false;
+      syncWaveformPureMode();
       resetWaveformScope();
       updateWaveformTypeDisplay();
       updateWaveformNoteDisplay();
@@ -2144,6 +2147,7 @@ function setup() {
   waveformSpeedDisplay = document.getElementById('waveform-speed-display');
   waveformMotionToggle = document.getElementById('waveform-motion-toggle');
   waveformReverseToggle = document.getElementById('waveform-reverse-toggle');
+  waveformPureToggle = document.getElementById('waveform-pure-toggle');
   waveformAudioBtn = document.getElementById('waveform-audio-btn');
   circlesGroup = document.getElementById('circles-group');
   circlesDensitySlider = document.getElementById('circles-density-slider');
@@ -2372,6 +2376,18 @@ function setup() {
       updateUrlParameters();
     });
   }
+  if (waveformPureToggle) {
+    waveformPureToggle.addEventListener('change', function () {
+      const before = waveformTypeSlider.value;
+      syncWaveformPureMode();
+      updateWaveformTypeDisplay();
+      if (waveformTypeSlider.value !== before) {
+        updateWaveformScopeControls();
+        updateAudioParameters();
+      }
+      updateUrlParameters();
+    });
+  }
 
   if (waveformAudioBtn) {
     waveformAudioBtn.addEventListener('click', function (e) {
@@ -2387,6 +2403,7 @@ function setup() {
     waveformSpeedSlider.value = getDefaultLoopSpeed('waveform');
   }
 
+  syncWaveformPureMode();
   updateWaveformTypeDisplay(); // Set initial value
   updateWaveformNoteDisplay(); // Set initial value
   updateWaveformSpeedDisplay(); // Set initial value
@@ -3403,21 +3420,20 @@ function getTrianglePatternControlValues() {
   };
 }
 
+// Pure mode limits Type to whole stops, each a single unblended oscillator.
+// The fine step stays the share-link contract so blended links still load.
+function syncWaveformPureMode() {
+  if (!waveformTypeSlider) return;
+  const pure = Boolean(waveformPureToggle?.checked);
+  waveformTypeSlider.step = pure ? String(window.WaveformShapes.PURE_STEP)
+    : (waveformTypeSlider.dataset.fineStep || '0.01');
+  if (pure) waveformTypeSlider.value = String(window.WaveformShapes.snap(waveformTypeSlider.value));
+}
+
 function updateWaveformTypeDisplay() {
-  const sliderValue = parseFloat(waveformTypeSlider.value);
-  let displayText = '';
-
-  if (sliderValue < 0.5) {
-    displayText = 'SINE';
-  } else if (sliderValue < 1.5) {
-    displayText = 'SAWTOOTH';
-  } else if (sliderValue < 2.5) {
-    displayText = 'SQUARE';
-  } else {
-    displayText = 'PULSE';
-  }
-
-  waveformTypeDisplay.textContent = displayText;
+  const sliderValue = waveformTypeSlider.value;
+  waveformTypeDisplay.textContent = window.WaveformShapes.label(sliderValue);
+  waveformTypeSlider.setAttribute('aria-valuetext', window.WaveformShapes.valueText(sliderValue));
 }
 
 function updateWaveformNoteDisplay() {
@@ -5546,6 +5562,9 @@ function updateUrlParameters() {
     if (waveformReverseToggle && waveformReverseToggle.checked) {
       params.set('waveformReverse', 'true');
     }
+    if (waveformPureToggle && waveformPureToggle.checked) {
+      params.set('waveformPure', 'true');
+    }
 
   }
 
@@ -5748,6 +5767,10 @@ function applyUrlParameters() {
   if (waveformReverseToggle) {
     waveformReverseToggle.checked = params.waveformReverse;
   }
+  if (waveformPureToggle) {
+    waveformPureToggle.checked = params.waveformPure;
+  }
+  syncWaveformPureMode();
   updateWaveformScopeControls();
 
   // Apply circles parameters

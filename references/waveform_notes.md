@@ -93,6 +93,18 @@ integer sample frames, so a mathematical stop instant between samples is still
 sample-quantized. This does not make each finite digital recording an exact
 integer-sample periodic loop.
 
+## Pure Shapes
+
+Type is a continuous 0–3 control. Whole values select one oscillator:
+0 Sine, 1 Sawtooth, 2 Square, 3 Pulse at duty 0.8. Between stops the
+two neighboring gains cross-fade linearly, and from 2 to 3 the Pulse duty
+also follows D=0.2+0.6×(type−2). The Pure Shapes toggle sets the slider
+step to 1, so only the four single-oscillator states can be chosen; it
+does not change the synthesis. `waveformShapes.js` names a setting from
+the same gain shares as `waveformAudio.js`, and a unit test checks the
+two agree. The share-link manifest keeps the authored 0.01 step
+(`data-fine-step`) so both pure and blended snapshots validate.
+
 ## Accuracy contract and limits
 
 The frequency formula, period relationship and integer-cycle domain are the

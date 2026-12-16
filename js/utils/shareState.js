@@ -261,9 +261,10 @@
       .filter(field => !field.closest('[data-share-ui]'));
     const manifest = {};
     for (const field of fields) {
+      // A fine step keeps share validation stable while a mode coarsens the slider.
       manifest[field.id] = {
         type: field.type,
-        min: Number(field.min || 0), max: Number(field.max || 100), step: Number(field.step || 1),
+        min: Number(field.min || 0), max: Number(field.max || 100), step: Number(field.dataset.fineStep || field.step || 1),
         maxLength: field.id === 'nucleotide-input' ? 50 : Number(field.dataset.maxCodePoints) || (field.maxLength > 0 ? field.maxLength : MAX_TEXT_LENGTH),
         ...(field.tagName === 'SELECT' ? { options: Array.from(field.options).filter(option => field.id !== 'style-select' || !option.disabled).map(option => option.value) } : {})
       };
