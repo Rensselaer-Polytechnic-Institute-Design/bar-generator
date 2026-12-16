@@ -18,7 +18,7 @@
       frame.hidden = true;
       frame.tabIndex = -1;
       frame.setAttribute('aria-hidden', 'true');
-      frame.src = 'generator/index.html?launcherSamples=1&colorMode=white&v=20261216-studio-menus';
+      frame.src = 'generator/index.html?launcherSamples=1&colorMode=white&v=20261216-style-availability';
 
       function fail(error) {
         clearTimeout(timer);

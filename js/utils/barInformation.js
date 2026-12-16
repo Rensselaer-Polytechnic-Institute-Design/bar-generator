@@ -100,6 +100,12 @@
   }
 };
 
+  // Keep the original copy in source, but expose only cards for public styles.
+  const routes = typeof module !== 'undefined' && module.exports
+    ? require('./generatorRoutes')
+    : globalScope.GeneratorRoutes;
+  for (const style of routes.UNAVAILABLE_STYLE_VALUES) delete descriptions[style];
+
   function sync(root = document) {
     const style = root.querySelector('#style-select');
     const card = root.querySelector('#bar-information');

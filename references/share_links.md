@@ -13,6 +13,9 @@ in the URL fragment and is not encrypted. Anyone receiving a snapshot URL can
 decode its settings and text. The historical UI descriptions below are retained
 only as implementation history and do not describe current available controls.
 
+As of December 16, 2026, snapshots selecting Music or its older staff alias
+open Solid. Other settings still pass through the usual validation.
+
 ## Version 1 contract
 
 `#bar=<base64url of canonical UTF-8 JSON>` encodes:

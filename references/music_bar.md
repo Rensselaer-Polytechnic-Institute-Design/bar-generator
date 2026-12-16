@@ -1,7 +1,9 @@
 # Music: chromatic score study
 
-November 11, 2026. Experimental, live under **Under Construction**. Do not move
-it into a promoted category or the Home marquee until the owner approves.
+December 16, 2026. Hidden at the owner's request. Music is unavailable in
+the launcher and editor, including Under Construction. Bookmarks and saved
+designs that select Music open Solid with the valid theme preserved.
+The notes below document the retained implementation and its earlier tests.
 
 ## Meaning and sources
 

@@ -1,3 +1,10 @@
+## December 16 Music visibility
+
+Music is hidden at the owner's request. The launcher, style pickers and
+style navigation exclude it. Old Music links and saved selections open
+Solid and retain valid theme settings. The composer, renderer, export
+logic and model tests remain in the repository. See [Music](music_bar.md).
+
 ## December 16 compact launcher and editor
 
 The compact launcher starts with bar samples. Pause and Browse by name sit

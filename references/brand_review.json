@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-16",
   "reviewer": "OpenAI GPT-6 via Codex, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "caed9d7ef6709c69ed7387e1f641622873c9792096d6f43aafa09844906eca99",
+  "changeFingerprint": "e874e687975559e7c22cc031a05d1db7091b39c16cc56dbb0f304b178c28ed34",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "The launcher prioritizes the generated bars, with a visually hidden heading and one link per named sample. RPIGeist values and RPIGeistMono labels distinguish levels of information. Touch and mouse use the same neutral compact listboxes with selection marks and keyboard focus. Zoom presets use the existing preview scale. A passive fade indicates more Export content. Reduced motion, pause and keyboard controls remain available.",
+      "rationale": "The launcher prioritizes the generated bars, with a visually hidden heading and one link per named sample. RPIGeist values and RPIGeistMono labels distinguish levels of information. Touch and mouse use the same neutral compact listboxes with selection marks and keyboard focus. Zoom presets use the existing preview scale. A passive fade indicates more Export content. Reduced motion, pause and keyboard controls remain available. Music is absent from the launcher, both style pickers and sequential navigation.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "The rendered fit reserves only the visible style switcher on compact screens. A uniform transform connects preview fits. The fixed 500 × 36 domain, official vectors, storage, filtering, simulation time, model coordinates, export sizes and eligibility are unchanged. Style thumbnails reuse the existing preview generator with isolated SVG IDs.",
+      "rationale": "The rendered fit reserves only the visible style switcher on compact screens. A uniform transform connects preview fits. The fixed 500 × 36 domain, official vectors, storage, filtering, simulation time, model coordinates, export sizes and eligibility are unchanged. Style thumbnails reuse the existing preview generator with isolated SVG IDs. Direct, legacy and saved Music selections resolve to Solid before rendering. The composer, model and export routines are retained unchanged.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -88,22 +88,22 @@
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "Node 22.22.0 ran 1,306 Jest tests in 107 suites, including deliberate swipes, pinch and cancellation exclusions and launcher markup."
+      "evidence": "Node 22.22.0 ran 1,310 Jest tests in 107 suites, including deliberate swipes, gesture exclusions, launcher markup, hidden Music routes, About cards and saved state."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium and WebKit covered narrow phones, short landscape, the 837 × 785 layout, tablet, desktop and embedded layouts. Inspected the launcher, dock, style and color lists, adjustments, zoom and export in rendered views. Verified Rensselaer Union casing, keyboard focus and Escape, theme changes, launcher link contrast of at least 4.5:1, simulated keyboard height and reduced motion. At 320 × 568 Chromium checked 24 styles and opened 18 visible parameter menus, checking for clipping and 44 px minimum rows."
+      "evidence": "Chromium and WebKit covered narrow phones, short landscape, the 837 × 785 layout, tablet, desktop and embedded layouts. Inspected the launcher, dock, style and color lists, adjustments, zoom and export in rendered views. Verified Rensselaer Union casing, keyboard focus and Escape, theme changes, launcher link contrast of at least 4.5:1, simulated keyboard height and reduced motion. At 320 × 568 Chromium checked 23 styles and opened 15 visible parameter menus, checking for clipping and 44 px minimum rows."
     },
     {
       "name": "interaction",
       "result": "passed",
-      "evidence": "In Chromium and WebKit checked hit targets on every named launcher row, then opened samples through text, image and arrow by mouse and touch at 837 × 785. Tested dropdown commitment, focus, zoom presets, outside dismissal and fade removal after scrolling Export. Chromium dispatched touch gestures for scrolling, swipe, slider editing, panel expansion and dismissal, pinch, pan, cancellation and rotation. Also checked interrupted motion and red canvas continuity."
+      "evidence": "In Chromium and WebKit checked hit targets on every named launcher row, then opened samples through text, image and arrow by mouse and touch at 837 × 785. Tested dropdown commitment, focus, zoom presets, outside dismissal and fade removal after scrolling Export. Chromium dispatched touch gestures for scrolling, swipe, slider editing, panel expansion and dismissal, pinch, pan, cancellation and rotation. Also checked interrupted motion and red canvas continuity. Chromium and WebKit confirmed Music was absent on mobile and desktop, style navigation skipped it, and direct URLs, style queries and saved links opened Solid."
     },
     {
       "name": "preview-export-parity",
       "result": "passed",
-      "evidence": "Both engines passed 129 zoom pixel checks each over 20 styles and seven themes. Compared Triangle Grid header SVG, downloaded SVG and 1160 × 762 PNG at Fit and 400% at DPR 3. Browser smoke downloaded SVGs for 18 styles and checked PNG signatures in each engine. No new GIF encoding check."
+      "evidence": "Both engines passed 129 zoom pixel checks each over 20 styles and seven themes. Compared Triangle Grid header SVG, downloaded SVG and 1160 × 762 PNG at Fit and 400% at DPR 3. Browser smoke downloaded SVGs for 18 styles and checked PNG signatures in each engine. No new GIF encoding check. In both engines the SVG from a recovered Music snapshot matched a Solid export byte for byte."
     },
     {
       "name": "physical-devices",

@@ -564,25 +564,9 @@ function getWorkspaceDisplaySize() {
   };
 }
 
-const AVAILABLE_STYLE_VALUES = new Set([
-  'solid', 'ruler', 'ticker', 'binary', 'waveform', 'circles',
-  'numeric', 'morse', 'nucleotide', 'circles-gradient', 'grid',
-  'neural-network', 'triangle-grid', 'triangles',
-  'fibonacci-sequence', 'union', 'wave-quantum', 'well-modes', 'rabi',
-  'runway', 'lunar', 'truss', 'music', 'graph'
-]);
-
-const UNAVAILABLE_STYLE_VALUES = new Set([
-]);
-
-const ROUTABLE_STYLE_VALUES = new Set(
-  Array.from(AVAILABLE_STYLE_VALUES).filter(style => !UNAVAILABLE_STYLE_VALUES.has(style))
-);
-
+// First paint, link routing and the live renderer must agree on availability.
 function normalizeStyleValue(style) {
-  if (style === 'staff') return 'solid';
-  if (style === 'matrix') return 'solid';
-  return ROUTABLE_STYLE_VALUES.has(style) ? style : 'solid';
+  return window.GeneratorRoutes.normalizeStyleValue(style);
 }
 
 const RESETTABLE_GROUP_STYLE_MAP = {
