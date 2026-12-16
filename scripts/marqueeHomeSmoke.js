@@ -81,6 +81,7 @@ async function main() {
           name: link.textContent.trim(), route: new URL(link.href).pathname, src: link.querySelector('img').src
         })));
         assert.deepEqual(named.map(link => link.name), named.map(link => link.name).sort((a,b) => a.localeCompare(b)));
+        assert.equal(named.find(link => link.route.endsWith('/generator/union/'))?.name, 'Rensselaer Union');
         assert.equal(new Set(named.map(link => link.route)).size, styles.length);
         assert.equal(new Set(named.map(link => link.src)).size, styles.length);
         await view.tap();

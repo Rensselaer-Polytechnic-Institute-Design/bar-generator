@@ -80,8 +80,9 @@ async function main() {
     await page.locator('#p5-container canvas[data-preview-ready="true"]').waitFor();
     const labels = await page.locator('.control-select').evaluateAll(selects => selects.flatMap(select =>
       [...select.options].map(option => ({ value: option.value, label: option.textContent.trim() }))));
-    assert.ok(labels.every(({ label }) => label === 'RENSSELAER UNION' || label !== label.toUpperCase()), 'native option labels use natural case');
+    assert.ok(labels.every(({ label }) => label !== label.toUpperCase()), 'native option labels use natural case');
     assert.ok(labels.some(({ label }) => label === 'Artemis II'));
+    assert.ok(labels.some(({ value, label }) => value === 'union' && label === 'Rensselaer Union'));
     assert.ok(labels.some(({ label }) => label === 'Runway — RPI Flying Club'));
 
     for (let n = 0; n < 8; n++) {
@@ -148,6 +149,12 @@ async function main() {
     assert.equal(await desktop.locator('#style-select + .custom-select-trigger').evaluate(e => getComputedStyle(e).textTransform), 'uppercase');
     assert.equal(await desktop.locator('#style-select').isVisible(), false);
     assert.equal(await desktop.locator('.mobile_controls-header').isVisible(), false);
+    const picker = desktop.locator('#style-select + .custom-select-trigger');
+    await picker.click();
+    const union = desktop.locator('#style-select-options [data-value="union"]');
+    assert.equal((await union.innerText()).trim(), 'Rensselaer Union');
+    await union.click();
+    assert.equal((await picker.innerText()).trim(), 'Rensselaer Union');
     assert.deepEqual(errors, []);
     console.log(`${browserName}: native casing, repeated/two-toggle menu stability, per-frame canvas sizing, focus/Escape, simulated keyboard viewport, orientation and desktop caps passed`);
   } finally { await browser.close(); }

@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-16",
   "reviewer": "OpenAI GPT-6 via Codex, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "cfe532115f5a58bd48bb3eba8f2e84d768295058b3236d2ad03b99ff235935fe",
+  "changeFingerprint": "8b4c302462dbfdf978d5411757752219fc4a783722e2daba32c86c434cf638cf",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Short action labels describe the task. The style list takes names and group labels from the shared picker, including the existing organization names and Under Construction status. Keyboard and touch instructions describe the implemented gestures.",
+      "rationale": "Short action labels describe the task. The style list takes names and group labels from the shared picker, including the existing organization names and Under Construction status. The launcher and both pickers preserve the established capitalization of Rensselaer Union. Keyboard and touch instructions describe the implemented gestures.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -93,7 +93,7 @@
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium and WebKit covered portrait, short landscape, tablet, desktop and embedded layouts. Inspected screenshots of the dock, themes, launcher rows, named samples, style list, parameters, zoom and export. Checked all 24 styles at 320 × 568 in Chromium. Browsers exercised keyboard navigation and focus return, mobile theme changes, launcher text contrast of at least 4.5:1, simulated keyboard shrink and reduced motion."
+      "evidence": "Chromium and WebKit covered portrait, short landscape, tablet, desktop and embedded layouts. Inspected screenshots of the dock, themes, launcher rows, named samples, style list, parameters, zoom and export. Verified Rensselaer Union in the alphabetical launcher, mobile style name, list and panel title, and desktop dropdown and selected value through reload in both engines. Checked all 24 styles at 320 × 568 in Chromium. Browsers exercised keyboard navigation and focus return, mobile theme changes, launcher text contrast of at least 4.5:1, simulated keyboard shrink and reduced motion."
     },
     {
       "name": "interaction",

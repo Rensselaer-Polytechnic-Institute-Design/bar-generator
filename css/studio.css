@@ -9,6 +9,10 @@
 
 .studio_mobile, #studio-grip { display: none; }
 
+/* Preserve the organization’s name in the desktop picker and its selected value. */
+#style-select:has(option[value="union"]:checked) + .custom-select-trigger,
+#style-select-options [data-value="union"] { text-transform: none; }
+
 /* Feedback on the chrome never animates the artwork or an exported diagram. */
 @media (prefers-reduced-motion: no-preference) {
   .sidebar_section-icon, .editor_size-track::before { transition: transform var(--studio-motion); }
