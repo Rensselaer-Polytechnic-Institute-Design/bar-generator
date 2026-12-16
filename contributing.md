@@ -2,7 +2,7 @@
 
 Choose the path that fits what you want to contribute.
 
-- **Report a bug or suggest an improvement.** For a bug, share the page or bar style, what you did, and what you expected. For an idea, explain what you’d change and who it would help. [Open the issue forms](https://github.com/tennitech/the-bar-generator/issues/new/choose)
+- **Report a bug or suggest an improvement.** For a bug, share the page or bar style, what you did, and what you expected. For an idea, explain what you’d change and who it would help. [Open the issue forms](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator/issues/new/choose)
 - **Make a change.** Start with [local setup](README.md#quick-start), then follow [the pull request steps](#submit-a-change). Small fixes can go straight to a pull request. If you lack write access, use a fork. [GitHub guide to contributing from a fork](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project)
 
 If you use a coding agent, start with the issue link or a short description of

@@ -3,11 +3,11 @@
   "reviewedOn": "2026-12-16",
   "reviewer": "Anthropic model via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "6426fd4674158be9a45874c0016ed9f6a207db959cb0345beeffc6a364cd6610",
+  "changeFingerprint": "48bd9bedf9761d6cd53f0247c91b318e0133088336dc76feca74da8056f37dce",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "Release steps describe the actual Content Block deploy behavior observed on December 16, so maintainers act on evidence.",
+      "rationale": "Links now send people to the repository and issue forms RPI Design actually maintains, so reports and contributions reach the current owners.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,35 +16,45 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Contributor instructions use RPI naming, plain steps, a specific observed error and a clear recovery action without claims or slogans.",
+      "rationale": "Only URLs change in visible copy. The new status and handoff notes use RPI and the full organization name without using Rensselaer alone, and state plainly what moved and what stayed.",
       "sources": [
         "naming-conventions",
         "voice-tone"
       ]
     },
     "interface": {
-      "status": "not-applicable",
-      "rationale": "Public documentation only. No interface, media, output or asset changes.",
-      "sources": []
+      "status": "reviewed",
+      "rationale": "The header GitHub button keeps its icon, label, size, color, focus style and new-tab behavior; only its href changes. The in-app issue report keeps its prefilled title and context and opens the new repository's issue form. The main.js cache query changes so returning visitors load the corrected link.",
+      "sources": [
+        "design-principles",
+        "color",
+        "typography",
+        "pattern"
+      ]
     },
     "bar-and-exports": {
-      "status": "not-applicable",
-      "rationale": "Public documentation only. No interface, media, output or asset changes.",
-      "sources": []
+      "status": "reviewed",
+      "rationale": "main.js changes only the GITHUB_NEW_ISSUE_URL constant, and the generator shell changes only a link and the script cache query. Bar geometry, rendering, palette, export paths and output files are untouched.",
+      "sources": [
+        "logo-system",
+        "the-bar",
+        "color",
+        "pattern"
+      ]
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "Public documentation only. No interface, media, output or asset changes.",
+      "rationale": "Only repository and issue URLs change. No images, audio, video, logo assets, fonts or third-party files change.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "Public documentation only. No interface, media, output or asset changes.",
+      "rationale": "Only repository and issue URLs change. No images, audio, video, logo assets, fonts or third-party files change.",
       "sources": []
     },
     "governance": {
       "status": "reviewed",
-      "rationale": "The public guide documents the release check and recovery order without private diffs, tokens or release evidence; private source and its upload check stay in the private repository.",
+      "rationale": "Package metadata and the private security contact point to the transferred repository so security reports reach RPI Design. The handoff note records the completed transfer and Pages move. No policy rule, check or source record changes.",
       "sources": [
         "home",
         "about-our-brand",
@@ -80,13 +90,13 @@
       "B09",
       "B10"
     ],
-    "disposition": "The decorative UI icon does not rely on any interpretation currently open in B01–B10."
+    "disposition": "The URL update does not rely on any interpretation currently open in B01–B10."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-contributor-documentation",
-  "approvalRationale": "Contributor release instructions and a status note only. No change to the generator or its artwork.",
+  "approvalStatus": "not-required-for-link-maintenance",
+  "approvalRationale": "Repository and issue link maintenance after the ownership transfer. No change to the bar, artwork, colors, type or exports.",
   "approvalEvidence": "No formal institutional approval claimed.",
-  "publicationScope": "Public release-guide and status documentation. The block source and its upload check stay in the private repository.",
+  "publicationScope": "Public repository links, metadata and handoff notes. No private block source or release evidence.",
   "checks": [
     {
       "name": "brand-policy",
@@ -96,17 +106,22 @@
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "All 1,298 tests passed across 106 suites on Node 22.24.0."
-    },
-    {
-      "name": "documentation-links",
-      "result": "passed",
-      "evidence": "Checked the new #deploy-and-publish-privately anchor from project_status.md and the npm run check:upload command against the private block branch."
+      "evidence": "All 1,298 tests passed across 106 suites on Node 22.23.5."
     },
     {
       "name": "rendered-ui",
+      "result": "passed",
+      "evidence": "Headless Chromium at 1440 x 900 loaded /generator/?style=solid from the local preview with no page errors. It requested main.js?v=20261216-repo-links, the header GitHub button rendered unchanged and linked to the RPI Design repository, and buildGitHubIssueUrl() returned the new repository's issues/new URL with the prefilled title and context. Keyboard focus and contrast are unchanged because no markup or CSS changed."
+    },
+    {
+      "name": "preview-export-parity",
       "result": "not-applicable",
-      "evidence": "No site or runtime changes."
+      "evidence": "No rendering or export code changed; only a URL constant and a script cache query."
+    },
+    {
+      "name": "owner-acceptance",
+      "result": "pending",
+      "evidence": "Dakota requested the change. Testing and acceptance are pending."
     }
   ]
 }

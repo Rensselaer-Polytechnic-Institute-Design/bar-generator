@@ -415,7 +415,7 @@ const themeClassByColorMode = {
 
 // Set this to a deployed Google Apps Script web app URL to send reports directly into a Google Sheet.
 const BUG_REPORT_APPS_SCRIPT_URL = '';
-const GITHUB_NEW_ISSUE_URL = 'https://github.com/tennitech/the-bar-generator/issues/new';
+const GITHUB_NEW_ISSUE_URL = 'https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator/issues/new';
 const SURPRISE_TEXT_OPTIONS = [
   'RPI',
   'BUILD',
