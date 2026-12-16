@@ -2,7 +2,7 @@
 
 ## Current operation
 
-The repo is public and owned by tennitech. Kaden is the current administrator; d-kote has write access. These are the roles checked on October 27, 2026, not a permanent assignment.
+RPI Design owns the [public generator](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator) and the [private Frontify block](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator-frontify). Verify access to each repository separately.
 
 Use branches and pull requests for all changes to `main`. The main ruleset requires the Unit tests check and resolved review conversations. It blocks force pushes and deletion. It requires no second approval while Kaden is the primary developer. No account is a required code owner today, so work does not depend on a personal approval.
 
@@ -13,7 +13,7 @@ to record acceptance, verify CI and issue closures, and confirm the public deplo
 
 ## RPI Brand Hub access and source
 
-Use the [RPI Brand Hub release guide](frontify_integration.md) to decide when
+Use the [RPI Brand Hub release guide](frontify_integration.md#where-to-make-the-change) to decide when
 a Pages deployment is enough and when the private Content Block needs a
 separate release and Marketplace update. Follow the
 [student-to-Dakota handoff](frontify_integration.md#hand-off-a-content-block-release-to-dakota)
@@ -28,14 +28,12 @@ and their RPI contact details in the team's internal handoff. Have the
 successors verify access with their own accounts. Brand Hub sign-in alone
 does not grant release access.
 
-Put the wrapper source, manifest, lockfile, tests, and last known working
-release in a versioned location controlled by RPI. Add the source location
-and current installed version to the internal handoff. The generator repo
-does not contain the wrapper source. Past release archives on personal
-machines are transfer copies. Have a successor run the release checks from
-the shared source and verify the live guideline with the Account Admin.
-If there is an approved wrapper release before transfer, have them apply and
-verify it together.
+Keep the wrapper source, tests, manifest and lockfile in the private repo.
+Have a successor open the reviewed commit on their computer and run the
+[private checks](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator-frontify#update-the-source).
+Record the installed version, matching source revision and last working
+release in the private handoff. Verify the live guideline with the Account
+Admin. GitHub access and Frontify release permissions are separate.
 
 ## Tests and cost controls
 
@@ -53,7 +51,7 @@ On October 27, 2026, GitHub billing showed no valid payment method and rejected 
 2. Confirm software ownership and asset permissions. Complete references/asset_licensing.md and review the October 27 source checklist in references/rpi_brand_guidelines.md. Confirm the solid-bar size qualification, club approval route, and font redistribution rights. Keep valid copyright notices; do not assign ownership by editing a notice.
 3. Keep the integrated audit checks passing. Review the remaining manual accessibility, physical-device, Safari, and brand approval checks in references/site_audit_2026-09-29.md.
 4. Add the successors while Kaden is available. Have them submit, review, merge, and check one real site change.
-5. Transfer the repo to the agreed RPI organization. Confirm that the organization permits public repositories and the required settings. Update local remotes, README links, issue contact links, and integrations. Git repo links redirect after transfer; GitHub Pages URLs do not automatically redirect.
+5. Verify the completed transfer to the RPI organization. Confirm that the organization permits public repositories and the required settings. Update local remotes, README links, issue contact links, and integrations. Git repo links redirect after transfer; GitHub Pages URLs do not automatically redirect.
 6. Create a maintainers team. Give active maintainers write access and staff owners administrative control. Set organization default access to read. Require one approval from another maintainer on `main`. Add .github/CODEOWNERS using the real team name, including ownership of workflow and policy files. Do not make Kaden a required owner.
 7. Check that rules, required tests, private vulnerability reports, Pages deployment, Actions permissions, and $0 billing controls work under the new owner. Limit any emergency ruleset bypass to continuing staff owners and document its use.
 8. Inventory DNS, hosting, accounts, and deployment credentials with the sponsor. Complete the [RPI Brand Hub handoff](#rpi-brand-hub-access-and-source). Transfer project access, replace personal credentials, and test the Pages URL and Brand Hub embed. Keep personal logins private.

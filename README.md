@@ -1,10 +1,10 @@
 # The Bar Generator
 
-[![Checks](https://github.com/tennitech/the-bar-generator/actions/workflows/checks.yml/badge.svg)](https://github.com/tennitech/the-bar-generator/actions/workflows/checks.yml)
+[![Checks](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator/actions/workflows/checks.yml/badge.svg)](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator/actions/workflows/checks.yml)
 
 A browser tool for Rensselaer Polytechnic Institute (RPI) bar designs. Choose a pattern, adjust its controls, and export an SVG or PNG. The asset menu also copies SVG and PNG images where supported. Ticker, Waveform, and Gradient also support looping GIF exports.
 
-**[Open the generator](https://tennitech.github.io/the-bar-generator/)** · **[Report a bug or suggest an idea](https://github.com/tennitech/the-bar-generator/issues/new/choose)** · **[Make your first contribution](contributing.md)**
+**[Open the generator](https://rensselaer-polytechnic-institute-design.github.io/bar-generator/)** · **[Report a bug or suggest an idea](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator/issues/new/choose)** · **[Make your first contribution](contributing.md)**
 
 Choose **Bar + RPI** (the default complete mark) or **Bar only** in the export menu. **High resolution · Recommended** is selected by default. PNG exports and copies contain 4096 px of artwork width, on a 4752 × 3121 px complete-mark canvas or 4752 × 951 px bar-only canvas. **Smaller file** retains 1000 px artwork width on 1160 × 762 / 1160 × 232 px canvases. GIF keeps its separate 2000/1000 px artwork limits; its actual dimensions appear before download. All include proportional clear space and a transparent background. SVG remains vector at either size. GIF uses binary transparency; PNG preserves smooth partial alpha. See [export sizes, timing, and measured cost](references/transparent_gif_exports.md) and [high-resolution verification](references/high_resolution_exports.md).
 
@@ -37,11 +37,17 @@ The tool is a place to explore meaningful systems with technical precision. Keep
 
 The site uses HTML, CSS, JavaScript, p5.js, and Web Audio. There is no build step or application framework. npm installs test tools, not site runtime files.
 
+## Working on the RPI Brand Hub
+
+Start with the [Frontify guide](references/frontify_integration.md#where-to-make-the-change).
+The generator lives here. RPI maintains the embed in the
+[private Content Block repository](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator-frontify).
+
 ## Quick start
 
 ```sh
-git clone https://github.com/tennitech/the-bar-generator.git
-cd the-bar-generator
+git clone https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator.git
+cd bar-generator
 python3 scripts/test_server.py --port 8000
 ```
 

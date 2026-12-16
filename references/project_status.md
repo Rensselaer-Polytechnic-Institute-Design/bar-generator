@@ -1,3 +1,10 @@
+## December 16 Frontify source ownership
+
+RPI Design maintains the [private Content Block](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator-frontify)
+separately from the public generator. The [Frontify guide](frontify_integration.md#where-to-make-the-change)
+routes changes to the appropriate checkout and covers paired releases.
+Verify the installed block against its reviewed commit before publication.
+
 ## December 9 bulk export
 
 Download all packages the current export choices as one ZIP. It reuses the
@@ -306,8 +313,7 @@ The release ZIP instructions cover downloads, checksum verification, folder
 setup, and one command at a time for first-time release owners. The
 [maintenance handoff](maintenance_handoff.md#rpi-brand-hub-access-and-source)
 tracks successor access and custody of the wrapper source, which is outside
-this repository. The RPI-controlled source location, successor access, and
-current installed version still need confirmation.
+this repository. The December 16 update records the source location. Confirm successor access and the installed version separately.
 
 ## December 8 local preview status updates
 

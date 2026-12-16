@@ -2,15 +2,43 @@
 
 The [Bar Generator guideline](https://brand.rpi.edu/document/4#/-/the-bar-generator)
 uses RPI’s private Frontify Content Block to load the static
-[GitHub Pages generator](https://tennitech.github.io/the-bar-generator/).
+[GitHub Pages generator](https://rensselaer-polytechnic-institute-design.github.io/bar-generator/).
 The block controls the embed URL, frame permissions, and how the generator fits
 inside the Brand Hub.
+
+## Where to make the change
+
+Start in the [public generator](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator). Compare the affected route
+on Pages and inside the Brand Hub. Check the frame, browser permissions and
+message handling when only the embed fails. If you cannot inspect the signed-in
+page, record that limitation.
+
+- **Generator UI, bars, export generation or the generator side of a message**
+  belong in this public repository. Ordinary site edits flow through Pages.
+- **Frame URL, sandbox, permissions, host layout, block settings, manifest or
+  the parent side of a message** belong in the
+  [private block repository](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator-frontify). Follow its
+  [source steps](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator-frontify#update-the-source).
+  Open a separate checkout outside the public tree. Read its agent instructions,
+  edit the source and tests there, and run its checks. A release ZIP is a
+  transfer copy. Keep the reviewed changes in Git.
+- **Both sides** need separate branches, tests and PRs in the affected repos.
+  Keep the generator compatible with the installed block. Test the pair and
+  record the public PR and deployed revision in the private PR. Describe the
+  dependency and visible result in public. Keep private diffs, artifacts,
+  internal links to changes and credentials in the authorized workspace.
+
+If the private link returns 404 or access is denied, verify the signed-in
+GitHub account. Ask Dakota or the RPI backup for access or a handoff. Include
+the failing route, steps, expected result and checks already run. Continue
+independent public work. Keep the block change pending until an authorized
+maintainer updates the private source.
 
 | What changed | Where to release |
 | --- | --- |
 | Generator code, styles, or assets only | Merge the generator PR and verify GitHub Pages. Reload the existing Brand Hub page and test the change inside the block. |
 | Content Block source, manifest, embed URL, or frame permissions | Release the existing private RPI block, then have an RPI Frontify Account Admin apply the Marketplace update. |
-| Both | Deploy and verify the compatible generator on Pages first. Then release and update the block. [PR #235](https://github.com/tennitech/the-bar-generator/pull/235) is an example of the generator half of a paired release. |
+| Both | Deploy and verify the compatible generator on Pages first. Then release and update the block. [PR #235](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator/pull/235) is an example of the generator half of a paired release. |
 
 ## Hand off a Content Block release to Dakota
 
@@ -20,17 +48,17 @@ Use the same steps with the designated RPI backup.
 
 ### Developer prepares the release
 
-1. Share the reviewed wrapper commit or tag in the RPI-controlled source
-   location. Include the manifest, lockfile, source, and tests. If the shared
-   source location is unavailable, transfer a reviewed source ZIP and a separate,
-   matching `.sha256` file through an RPI-approved channel. Exclude credentials,
+1. Send the private commit link and live test to the authorized release
+   owner. Use a ZIP and matching `.sha256` file only for an approved offline
+   handoff to someone authorized to receive the source. Include the manifest,
+   lockfile, source, and tests. Exclude credentials,
    local configuration with secrets, and `node_modules`.
-2. In the PR or internal release note, give Dakota the exact source revision
+2. In the private PR or internal release note, give Dakota the exact source revision
    or ZIP and checksum, what changed, the local checks performed, and one
    action to repeat on the live guideline. For a paired release, include the
    generator PR, deployed commit, and verified Pages URL. State where the
    release stopped and who takes the next step.
-3. Include a root `README.md` in a source ZIP. Use the
+3. **ZIP only.** Include a root `README.md` in the archive. Use the
    [recipient steps below](#dakota-releases-from-his-computer) with the actual
    ZIP, checksum, and folder names. Include the release note to use, the RPI
    Marketplace link, and one live action with its expected result. Rehearse
@@ -49,8 +77,9 @@ Use the same steps with the designated RPI backup.
 
 ### Dakota releases from his computer
 
-1. Start with the [ZIP setup](#open-a-release-zip-on-your-mac) or open the
-   exact reviewed wrapper revision in a clean checkout.
+1. Follow the [private checkout steps](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator-frontify#release-a-reviewed-commit)
+   for the reviewed commit. If you received an approved offline package,
+   use the [ZIP setup](#open-a-release-zip-on-your-mac).
 2. Open `frontify-block` in Terminal. Check the
    [release prerequisites](#before-a-content-block-release) and run the
    [check-only preflight](#check-only-preflight). Sign in with your RPI account
@@ -126,8 +155,8 @@ use the window you already opened. Review the result before publication.
 
 ## Dakota develops and releases the change
 
-Use the same review and test steps when you write the change yourself in
-Codex, Replit, or another tool. Record the exact wrapper revision and confirm
+Use the [private source steps](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator-frontify#update-the-source)
+when you develop a block change in Codex, Replit, or another tool. Record the exact wrapper revision and confirm
 what needs to ship using the table above.
 
 - **Terminal or Codex on the release computer:** Use the reviewed wrapper
@@ -138,8 +167,8 @@ what needs to ship using the table above.
   candidate to the approved wrapper repository. On the release Mac, open a
   clean local checkout, fetch the remote, and check out the exact reviewed
   commit. Run the folder and file checks above before preflight.
-  If there is no shared wrapper repository yet, use the source ZIP handoff
-  above. Run Frontify sign-in and release from your computer. Keep Frontify
+  Use only workspaces approved for the private source. Run Frontify sign-in
+  and release from your computer. Keep Frontify
   release credentials out of the hosted workspace and agent chats.
   [Replit Git instructions](https://docs.replit.com/features/workspace-tools/git-interface)
 
@@ -167,9 +196,11 @@ and expiry only while the preview is available.
 ### Check-only preflight
 
 Keep the Terminal window in `frontify-block`. Run these commands in order.
-A passing preflight does not publish the block.
+A passing preflight does not publish the block. If you already ran
+`npm run check` after a clean install on this exact revision here, continue
+at step 6. For older archives, use the individual checks below.
 
-1. Check that Node.js is 22.14 or newer and meets the lockfile requirements.
+1. Check that Node.js is version 24, as used by the private block checks.
 
    ```sh
    node --version
@@ -196,7 +227,7 @@ A passing preflight does not publish the block.
 5. Run lint. Resolve errors before continuing.
 
    ```sh
-   ./node_modules/.bin/eslint src
+   npm run lint
    ```
 
 6. Sign in to RPI Frontify. Complete sign-in in your browser, then return
@@ -272,7 +303,7 @@ older uploaded draft does not go live.
    changes, check that the prefilled GitHub draft opens in a separate tab and
    the generator stays open. [Embedded export checks](frontify_exports.md)
 4. Record the generator commit, wrapper source revision, published and
-   installed versions, and what passed on which devices in the PR or release
+   installed versions, and what passed on which devices in the private PR or internal release
    record. If the installed version or a live check is pending, record that
    separately from the Pages deployment and private publication.
 
