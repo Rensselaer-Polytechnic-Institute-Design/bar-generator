@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-16",
-  "reviewer": "OpenAI Codex, self-review",
+  "reviewer": "Anthropic model via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "db42ddd6eee29849214ab0749b3b33e28e61a51e94625c76eaa0ec50ed638aef",
+  "changeFingerprint": "6426fd4674158be9a45874c0016ed9f6a207db959cb0345beeffc6a364cd6610",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "Contributors can trace the generator and host to their RPI Design repositories.",
+      "rationale": "Release steps describe the actual Content Block deploy behavior observed on December 16, so maintainers act on evidence.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Manual and agent instructions identify the source, access route, checks and deployment order.",
+      "rationale": "Contributor instructions use RPI naming, plain steps, a specific observed error and a clear recovery action without claims or slogans.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -44,7 +44,7 @@
     },
     "governance": {
       "status": "reviewed",
-      "rationale": "The public project directs agents to the private repository for wrapper changes and keeps private evidence there.",
+      "rationale": "The public guide documents the release check and recovery order without private diffs, tokens or release evidence; private source and its upload check stay in the private repository.",
       "sources": [
         "home",
         "about-our-brand",
@@ -80,28 +80,28 @@
       "B09",
       "B10"
     ],
-    "disposition": "The decorative UI icon does not rely on any interpretation currently open in B01\u2013B10."
+    "disposition": "The decorative UI icon does not rely on any interpretation currently open in B01–B10."
   },
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-contributor-documentation",
-  "approvalRationale": "Contributor verification and handoff text only. No change to the generator or its artwork.",
+  "approvalRationale": "Contributor release instructions and a status note only. No change to the generator or its artwork.",
   "approvalEvidence": "No formal institutional approval claimed.",
-  "publicationScope": "Local workflow documentation. Private source stays in the private repository.",
+  "publicationScope": "Public release-guide and status documentation. The block source and its upload check stay in the private repository.",
   "checks": [
     {
       "name": "brand-policy",
       "result": "passed",
-      "evidence": "Verified source records and final changed-file fingerprint."
+      "evidence": "Brand guard passed with the recorded changed-file fingerprint."
     },
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "All 1,298 tests passed across 106 suites on Node 24."
+      "evidence": "All 1,298 tests passed across 106 suites on Node 22.24.0."
     },
     {
       "name": "documentation-links",
       "result": "passed",
-      "evidence": "Verified cross-repository guide anchors, local paths and command syntax."
+      "evidence": "Checked the new #deploy-and-publish-privately anchor from project_status.md and the npm run check:upload command against the private block branch."
     },
     {
       "name": "rendered-ui",

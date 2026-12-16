@@ -271,21 +271,38 @@ and route the release to Dakota or the designated RPI backup.
 
 ### Deploy and publish privately
 
-1. After approval, deploy the reviewed source.
+Run each command on its own. Don't paste deploy and publish together.
+
+1. Check which files deploy will upload. Deploy sends every file in
+   `frontify-block` except the patterns in `frontify-block/.gitignore`. It
+   doesn't read the repository's root `.gitignore`. Frontify rejects some
+   file types, such as a version-manager `mise.toml`. Continue only when the
+   check passes. If the block source has no `check:upload` script yet, run
+   `git status --ignored .` and remove any local file in this folder
+   that isn't part of the block.
+
+   ```sh
+   npm run check:upload
+   ```
+
+2. After approval, deploy the reviewed source.
 
    ```sh
    ./node_modules/.bin/frontify-cli deploy --entryPath src/index.ts --instance https://brand.rpi.edu
    ```
 
-2. Wait for deploy to succeed. Then publish privately with the release note
-   from the handoff in place of the example text.
+3. Continue only if deploy finishes without `An error occurred`. Then publish
+   privately with the release note from the handoff in place of the example
+   text.
 
    ```sh
    ./node_modules/.bin/frontify-cli publish --availability PRIVATE --instance https://brand.rpi.edu --release-notes "Describe this release."
    ```
 
 Use the existing app and deploy the current candidate before publishing so an
-older uploaded draft does not go live.
+older uploaded draft does not go live. Publish releases the last draft that
+was uploaded. If you published after a failed deploy, don't apply the
+Marketplace update. Fix the error, deploy again, then publish again.
 
 ## Apply the update in RPI’s Brand Hub
 

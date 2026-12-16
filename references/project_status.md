@@ -5,6 +5,12 @@ separately from the public generator. The [Frontify guide](frontify_integration.
 routes changes to the appropriate checkout and covers paired releases.
 Verify the installed block against its reviewed commit before publication.
 
+Known issue found during the December 16 release: `frontify-cli deploy`
+uploads every file in the block folder that its own `.gitignore` doesn't
+exclude. A local version-manager file made deploy fail, and the publish
+that ran afterward released the previous draft. The [release guide](frontify_integration.md#deploy-and-publish-privately)
+now checks the upload list and publishes only after a successful deploy.
+
 ## December 9 bulk export
 
 Download all packages the current export choices as one ZIP. It reuses the
