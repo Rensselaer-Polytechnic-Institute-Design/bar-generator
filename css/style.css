@@ -3638,6 +3638,7 @@ body { min-height: 0; }
     touch-action: pan-y pinch-zoom;
   }
   .control-slider::-webkit-slider-runnable-track { height: 2px; background: var(--slider-track); }
+  .slider-control { --slider-thumb-width: 1.25rem; }
   .control-slider::-webkit-slider-thumb { width: 1.25rem; height: 1.75rem; margin-top: -0.8125rem; border-radius: 0.25rem; }
   .control-slider::-moz-range-track { height: 2px; background: var(--slider-track); }
   .control-slider::-moz-range-thumb { width: 1.25rem; height: 1.75rem; border-radius: 0.25rem; }
@@ -4626,6 +4627,15 @@ body .color_theme-select:has(> .custom-select-trigger:focus-visible) .color_them
 .motion_speed-marks { position: relative; height: 1.25rem; margin-inline: calc(var(--slider-thumb-width) / 2); pointer-events: none; color: var(--text-secondary); }
 .motion_speed-mark { position: absolute; top: 0; transform: translateX(-50%); font-family: "RPIGeistMono", monospace; font-size: 0.625rem; line-height: 1.25rem; }
 .motion_speed-mark::before { content: ''; display: block; width: 1px; height: 0.25rem; margin-inline: auto; background: currentColor; opacity: 0.45; }
+/* Waveform Type stops: one icon per single-oscillator shape, centred under its whole value. */
+.waveform_type-marks { position: relative; height: 1rem; margin: 0.125rem calc(var(--slider-thumb-width) / 2) 0; pointer-events: none; color: var(--text-secondary); }
+.waveform_type-mark { position: absolute; top: 0; display: block; line-height: 0; transform: translateX(-50%); transition: color var(--duration-fast) ease; }
+.waveform_type-mark.is-sine { left: 0%; }
+.waveform_type-mark.is-sawtooth { left: 33.3333%; }
+.waveform_type-mark.is-square { left: 66.6667%; }
+.waveform_type-mark.is-pulse { left: 100%; }
+.waveform_type-mark.is-active { color: var(--text-primary); }
+.waveform_type-icon { display: block; width: 1.5rem; height: 1rem; }
 
 
 /* Keyboard guide shares the existing modal surface and every active theme token. */

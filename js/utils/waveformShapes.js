@@ -24,7 +24,13 @@
     if (shapes.length === 1) return `${shapes[0].name}, pure`;
     return `Blend: ${shapes.map(part => `${Math.round(part.share * 100)}% ${part.name}`).join(', ')}`;
   }
-  const api = { NAMES, MIN_TYPE, MAX_TYPE, PURE_STEP, clamp, isPure, snap, parts, label, valueText };
+  // Highlight the stop icon only when Type sits exactly on that single shape.
+  function syncMarks(slider) {
+    const marks = slider?.parentElement?.querySelectorAll('[data-waveform-stop]') || [];
+    const stop = isPure(slider?.value) ? snap(slider.value) : -1;
+    marks.forEach(mark => mark.classList.toggle('is-active', Number(mark.dataset.waveformStop) === stop));
+  }
+  const api = { NAMES, MIN_TYPE, MAX_TYPE, PURE_STEP, clamp, isPure, snap, parts, label, valueText, syncMarks };
   root.WaveformShapes = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

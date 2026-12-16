@@ -74,7 +74,7 @@ function fixture(random = 0) {
   context.gradientSpeedDisplay = { textContent: '' };
   context.updateUrlParameters = () => { if (context.currentStaffNotes.length) fields['staff-notes-input'].value = context.MusicStyle.serialize(context.currentStaffNotes); context.ParameterControls.refresh(); };
   for (const name of source.slice(source.indexOf('function resetStyleParameters'), source.indexOf('function getBugReportContextLabel'))
-    .matchAll(/\b(update\w+|syncMotionToggleState|syncWaveformPureMode|syncAllCustomSelects|resetCirclePatternCache|resetSequencePreviewState|handleBinaryInput|requestUpdate)\(/g)) {
+    .matchAll(/\b(update\w+|syncMotionToggleState|syncWaveformSnapMode|syncAllCustomSelects|resetCirclePatternCache|resetSequencePreviewState|handleBinaryInput|requestUpdate)\(/g)) {
     context[name[1]] ||= jest.fn();
   }
   vm.createContext(context);

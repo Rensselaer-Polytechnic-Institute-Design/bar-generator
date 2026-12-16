@@ -66,6 +66,7 @@ html[data-editor-size="large"] #app-sidebar .select_style-preview { flex-basis: 
 html[data-editor-size="large"] #app-sidebar .select_grouped { --dropdown-group-height: 2.5rem; }
 html[data-editor-size="large"] #app-sidebar .slider_value-group { align-items: center; }
 html[data-editor-size="large"] .sidebar_scroll-cue { height: 1.75rem; }
+html[data-editor-size="large"] #app-sidebar .slider-control { --slider-thumb-width: 1.5rem; }
 html[data-editor-size="large"] #app-sidebar .control-slider {
   --slider-thumb-width: 1.5rem;
   height: var(--editor-large-target);

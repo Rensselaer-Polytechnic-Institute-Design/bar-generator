@@ -3,11 +3,11 @@
   "reviewedOn": "2026-12-16",
   "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "2e8c2cfa61cf4754a66c22fbefcc669fd8362f07b1b8c38d163dd9606073834d",
+  "changeFingerprint": "25e9959f5b01729666b85fb4108a5ba19bee31850de71293fad7dd83c4da320f",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "Adds an explicit choice between blended and single-oscillator Waveform types, so people can explore the system and also pick a precise, documented state.",
+      "rationale": "Adds an explicit choice between blended and single-oscillator Waveform types and shows where each shape sits, so people can explore the system and also pick a precise state.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "The PURE SHAPES label, hint and screen-reader value text state what the control does and the actual gain shares, in plain language without claims or slogans. Blended values no longer borrow the nearest pure name.",
+      "rationale": "The owner-chosen SNAP TO WAVEFORM label and the screen-reader value text state what the control does and the actual gain shares, without claims or slogans. The explanatory hint under Type was removed at the owner's request; the icons and label carry the meaning.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Reuses the existing switch, control-hint and slider styles, tokens and fonts. Native checkbox and range keep keyboard access; red appears only in the existing active switch state, and state is also given by the label and value text. Checked at 1280x687 and 390x844 with no horizontal overflow.",
+      "rationale": "Reuses the existing switch and slider styles, tokens and fonts. New stop icons are 24x16 line drawings in currentColor using only polylines (primitive geometry, no fill, gradient or imagery); inactive icons use the secondary text color and the current pure stop uses the primary ink, never red. Icons are aria-hidden and state is also given by the label and value text. Native checkbox and range keep keyboard access. Checked dark and light themes at 1280x687 and 390x844 with no overflow; icons centre under each stop within 1px.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "No change to synthesis, scope geometry, logo vectors, viewport or export paths. Pure mode only restricts Type to whole values that already existed; preview and exports render the same PCM for a given Type. The shape names are derived from the same gain formula as waveformAudio.js and a unit test checks they agree.",
+      "rationale": "No change to synthesis, scope geometry, logo vectors, viewport or export paths. Snapping only restricts Type to whole values that already existed. Stop icons are interface marks, not bar artwork, and are documented as idealized shapes rather than plots of the synthesized signal.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -90,11 +90,11 @@
       "B09",
       "B10"
     ],
-    "disposition": "The Pure Shapes toggle does not rely on any interpretation currently open in B01–B10."
+    "disposition": "Snap to Waveform and its stop icons do not rely on any interpretation currently open in B01–B10."
   },
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-control-behaviour",
-  "approvalRationale": "Adds a mode to an existing Waveform control. No new artwork treatment, color, asset or geometry.",
+  "approvalRationale": "Adds a mode and decorative stop icons to an existing Waveform control. No new bar treatment, color, asset or geometry.",
   "approvalEvidence": "No formal institutional approval claimed. User acceptance of the preview is pending.",
   "publicationScope": "Public generator Waveform controls, labels, tests and documentation.",
   "checks": [
@@ -106,12 +106,12 @@
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "All 1,304 tests passed across 107 suites on Node 22.23.5."
+      "evidence": "All 1,305 tests passed across 107 suites on Node 22.23.5."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "scripts/waveformPureShapesSmoke.js passed in Chromium at 1280x687 and 390x844: blend label, snap on toggle, keyboard step, share-link restore, toggle off, Reset and a legacy ?waveformType=1.4 link. Screenshots reviewed."
+      "evidence": "scripts/waveformSnapSmoke.js passed in Chromium at 1280x687 and 390x844: blend label, snap on toggle, keyboard step, active icon, icon centring within 1px, share-link restore, toggle off, Reset and a legacy ?waveformType=1.4 link. Dark and light theme screenshots reviewed at 2x."
     },
     {
       "name": "preview-export-parity",

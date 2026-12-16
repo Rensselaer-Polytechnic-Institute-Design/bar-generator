@@ -161,11 +161,12 @@
       let value = field.value;
       if (display.id === 'waveform-type-display' && scope.WaveformShapes) {
         // Pure mode limits Type to whole stops before the runtime binds.
-        if (root.querySelector('#waveform-pure-toggle')?.checked) {
+        if (root.querySelector('#waveform-snap-toggle')?.checked) {
           field.step = String(scope.WaveformShapes.PURE_STEP);
           field.value = value = String(scope.WaveformShapes.snap(value));
         }
         field.setAttribute('aria-valuetext', scope.WaveformShapes.valueText(value));
+        scope.WaveformShapes.syncMarks(field);
         value = scope.WaveformShapes.label(value);
       }
       else if (display.id === 'waveform-note-display' && scope.WaveformNotes) {

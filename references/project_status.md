@@ -1,14 +1,17 @@
-## December 16 Waveform Pure Shapes
+## December 16 Waveform Snap to Waveform
 
-Waveform's Type slider still blends neighboring shapes by default. A new
-**Pure Shapes** toggle (issue #281) limits Type to its four whole stops,
-Sine, Sawtooth, Square and Pulse, each a single unblended oscillator.
-Turning it on snaps to the nearest stop; turning it off keeps the shape
-and restores 0.01 steps. Between stops the label names both neighbors
-(for example SINE–SAWTOOTH) and screen readers hear the gain shares,
-instead of the nearest pure name. Share links keep the fine step, so
-existing blended links still open with the toggle off. The audio graph,
-scope, GIF and static exports are unchanged. See [Waveform notes](waveform_notes.md#pure-shapes).
+Waveform's Type slider still blends neighboring shapes by default. Four
+line icons under the slider mark where Sine, Sawtooth, Square and Pulse
+sit; the icon for the current pure shape is drawn in the primary ink.
+A new **Snap to Waveform** toggle (issue #281) limits Type to those four
+whole stops, each a single unblended oscillator. Turning it on snaps to
+the nearest stop; turning it off keeps the shape and restores 0.01 steps.
+Between stops the label names both neighbors (for example SINE–SAWTOOTH)
+and screen readers hear the gain shares. Share links keep the fine step,
+so existing blended links still open with the toggle off. The audio graph,
+scope, GIF and static exports are unchanged. Slider mark rows now read
+the larger touch and large-editor thumb widths, which also realigns the
+Motion speed marks in those layouts. See [Waveform notes](waveform_notes.md#snap-to-waveform).
 
 ## December 16 Frontify source ownership
 
