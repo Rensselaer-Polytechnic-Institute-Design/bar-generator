@@ -1,3 +1,5 @@
+For current source and release steps, see the [Frontify guide](frontify_integration.md#where-to-make-the-change). The dated checks below describe earlier configurations.
+
 # November 18 companion Content Block integration
 
 The user confirmed that PNG and SVG files saved from a custom iframe test
@@ -61,8 +63,8 @@ A reviewed, administrator-managed **cross-origin** embed could use:
 ```html
 <iframe
   title="RPI Bar Generator"
-  src="https://tennitech.github.io/the-bar-generator/generator/solid/"
-  allow="clipboard-write https://tennitech.github.io"
+  src="https://rensselaer-polytechnic-institute-design.github.io/bar-generator/generator/solid/"
+  allow="clipboard-write https://rensselaer-polytechnic-institute-design.github.io"
   sandbox="allow-scripts allow-same-origin allow-downloads">
 </iframe>
 ```

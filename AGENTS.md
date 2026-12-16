@@ -35,6 +35,15 @@ it followed the rules is not proof that the tool loaded the files.
 
 This file remains the canonical agent policy. `references/AGENTS.md` and older local rule files are supplementary references, not competing policy.
 
+## Frontify and Brand Hub work
+
+For a Brand Hub report, embedding change or release, first follow the
+[repository routing guide](references/frontify_integration.md#where-to-make-the-change).
+When the fix belongs to the Content Block, make and test the source change
+in the separate private repository. Read its AGENTS.md before editing. Keep
+private files outside this checkout. Report any access blocker and the
+remaining owner action. A public merge alone cannot release a block change.
+
 ## Mandatory Brand Review For Every Change
 
 - Follow `references/brand_policy.md` across algorithms, data, motion, audio, preview, header, exports, UI, copy, accessibility, media, documentation and release material. Its source archive separates official text, dated evidence, project applications and unresolved conflicts.
