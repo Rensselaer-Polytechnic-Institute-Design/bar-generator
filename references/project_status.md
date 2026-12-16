@@ -1,3 +1,25 @@
+## December 16 compact launcher and editor
+
+The launcher has touch playback controls and an alphabetical view of its
+generated samples. The list retains each example's settings and pauses lane
+movement while open. Reduced motion keeps the lanes still and hides playback.
+
+The compact editor groups Styles, Color, Adjust and Export in a persistent
+dock. The portrait sheet expands from its handle. Landscape uses a side
+panel. Both keep the preview visible while choosing a style, changing a
+theme or editing parameters. Styles without editable parameters open their
+explanation in Adjust. Report a Problem is in More options on compact layouts.
+A horizontal swipe at Fit changes style. Above Fit, one finger pans and two
+fingers zoom. Visible arrows in portrait offer a tap alternative.
+
+The compact controls use the same native selections and parameter events
+as the desktop sidebar. Layout motion, button feedback and desktop hover
+and disclosure transitions respect reduced motion. Rendering, scientific
+coordinates, playback clocks, filtering, export settings and permissions
+stay on their existing paths. Browser emulation covers touch, simulated
+keyboard height and rotation. Physical devices and owner acceptance remain
+pending.
+
 ## December 16 Waveform Snap to Waveform
 
 Waveform's Type slider still blends neighboring shapes by default. Four

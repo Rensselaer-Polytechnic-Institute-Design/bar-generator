@@ -11,7 +11,15 @@ Choose **Bar + RPI** (the default complete mark) or **Bar only** in the export m
 On Home, click or tap a bar to open its sample in the editor. Swipe to browse a
 row on touchscreens. Press **Space** to pause or resume the scrolling rows.
 Hover or keyboard focus holds an individual lane. The launcher respects your
-device’s reduced-motion setting.
+device’s reduced-motion setting. On phones, use the pause button or open
+**Browse by name** to choose a still example from an alphabetical list.
+
+On a narrow screen, **Styles**, **Color**, **Adjust** and **Export** stay at
+the bottom. At Fit, swipe across the preview to try another bar. In portrait
+you can also use the arrows or tap the style name to see the list. Tap or
+drag the handle up for more room to edit. Drag down or choose **Done** to
+close the panel. Pinch to enlarge the design and drag to inspect it.
+**Adjust** also includes the bar explanation and the More options menu.
 
 Public Share controls are currently unavailable. Existing snapshot links still
 load. Downloads and image copying stay in the embedded generator; access

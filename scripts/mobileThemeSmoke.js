@@ -20,7 +20,7 @@ async function main() {
       const state = await page.evaluate(open => {
         const launcher = document.querySelector('.header_launcher-link');
         const panel = document.getElementById('app-sidebar');
-        const surface = open ? panel : document.querySelector('.logo-container');
+        const surface = document.getElementById('studio-dock');
         const launcherStyle = getComputedStyle(launcher);
         const canvas = getComputedStyle(document.querySelector('.logo-container')).backgroundColor;
         const luminance = color => color.match(/\d+/g).slice(0, 3)
@@ -28,7 +28,7 @@ async function main() {
           .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
           .reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
         const values = [luminance(launcherStyle.color), luminance(canvas)];
-        return { canvas, contrast: (Math.max(...values) + 0.05) / (Math.min(...values) + 0.05),
+        return { canvas, panelOpen: !panel.inert, contrast: (Math.max(...values) + 0.05) / (Math.min(...values) + 0.05),
           launcherWidth: launcher.getBoundingClientRect().width,
           surface: getComputedStyle(surface).backgroundColor,
           topSurface: getComputedStyle(document.querySelector('.app-header')).backgroundColor,
@@ -43,6 +43,7 @@ async function main() {
       assert.ok(state.launcherWidth >= 44);
       assert.equal(state.hint, state.topSurface, JSON.stringify(state));
       assert.equal(state.body, state.surface);
+      assert.equal(state.panelOpen, open);
       assert.equal(state.root, state.topSurface);
       assert.equal(state.pageScale, 1);
       assert.deepEqual(state.scroll, [0, 0]);
@@ -56,8 +57,10 @@ async function main() {
       const themes = await page.locator('#color-mode-select option').evaluateAll(options =>
         options.filter(option => !option.disabled && !option.hidden).map(option => option.value));
       for (const theme of themes) {
-        await page.locator('#mobile-menu-toggle').tap();
-        await page.locator('#color-mode-select').selectOption(theme, { force: true });
+        await page.locator('#studio-color').tap();
+        const choice = page.locator('[data-choice="' + theme + '"]');
+        await choice.tap();
+        assert.equal(await choice.getAttribute('aria-pressed'), 'true');
         await checkSurface(true);
         if (evidence && theme === 'black') await page.screenshot({ path: path.join(evidence, `${browserName}-${style}-gray-${viewport.width}-open.png`), scale: 'css' });
         assert.equal(await page.locator('#color-mode-select').inputValue(), theme);
@@ -77,9 +80,9 @@ async function main() {
     await page.locator('#p5-container canvas[data-preview-ready="true"]').waitFor();
     const labels = await page.locator('.control-select').evaluateAll(selects => selects.flatMap(select =>
       [...select.options].map(option => ({ value: option.value, label: option.textContent.trim() }))));
-    assert.ok(labels.every(({ label }) => label !== label.toUpperCase()), 'native option labels use natural case');
+    assert.ok(labels.every(({ label }) => label === 'RENSSELAER UNION' || label !== label.toUpperCase()), 'native option labels use natural case');
     assert.ok(labels.some(({ label }) => label === 'Artemis II'));
-    assert.ok(labels.some(({ label }) => label === 'Runway - RPI Flying Club'));
+    assert.ok(labels.some(({ label }) => label === 'Runway — RPI Flying Club'));
 
     for (let n = 0; n < 8; n++) {
       await page.locator('#mobile-menu-toggle').tap();
@@ -113,9 +116,7 @@ async function main() {
     if (await page.locator('#sidebar-scroll').evaluate(e => e === document.activeElement)) {
       await page.keyboard.press(tab);
     }
-    assert.equal(await page.locator('#style-select').evaluate(select =>
-      select === document.activeElement
-      || Boolean(select.closest('.custom-select-wrapper')?.contains(document.activeElement))), true);
+    assert.equal(await page.locator('#binary-group').evaluate(group => group.contains(document.activeElement)), true);
     await page.locator('#binary-input').focus();
     // Explicitly simulate visualViewport keyboard shrink; this is not an OS keyboard test.
     await page.evaluate(() => {
@@ -124,6 +125,11 @@ async function main() {
     });
     await settle(page);
     assert.ok(await page.locator('#app-sidebar').evaluate(e => e.getBoundingClientRect().bottom) <= 341);
+    assert.ok(await page.locator('#binary-input').evaluate(e => {
+      const field = e.getBoundingClientRect();
+      const area = document.getElementById('sidebar-scroll').getBoundingClientRect();
+      return field.top >= area.top - 1 && field.bottom <= area.bottom + 1;
+    }), 'focused field stays visible above the simulated keyboard');
     await page.evaluate(() => { delete visualViewport.height; visualViewport.dispatchEvent(new Event('resize')); });
     await settle(page);
     await page.setViewportSize({ width: 844, height: 290 });

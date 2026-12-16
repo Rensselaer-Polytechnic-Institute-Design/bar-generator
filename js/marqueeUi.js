@@ -27,7 +27,7 @@ const FOCUS_FADE_RATE = 26;
 const COMPOSITION_REFERENCE_WIDTH = 1440;
 const COMPOSITION_REFERENCE_HEIGHT = 900;
 // The removed pause button used rpi-marquee-motion. Do not carry its orphaned
-// state into keyboard-only scrolling controls. New Space choices persist here.
+// state into the shared Space shortcut and touch playback control.
 const MARQUEE_MOTION_STORAGE_KEY = 'rpi-marquee-scroll-v2';
 
 // Storage is optional (for example, in an embedded or private browsing context).
@@ -1238,6 +1238,9 @@ async function initMarqueeScene(samples, stream) {
   const reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   const motion = createMarqueeMotionPreference(() => window.localStorage, reducedMotion?.matches);
   const motionDescription = document.getElementById('marquee-motion-description');
+  const playback = document.getElementById('launcher-playback');
+  const view = document.getElementById('launcher-view');
+  const index = document.getElementById('launcher-index');
 
   const rowStates = Array.from({ length: ROW_COUNT }, (_, index) => createRow(index));
   rowStates.forEach(state => stage.append(state.element));
@@ -1293,7 +1296,7 @@ async function initMarqueeScene(samples, stream) {
     // A browser can update matches before delivering its change event.
     // Latch that pause immediately, including the accessible status.
     if (reducedMotion?.matches && !motion.reduced) syncMotionPreference();
-    if (document.hidden || motion.paused) return;
+    if (document.hidden || motion.paused || (index && !index.hidden)) return;
     const dt = Math.min(0.04, (now - lastTime) / 1000);
     lastTime = now;
     if (stream?.preparing || window.PageEntrance?.isHoldingArtwork?.() || document.body.classList.contains('has-logo-animation')) {
@@ -1335,7 +1338,11 @@ async function initMarqueeScene(samples, stream) {
     // entrance or interactive opacity feedback; reduced motion still does.
     if (motion.reduced) window.PageEntrance?.cancel?.();
     handleResize();
-    if (document.hidden || motion.paused) {
+    if (playback) {
+      playback.hidden = motion.reduced || !index.hidden;
+      playback.setAttribute('aria-label', motion.paused ? 'Resume scrolling' : 'Pause scrolling');
+    }
+    if (document.hidden || motion.paused || (index && !index.hidden)) {
       if (document.hidden) cancelInteractions();
       else rowStates.forEach(state => {
         const coasting = state.inertiaVelocity || state.inertiaOffset;
@@ -1354,11 +1361,49 @@ async function initMarqueeScene(samples, stream) {
     }
   }
 
-  bindMarqueeMotionShortcut(document, () => {
+  function togglePlayback() {
+    if (index && !index.hidden) return;
     motion.setReducedMotion(reducedMotion?.matches);
     motion.setPaused(!motion.paused);
     syncMotionPreference();
-  });
+  }
+  bindMarqueeMotionShortcut(document, togglePlayback);
+  playback?.addEventListener('click', togglePlayback);
+
+  // The index uses the original stills and their own URLs. The moving lanes can
+  // recycle tiles independently while each named link keeps its exact sample.
+  if (view && index) {
+    const compact = window.matchMedia('(max-width: 900px), (pointer: coarse) and (max-width: 1100px)');
+    const families = new Map(entries.map(entry => [entry.value, entry]));
+    function showIndex(show) {
+      if (show && !index.childElementCount) {
+        [...families.values()].sort((a, b) => a.label.localeCompare(b.label)).forEach(entry => {
+          const link = document.createElement('a');
+          link.href = entry.href || getGeneratorHref(entry.value, entry.query);
+          link.textContent = entry.label;
+          const image = document.createElement('img');
+          image.alt = '';
+          image.src = entry.path;
+          link.append(image);
+          index.append(link);
+        });
+      }
+      cancelInteractions();
+      index.hidden = !show;
+      stage.inert = show;
+      view.setAttribute('aria-expanded', String(show));
+      view.setAttribute('aria-label', show ? 'Show scrolling bars' : 'Browse by name');
+      syncMotionPreference();
+    }
+    view.hidden = false;
+    view.addEventListener('click', () => showIndex(index.hidden));
+    index.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { showIndex(false); view.focus(); }
+    });
+    compact.addEventListener('change', () => {
+      if (!compact.matches && !index.hidden) showIndex(false);
+    });
+  }
   window.addEventListener('storage', event => {
     if (event.key !== MARQUEE_MOTION_STORAGE_KEY || event.newValue !== 'paused') return;
     motion.acceptStoredPause(event.newValue);

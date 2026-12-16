@@ -73,7 +73,11 @@
       previous = measure(points);
       if (!points.size) {
         callbacks.onEnd();
-        if (!moved && !multiple) callbacks.onTap?.();
+        if (multiple) return;
+        const dx = event.clientX - tapOrigin.x;
+        const dy = event.clientY - tapOrigin.y;
+        if (Math.abs(dx) >= 56 && Math.abs(dx) > 2 * Math.abs(dy)) callbacks.onSwipe?.(-Math.sign(dx));
+        else if (!moved && Math.hypot(dx, dy) <= 8) callbacks.onTap?.();
       }
     }
     function interrupted(event) {

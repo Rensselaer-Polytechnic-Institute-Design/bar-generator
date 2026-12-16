@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-16",
-  "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
+  "reviewer": "OpenAI GPT-6 via Codex, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "920c5acdda88f89f7595899e831a56869179a7b4656fb8917d6e70e9a66c2e83",
+  "changeFingerprint": "cfe532115f5a58bd48bb3eba8f2e84d768295058b3236d2ad03b99ff235935fe",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "Adds an explicit choice between blended and single-oscillator Waveform types and shows where each shape sits, so people can explore the system and also pick a precise state.",
+      "rationale": "The compact launcher offers named, editable samples and moving rows. The editor keeps a working design in view while people explore styles, themes and the parameters behind them.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "The owner-chosen SNAP TO WAVEFORM label and the screen-reader value text state what the control does and the actual gain shares, without claims or slogans. The explanatory hint under Type was removed at the owner's request; the icons and label carry the meaning.",
+      "rationale": "Short action labels describe the task. The style list takes names and group labels from the shared picker, including the existing organization names and Under Construction status. Keyboard and touch instructions describe the implemented gestures.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Reuses the existing switch and slider styles, tokens and fonts. New stop icons sit under the same 1px stop ticks used by the Motion speed marks and are 24x16 line drawings in currentColor using only polylines (primitive geometry, no fill, gradient or imagery); inactive icons use the secondary text color and the current pure stop uses the primary ink, never red. Icons are aria-hidden and state is also given by the label and value text. Native checkbox and range keep keyboard access. Checked dark and light themes at 1280x687 and 390x844 with no overflow; icons centre under each stop within 1px.",
+      "rationale": "RPIGeist and RPIGeistMono, the existing neutral surfaces and the selected canvas theme carry through the dock and sheets. Simple interface icons accompany labels. Checks and aria-pressed identify the selection independently of color. The dock stays accessible during transitions. The launcher supports explicit pause, an alphabetical list and reduced motion.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "No change to synthesis, scope geometry, logo vectors, viewport or export paths. Snapping only restricts Type to whole values that already existed. Stop icons are interface marks, not bar artwork, and are documented as idealized shapes rather than plots of the synthesized signal.",
+      "rationale": "Storage, filtering, time, model coordinates, official vectors and the fixed 500 × 36 domain are unchanged. The style thumbnails use the existing preview generator with separate SVG IDs. A uniform transform connects two preview fits. Zoom and movement never feed back into the artwork or a download. Existing export restrictions and color guidance remain in place.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -44,36 +44,18 @@
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "No photography, video, seal, spirit mark, email or gallery material changes.",
+      "rationale": "No changes to photography, video, seal, spirit marks or email. The launcher index uses its existing generated stills.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "No asset, font or license changes.",
+      "rationale": "No new asset files, fonts, marks, media or redistribution permissions. Inline control glyphs are simple interface shapes.",
       "sources": []
     },
     "governance": {
-      "status": "reviewed",
-      "rationale": "Brand sources, policy and checks are unchanged. Records the change in project_status.md and waveform_notes.md and refreshes this review for the actual file state.",
-      "sources": [
-        "home",
-        "about-our-brand",
-        "who-we-are",
-        "naming-conventions",
-        "voice-tone",
-        "design-principles",
-        "logo-system",
-        "the-bar",
-        "seal",
-        "color",
-        "typography",
-        "pattern",
-        "video",
-        "photography",
-        "spirit-marks",
-        "inspiration-gallery-1",
-        "email-signature"
-      ]
+      "status": "not-applicable",
+      "rationale": "No policy, instruction, source archive, dependency or brand guard changes. This record covers the implementation, browser checks and documentation.",
+      "sources": []
     }
   },
   "blockingConflicts": [],
@@ -90,43 +72,48 @@
       "B09",
       "B10"
     ],
-    "disposition": "Snap to Waveform and its stop icons do not rely on any interpretation currently open in B01–B10."
+    "disposition": "B01–B10 remain open under the existing controls. The interface uses the same available examples, logo geometry, color pairings and permissions. It does not introduce a disputed treatment or expand export eligibility."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-control-behaviour",
-  "approvalRationale": "Adds a mode and decorative stop icons to an existing Waveform control. No new bar treatment, color, asset or geometry.",
-  "approvalEvidence": "No formal institutional approval claimed. User acceptance of the preview is pending.",
-  "publicationScope": "Public generator Waveform controls, labels, tests and documentation.",
+  "approvalStatus": "not-required-for-interface-change",
+  "approvalRationale": "Interaction and layout work within the existing palette, assets, logo and export controls. No new institutional mark or permission requested.",
+  "approvalEvidence": "No formal institutional approval claimed. Owner testing remains pending.",
+  "publicationScope": "Local changes to the launcher, routed editor, interaction tests and documentation. No deployment.",
   "checks": [
     {
       "name": "brand-policy",
       "result": "passed",
-      "evidence": "Brand guard passed with the recorded changed-file fingerprint."
+      "evidence": "Verified the captured sources and review coverage with npm run check:brand against origin/main."
     },
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "All 1,305 tests passed across 107 suites on Node 22.23.5."
+      "evidence": "Node 22.22.0 ran 1,306 Jest tests in 107 suites, including deliberate swipes, pinch and cancellation exclusions and launcher markup."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "scripts/waveformSnapSmoke.js passed in Chromium at 1280x687 and 390x844: blend label, snap on toggle, keyboard step, active icon, icon centring within 1px, share-link restore, toggle off, Reset and a legacy ?waveformType=1.4 link. Dark and light theme screenshots reviewed at 2x."
+      "evidence": "Chromium and WebKit covered portrait, short landscape, tablet, desktop and embedded layouts. Inspected screenshots of the dock, themes, launcher rows, named samples, style list, parameters, zoom and export. Checked all 24 styles at 320 × 568 in Chromium. Browsers exercised keyboard navigation and focus return, mobile theme changes, launcher text contrast of at least 4.5:1, simulated keyboard shrink and reduced motion."
+    },
+    {
+      "name": "interaction",
+      "result": "passed",
+      "evidence": "Playwright Chromium dispatched touch gestures for one-finger style changes at Fit, scrolling, slider editing, expanding and dismissing the sheet, pinch, pan, cancellation and rotation. Checked ordinary motion and interrupted transitions, including red canvas continuity. WebKit and Chromium exercised launcher playback, names, links, Escape and export dismissal."
     },
     {
       "name": "preview-export-parity",
-      "result": "not-applicable",
-      "evidence": "Unchanged output: no renderer, scope, GIF or SVG/PNG code changed. Pure Shapes only limits the existing Type value to whole stops, which the existing preview/export parity paths already handle. No new export was decoded in this change."
+      "result": "passed",
+      "evidence": "Browser smoke downloaded SVGs for 18 styles and checked PNG signatures in both engines. Compared Triangle Grid SVG and PNG downloads byte for byte in each engine before and after panel changes and zoom. The decoded smaller transparent Red on Gray PNG measured 1160 × 762 with 80 px outer margins and opaque ink RGB (214, 0, 28). No new GIF encoding check."
     },
     {
-      "name": "webkit-and-physical-devices",
+      "name": "physical-devices",
       "result": "pending",
-      "evidence": "WebKit and real touch devices were not available in this session."
+      "evidence": "The browser engines used simulated device sizes and input. Native Safari and physical touch devices have not been tested."
     },
     {
       "name": "user-acceptance",
       "result": "pending",
-      "evidence": "Awaiting the owner's preview test."
+      "evidence": "Awaiting the owner’s preview test."
     }
   ]
 }

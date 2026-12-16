@@ -208,8 +208,7 @@ let oscillatorGains = {
   pulse: null
 };
 let pulseWorkletNode = null;
-let mobileSidebarFocusFrame = 0;
-let lastFocusedElement = null; // For accessibility focus management
+let mobileStudio;
 let bugReportLastFocusedElement = null;
 
 // Color scheme management
@@ -1862,6 +1861,7 @@ function syncResponsiveLayoutMode() {
     appSidebar.classList.toggle('sidebar-collapsed', desktopSidebarWasCollapsed);
   }
 
+  mobileStudio?.setCompact(isCompactLayout);
   lastCompactLayoutState = isCompactLayout;
   return true;
 }
@@ -2444,7 +2444,7 @@ function setup() {
   if (mobileMenuToggle) {
     mobileMenuToggle.addEventListener('click', function (e) {
       e.preventDefault();
-      toggleMobileMenu();
+      toggleMobileMenu('adjust');
     });
   }
 
@@ -2499,38 +2499,13 @@ function setup() {
   // Use pointerdown so taps still produce normal click events for the controls themselves.
   document.addEventListener('pointerdown', handleClickOutside, true);
 
-  // Focus trap and Escape key support for sidebar
+  // The editor and dock are siblings. Keep both in the page's tab order.
   appSidebar.addEventListener('keydown', function (e) {
-    // Only trap focus in compact layout when the sidebar is active.
     if (isCompactLayoutViewport() && !appSidebar.classList.contains('active')) return;
 
-    // Handle Escape to close in compact layout only.
-    if (e.key === 'Escape' && isCompactLayoutViewport()) {
+    if (e.key === 'Escape' && !e.defaultPrevented && isCompactLayoutViewport()) {
       e.stopPropagation();
       toggleMobileMenu();
-      return;
-    }
-
-    // Handle Tab to trap focus
-    if (e.key === 'Tab') {
-      const focusableContent = getSidebarFocusableElements();
-
-      if (focusableContent.length === 0) return;
-
-      const first = focusableContent[0];
-      const last = focusableContent[focusableContent.length - 1];
-
-      if (e.shiftKey) { // Shift + Tab
-        if (document.activeElement === first) {
-          last.focus();
-          e.preventDefault();
-        }
-      } else { // Tab
-        if (document.activeElement === last) {
-          first.focus();
-          e.preventDefault();
-        }
-      }
     }
   });
 
@@ -3067,6 +3042,12 @@ function setup() {
   if (!launcherSampling) setupLunarSplashdownCounter();
   setupShareLinks();
   if (launcherSampling) return;
+  mobileStudio = window.MobileStudio.create({
+    sidebar: appSidebar, scroller: sidebarScroll, adjust: mobileMenuToggle, styleSelect, colorModeSelect,
+    resize: syncResponsiveWorkspaceSizing, hideExport: hideSaveMenu,
+    previewLayout: () => zoomLevel === 1 ? window.viewportZoomUtils.getFitLayout(width, height, previewControlSpace) : null
+  });
+  mobileStudio.setCompact(isCompactLayoutViewport());
   window.randomizeHistory = window.RandomizeHistory?.initialize({
     snapshots: window.barShareController,
     afterRestore: () => { updateUrlParameters(); window.URLState?.flush(); },
@@ -3092,7 +3073,7 @@ function setup() {
       if (!saveButton || saveButton.disabled) return false;
       saveButton.click();
       if (saveMenu?.classList.contains('hidden')) return false;
-      saveMenu.querySelector('button:not([disabled]):not([hidden]), input:not([disabled])')?.focus();
+      saveMenu.querySelector('button:not([disabled]):not([hidden], #studio-export-close), input:not([disabled])')?.focus();
       return true;
     },
     playback: () => {
@@ -3485,54 +3466,15 @@ function resetCirclePatternCache() {
   if (!launcherSampling) redraw();
 }
 
-function getSidebarFocusableElements() {
-  if (!appSidebar) return [];
-  return Array.from(appSidebar.querySelectorAll('button, summary, [href], input, select, textarea, [tabindex]'))
-    .filter(element => !element.disabled
-      && element.tabIndex >= 0
-      && element.getClientRects().length > 0
-      && getComputedStyle(element).visibility !== 'hidden');
-}
-
-function toggleMobileMenu() {
-  if (mobileSidebarFocusFrame) cancelAnimationFrame(mobileSidebarFocusFrame);
-  mobileSidebarFocusFrame = 0;
-  const isCompactLayout = isCompactLayoutViewport();
-
-  if (isCompactLayout) {
-    const isActive = appSidebar.classList.contains('active');
-    if (!isActive) {
-      // Opening sidebar in compact overlay layout
-      lastFocusedElement = document.activeElement;
-      appSidebar.classList.add('active');
-      if (mobileMenuToggle) mobileMenuToggle.setAttribute('aria-expanded', 'true');
-
-      mobileSidebarFocusFrame = requestAnimationFrame(() => {
-        mobileSidebarFocusFrame = 0;
-        if (!appSidebar.classList.contains('active') || !isCompactLayoutViewport() || appSidebar.contains(document.activeElement)) return;
-        const firstFocusable = getSidebarFocusableElements()[0];
-        if (firstFocusable) firstFocusable.focus({ preventScroll: true });
-      });
-    } else {
-      // Closing sidebar in compact overlay layout
-      appSidebar.classList.remove('active');
-
-      if (lastFocusedElement && document.body.contains(lastFocusedElement)) {
-        lastFocusedElement.focus({ preventScroll: true });
-      } else if (mobileMenuToggle) {
-        mobileMenuToggle.focus({ preventScroll: true });
-      }
-    }
-    if (!isCompactTouchLayoutViewport()) startResponsiveLayoutAnimation(460);
-  } else {
-    // Desktop behavior (collapsible)
-    appSidebar.classList.toggle('sidebar-collapsed');
-    desktopSidebarWasCollapsed = appSidebar.classList.contains('sidebar-collapsed');
-    startWorkspaceResizeTransitionSync(460);
+function toggleMobileMenu(panel) {
+  if (isCompactLayoutViewport()) {
+    mobileStudio?.toggle(panel);
+    return;
   }
-
+  appSidebar.classList.toggle('sidebar-collapsed');
+  desktopSidebarWasCollapsed = appSidebar.classList.contains('sidebar-collapsed');
+  startWorkspaceResizeTransitionSync(460);
   syncSidebarToggleState();
-  if (isCompactTouchLayoutViewport()) syncResponsiveWorkspaceSizing();
 }
 
 function handleClickOutside(event) {
@@ -3543,7 +3485,8 @@ function handleClickOutside(event) {
   // Only apply in compact overlay layout where the sidebar covers the workspace.
   if (!isCompactLayoutViewport()) return;
   // Don't close if clicking on the toggle button or inside the sidebar
-  if (mobileMenuToggle && mobileMenuToggle.contains(event.target) ||
+  if (event.target.closest?.('[data-studio-tool]') ||
+    mobileMenuToggle && mobileMenuToggle.contains(event.target) ||
     appSidebar && appSidebar.contains(event.target)) {
     return;
   }
@@ -3560,6 +3503,7 @@ function handleClickOutside(event) {
 
 function hideSaveMenu() {
   if (saveMenu) {
+    saveMenu.inert = true;
     saveMenu.classList.add('hidden');
   }
   if (saveButton) saveButton.setAttribute('aria-expanded', 'false');
@@ -3615,9 +3559,18 @@ function toggleSaveMenu(e) {
       hideSaveMenu();
       return;
     }
-    saveMenu.classList.toggle('hidden');
-    const isExpanded = !saveMenu.classList.contains('hidden');
-    if (saveButton) saveButton.setAttribute('aria-expanded', isExpanded);
+    if (isCompactLayoutViewport() && appSidebar.classList.contains('active')) toggleMobileMenu();
+    if (!saveMenu.classList.contains('hidden')) {
+      hideSaveMenu();
+      return;
+    }
+    saveMenu.inert = false;
+    saveMenu.classList.remove('hidden');
+    if (saveButton) saveButton.setAttribute('aria-expanded', 'true');
+    if (isCompactLayoutViewport()) {
+      saveMenu.scrollTop = 0;
+      document.getElementById('studio-export-close').focus({ preventScroll: true });
+    }
   }
 }
 
@@ -3644,6 +3597,10 @@ function syncSidebarToggleState() {
 
   appSidebar.inert = !isExpanded;
   appSidebar.setAttribute('aria-hidden', isExpanded ? 'false' : 'true');
+  if (isCompactLayout && mobileStudio) {
+    mobileStudio.syncTools(isExpanded);
+    return;
+  }
   mobileMenuToggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
   mobileMenuToggle.setAttribute('aria-label', isExpanded ? 'Close design controls' : 'Open design controls');
 }
@@ -3869,6 +3826,7 @@ function handleStyleChange() {
 
   window.quantumControls.sync();
   window.quantumStudyControls.sync();
+  mobileStudio?.syncSelection();
   console.log('Style changed to:', selectedStyle, 'currentShader:', currentShader);
   syncSaveMenuCopy();
   updateSidebarScrollFadeState();
@@ -3919,6 +3877,7 @@ function applyColorMode(colorMode) {
     syncCustomSelectUI(colorModeSelect, customSelectWrapper, currentColorMode, currentColorMode);
   }
 
+  mobileStudio?.syncSelection();
   syncMissionControlInterfaceCopy();
   syncSaveMenuCopy();
   updateAudioControlsUI();
@@ -5880,6 +5839,8 @@ function syncViewportHeightVar() {
   const nextHeight = Math.round(getViewportHeight());
   const currentHeight = parseInt(document.documentElement.style.getPropertyValue('--viewport-height'), 10);
   if (nextHeight > 0) {
+    const keyboard = window.innerHeight - nextHeight > 100;
+    document.documentElement.toggleAttribute('data-keyboard', keyboard);
     document.documentElement.style.setProperty('--viewport-height', `${nextHeight}px`);
   }
   return nextHeight > 0 && currentHeight !== nextHeight;
@@ -5890,6 +5851,9 @@ function handleViewportHeightChange() {
   const layoutModeChanged = syncResponsiveLayoutMode();
   requestSaveButtonResponsiveLayout();
   if (viewportHeightChanged || layoutModeChanged) {
+    if (document.documentElement.hasAttribute('data-keyboard') && appSidebar?.contains(document.activeElement)) {
+      document.activeElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
     scheduleResponsiveCanvasResize();
     startResponsiveLayoutAnimation(layoutModeChanged ? 460 : 220);
   }
@@ -6793,6 +6757,10 @@ function bindPanGestureHandlers() {
       setZoomLevel(zoomLevel * ratio, {
         anchor: getPointerZoomAnchor(anchor), panDelta: delta, immediate: true
       });
+    },
+    onSwipe(direction) {
+      if (!isPanningMode && isCompactLayoutViewport() && !appSidebar.classList.contains('active')
+          && saveMenu.classList.contains('hidden')) mobileStudio?.step(direction);
     },
     onEnd: endPanDrag,
     onTap() {

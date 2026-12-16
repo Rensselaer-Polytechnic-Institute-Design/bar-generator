@@ -1,3 +1,13 @@
+## Compact browsing and preview layout — December 16, 2026
+
+The launcher's alphabetical list links each still to its generated settings.
+The editor's style thumbnails instead show the same default examples as
+the desktop picker. Changing a style uses the existing selection handler.
+A panel resize refits the same reference rectangle once. At Fit, a brief
+uniform scale and translation of the preview surface connects the old and
+new placements. It never samples painted bounds or changes the model,
+simulation time, zoom value or export geometry.
+
 ## Launcher snapshots — December 9, 2026
 
 Launcher samples use the editor's existing parameter randomizers and bar

@@ -47,9 +47,22 @@ async function main() {
       await page.locator('#save-button').tap();
       const promise = page.waitForEvent('download');
       await page.locator('#save-svg').tap();
-      return fs.readFile(await (await promise).path());
+      const download = await promise;
+      await page.locator('#studio-export-close').tap();
+      await page.locator('#save-menu').waitFor({ state: 'hidden' });
+      return fs.readFile(await download.path());
     }
     await open();
+    async function swipe(dx) {
+      const { x, y } = await geometry();
+      await touch('touchStart', [[x, y, 1]]);
+      await move([[x, y, 1]], [[x + dx, y, 1]]);
+      await touch('touchEnd', []);
+    }
+    await swipe(-90);
+    assert.notEqual(await page.inputValue('#style-select'), 'solid');
+    await swipe(90);
+    assert.equal(await page.inputValue('#style-select'), 'solid');
     const exportBefore = await svg();
     const before = await state();
     await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -64,6 +77,9 @@ async function main() {
       await fs.mkdir(evidence, { recursive: true });
       await page.screenshot({ path: path.join(evidence, 'viewer-pinch-200.png'), scale: 'css' });
     }
+
+    await swipe(-90);
+    assert.equal(await page.inputValue('#style-select'), 'solid', 'a zoomed pan must keep the current style');
 
     // When pan bounds allow it, keep the same world point beneath the moving centroid.
     await page.evaluate(() => setZoomLevel(3, { resetPan: true, immediate: true }));

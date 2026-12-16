@@ -17,13 +17,14 @@
   <link rel="preload" href="assets/fonts/RPIGeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link href="css/style.css?v=20261216-snap-waveform-ticks" rel="stylesheet" type="text/css" />
   <link href="css/editor-accessibility.css?v=20261216-snap-waveform" rel="stylesheet" type="text/css">
+  <link href="css/studio.css?v=20261216-mobile-studio" rel="stylesheet">
   <script src="js/utils/editorAccessibility.js?v=20261110-larger-controls-release"></script>
   <link href="css/page-entrance.css?v=20261104-letter-resolve" rel="stylesheet" type="text/css">
   <script src="js/utils/asciiEntrance.js?v=20261110-combined-brand-refinement"></script>
   <script src="js/utils/pageEntrance.js?v=20261110-combined-brand-refinement"></script>
   <script src="js/utils/generatorRoutes.js?v=20261216-snap-waveform"></script>
   <script src="js/utils/themeMode.js?v=20261110-exact-theme-text"></script>
-  <script src="js/utils/selectorPreviews.js?v=20261209-current-bar-swatches"></script>
+  <script src="js/utils/selectorPreviews.js?v=20261216-mobile-studio"></script>
   <script src="js/utils/secondaryColorGuidance.js?v=20261208-generator-fixes"></script>
   <script src="js/utils/customDropdowns.js?v=20261209-floating-dropdowns"></script>
   <script src="js/utils/parameterControls.js?v=20261216-snap-waveform"></script>
@@ -68,6 +69,7 @@
       <a id="brand-title" class="brand-title header_launcher-link" href="./" aria-label="Back to launcher" data-action-title="Back to launcher">
         <span class="header_launcher-content">
           <span class="header_launcher-arrow" aria-hidden="true">←</span>
+          <span class="studio_mobile">Launcher</span>
           <span class="header_launcher-label">Back to launcher</span>
         </span>
       </a>
@@ -107,11 +109,21 @@
         <span>Earth return clock synchronized.</span>
       </div>
     </section>
-    <div class="header-actions" role="group" aria-label="Generator actions">
+    <div id="studio-dock" class="header-actions" role="group" aria-label="Generator actions">
       <a class="header_icon-button" href="https://github.com/tennitech/the-bar-generator" target="_blank"
         rel="noopener noreferrer" aria-label="View project repository on GitHub" title="View project repository">
         <svg data-feather="github" class="header_icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
       </a>
+      <button id="studio-style" class="studio_mobile studio_tool" data-studio-tool type="button" aria-controls="app-sidebar" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h20v3H2zm0 6.5h8v3H2zm10 0h5v3h-5zm7 0h3v3h-3zM2 17h3v3H2zm5 0h3v3H7zm5 0h10v3H12z"/></svg>
+        Styles
+      </button>
+      <button id="studio-color" class="studio_mobile studio_tool" data-studio-tool type="button" aria-controls="app-sidebar" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M5.64 18.36A9 9 0 0 0 18.36 5.64Z"/>
+        </svg>
+        Color
+      </button>
       <div class="save-section">
         <button id="save-button" class="save-button primary-button" aria-haspopup="dialog" aria-expanded="false"
           aria-controls="save-menu">
@@ -120,6 +132,10 @@
         </button>
         <p id="export-blocked-note" class="export_blocked-note" role="tooltip" hidden></p>
         <div id="save-menu" class="save-menu export_menu hidden" role="dialog" aria-label="Export asset">
+          <div class="studio_mobile studio_export-heading">
+            <h2>Export</h2>
+            <button id="studio-export-close" type="button">Done</button>
+          </div>
           <div id="export-settings" class="export_settings">
             <fieldset class="export_composition">
               <legend class="export_size-label">Composition</legend>
@@ -221,6 +237,10 @@
       </div>
       <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Open design controls" aria-expanded="false"
         aria-controls="app-sidebar">
+        <svg class="studio_mobile" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>
+        </svg>
+        <span class="studio_mobile">Adjust</span>
         <svg data-feather="menu" class="menu-toggle_icon menu-toggle_icon-menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         <svg data-feather="x" class="menu-toggle_icon menu-toggle_icon-close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -230,13 +250,15 @@
   <div class="app-layout">
     <!-- Sidebar Controls -->
     <aside id="app-sidebar" class="app-sidebar" data-page-entrance role="region" aria-label="Design Controls">
-      <div class="mobile_controls-header">
-        <h2>Design controls</h2>
+      <div id="studio-heading" class="mobile_controls-header">
+        <h2 id="studio-title">Adjust</h2>
+        <button id="studio-grip" type="button" aria-label="Expand controls" aria-controls="sidebar-scroll"></button>
         <button id="mobile-controls-close" type="button">Done</button>
       </div>
       <div id="sidebar-scroll" class="sidebar-scroll">
         <div class="sidebar-content">
-          <div class="control-group">
+          <div class="studio_mobile studio_picker" id="studio-choices" role="group" aria-labelledby="studio-title"></div>
+          <div class="control-group" id="studio-selects">
           <div class="control">
             <label id="style-select-label" for="style-select" class="control-label">BAR STYLE</label>
             <div class="select-wrapper">
@@ -1027,6 +1049,19 @@
         </div>
       </div>
 
+      <div id="studio-switcher" class="studio_mobile studio_switcher" role="group" aria-label="Browse bar styles">
+        <button type="button" id="studio-previous" aria-label="Previous bar style">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button type="button" id="studio-current" aria-controls="app-sidebar">
+          <span id="studio-position"></span>
+          <span id="studio-name" aria-live="polite"></span>
+        </button>
+        <button type="button" id="studio-next" aria-label="Next bar style">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+
       <!-- Visual Workspace Actions -->
       <div class="workspace-controls zoom_controls" data-page-entrance role="group" aria-label="Preview zoom">
         <div class="zoom_controls-row">
@@ -1144,7 +1179,7 @@
   <script src="js/utils/quantumControls.js?v=20261117-loop-controls"></script>
   <script src="js/utils/previewControls.js?v=20261103-save-removal"></script>
   <script src="js/utils/viewportZoom.js?v=20261103-save-removal"></script>
-  <script src="js/utils/viewerTouch.js"></script>
+  <script src="js/utils/viewerTouch.js?v=20261216-mobile-studio"></script>
   <script src="js/utils/themeMotion.js"></script>
   <script src="js/utils/sidebarScrollCue.js?v=20261110-compact-sidebar-footer"></script>
   <script src="js/ui.js?v=20261110-quiet-undo-r3"></script>
@@ -1160,7 +1195,8 @@
   <script src="js/utils/secretIntro.js?v=20261103-intro-dropdown"></script>
   <script src="js/utils/keyboardShortcuts.js?v=20261111-menu-consistency"></script>
   <script src="js/utils/inputLimitFeedback.js?v=20261110-input-limit-feedback"></script>
-  <script src="js/main.js?v=20261216-snap-waveform"></script>
+  <script src="js/utils/mobileStudio.js?v=20261216-mobile-studio"></script>
+  <script src="js/main.js?v=20261216-mobile-studio"></script>
   <script src="js/utils/logoClipboard.js?v=20261209-current-bar-swatches"></script>
   <script src="js/drawing.js?v=20261209-download-all"></script>
   <script>
@@ -1174,7 +1210,7 @@
       }
     });
   </script>
-  <script src="js/utils/mobileBrowser.js?v=20261209-generator-navigation"></script>
+  <script src="js/utils/mobileBrowser.js?v=20261216-mobile-studio"></script>
 </body>
 
 </html>
