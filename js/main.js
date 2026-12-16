@@ -1914,11 +1914,13 @@ function scheduleResponsiveCanvasResize(delay = RESPONSIVE_CANVAS_RESIZE_SETTLE_
 
 function syncResponsiveWorkspaceSizing() {
   responsiveWorkspaceSyncFrame = 0;
-  const controls = document.querySelector('.workspace-controls');
-  if (controls) {
-    const controlsStyle = getComputedStyle(controls);
-    previewControlSpace = controlsStyle.display === 'none' || controlsStyle.position === 'static'
-      ? 0 : controls.offsetHeight + (parseFloat(controlsStyle.bottom) || 0) + 16;
+  // Only reserve space below the artwork. Compact zoom lives in the header.
+  const controls = document.getElementById('zoom-controls');
+  const switcher = document.getElementById('studio-switcher');
+  if (controls && switcher) {
+    const position = getComputedStyle(controls);
+    previewControlSpace = position.position === 'fixed' ? switcher.offsetHeight
+      : controls.offsetHeight + (parseFloat(position.bottom) || 0) + 16;
   }
   syncViewportHeightVar();
   syncResponsiveLayoutMode();
@@ -2161,7 +2163,30 @@ function setup() {
   // Zoom is an inspection scale relative to the fitted viewport, not export size.
   if (zoomInBtn) zoomInBtn.addEventListener('click', () => stepPreviewZoom(1));
   if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => stepPreviewZoom(-1));
-  if (zoomResetBtn) zoomResetBtn.addEventListener('click', fitPreview);
+  const zoomMenu = document.getElementById('zoom-controls');
+  const closeZoom = () => {
+    zoomMenu.open = false;
+    zoomMenu.querySelector('summary').focus({ preventScroll: true });
+  };
+  if (zoomMenu) {
+    zoomResetBtn.addEventListener('click', () => { fitPreview(); closeZoom(); });
+    zoomMenu.querySelectorAll('[data-zoom]').forEach(button => {
+      button.addEventListener('click', () => { setZoomLevel(Number(button.dataset.zoom) / 100); closeZoom(); });
+    });
+    const dismiss = event => {
+      if (zoomMenu.open && !zoomMenu.contains(event.target)) zoomMenu.open = false;
+    };
+    document.addEventListener('pointerdown', dismiss, true);
+    document.addEventListener('focusin', dismiss);
+    document.addEventListener('keydown', event => {
+      if (!zoomMenu.open || event.key !== 'Escape') return;
+      event.preventDefault();
+      if (document.activeElement === zoomLevelDisplay) {
+        zoomLevelDisplay.value = String(Math.round(zoomTargetLevel * 100));
+      }
+      closeZoom();
+    }, true);
+  }
   if (zoomLevelDisplay) {
     const applyInput = () => {
       const raw = zoomLevelDisplay.value.trim();
@@ -2177,8 +2202,12 @@ function setup() {
     });
     zoomLevelDisplay.addEventListener('blur', updateZoomControls);
     zoomLevelDisplay.addEventListener('keydown', event => {
-      if (event.key === 'Enter') { applyInput(); zoomLevelDisplay.blur(); }
-      if (event.key === 'Escape') { event.preventDefault(); zoomLevelDisplay.blur(); }
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        applyInput();
+        zoomLevelDisplay.blur();
+        closeZoom();
+      }
       if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
         event.preventDefault();
         stepPreviewZoom(event.key === 'ArrowUp' ? 1 : -1);
@@ -6637,9 +6666,16 @@ function updateZoomControls() {
     zoomLevelDisplay.setAttribute('aria-valuenow', String(percent));
     zoomLevelDisplay.setAttribute('aria-valuetext', fitted ? 'Fit to viewport, 100 percent' : `${percent} percent of fitted view`);
   }
+  const readout = document.getElementById('zoom-percent');
+  if (readout && readout.textContent !== percent + '%') {
+    readout.textContent = percent + '%';
+    readout.parentElement.setAttribute('aria-label', 'Preview zoom, ' + percent + '%');
+    for (const preset of document.querySelectorAll('#zoom-menu [data-zoom]')) {
+      preset.setAttribute('aria-current', String(Number(preset.dataset.zoom) === percent));
+    }
+  }
   if (zoomOutBtn) zoomOutBtn.disabled = fitted;
   if (zoomInBtn) zoomInBtn.disabled = percent >= 400;
-  if (zoomResetBtn) zoomResetBtn.classList.remove('is-active');
   const status = document.getElementById('zoom-status');
   if (status) status.textContent = fitted ? 'Whole mark · preview only' : 'Drag to inspect · preview only';
   isPanningMode = zoomTargetLevel > 1.001 || zoomLevel > 1.001;

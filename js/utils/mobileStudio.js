@@ -15,6 +15,18 @@ window.MobileStudio = (() => {
     const done = byId('mobile-controls-close');
     const more = byId('sidebar-more');
     const save = byId('save-button').parentElement;
+    const exportMenu = byId('save-menu');
+    const updateExportFade = () => {
+      const remaining = exportMenu.scrollHeight - exportMenu.clientHeight - exportMenu.scrollTop;
+      exportMenu.toggleAttribute('data-more', remaining > 1);
+      // Taper the cue over the final pixels instead of shading a fully visible action.
+      exportMenu.style.setProperty('--export-remaining', Math.max(0, remaining) + 'px');
+    };
+    // The available formats and status message can change while the sheet is open.
+    const exportObserver = new ResizeObserver(updateExportFade);
+    exportObserver.observe(exportMenu);
+    for (const section of exportMenu.children) exportObserver.observe(section);
+    exportMenu.addEventListener('scroll', updateExportFade, { passive: true });
     const viewer = document.querySelector('.canvas-viewport');
     const name = byId('studio-name');
     const info = byId('bar-information');

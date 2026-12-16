@@ -8,6 +8,11 @@ uniform scale and translation of the preview surface connects the old and
 new placements. It never samples painted bounds or changes the model,
 simulation time, zoom value or export geometry.
 
+The compact 100% fit reserves the height of the visible style switcher.
+The percentage menu occupies the header, so it takes no space from the
+design rectangle. Larger percentages scale this same fitted view, with
+the existing pan bounds and no effect on downloads.
+
 ## Launcher snapshots — December 9, 2026
 
 Launcher samples use the editor's existing parameter randomizers and bar

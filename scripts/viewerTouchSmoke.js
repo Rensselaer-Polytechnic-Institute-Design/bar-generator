@@ -146,6 +146,7 @@ async function main() {
     await touch('touchMove', active.map(([px, py, id]) => [px + 20, py, id]));
     assert.equal((await state()).level, rotationLevel, 'resize must cancel the old touch geometry');
     await touch('touchEnd', []);
+    await page.locator('#zoom-controls summary').tap();
     await page.locator('#zoom-reset-btn').tap();
     assert.equal((await state()).level, 1);
     await pinch(40, 60);

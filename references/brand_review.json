@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-16",
   "reviewer": "OpenAI GPT-6 via Codex, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "8b4c302462dbfdf978d5411757752219fc4a783722e2daba32c86c434cf638cf",
+  "changeFingerprint": "caed9d7ef6709c69ed7387e1f641622873c9792096d6f43aafa09844906eca99",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "RPIGeist and RPIGeistMono, the existing neutral surfaces and the selected canvas theme carry through the dock and sheets. Simple interface icons accompany labels. Checks and aria-pressed identify the selection independently of color. The dock stays accessible during transitions. The launcher supports explicit pause, an alphabetical list and reduced motion.",
+      "rationale": "The launcher prioritizes the generated bars, with a visually hidden heading and one link per named sample. RPIGeist values and RPIGeistMono labels distinguish levels of information. Touch and mouse use the same neutral compact listboxes with selection marks and keyboard focus. Zoom presets use the existing preview scale. A passive fade indicates more Export content. Reduced motion, pause and keyboard controls remain available.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "Storage, filtering, time, model coordinates, official vectors and the fixed 500 × 36 domain are unchanged. The style thumbnails use the existing preview generator with separate SVG IDs. A uniform transform connects two preview fits. Zoom and movement never feed back into the artwork or a download. Existing export restrictions and color guidance remain in place.",
+      "rationale": "The rendered fit reserves only the visible style switcher on compact screens. A uniform transform connects preview fits. The fixed 500 × 36 domain, official vectors, storage, filtering, simulation time, model coordinates, export sizes and eligibility are unchanged. Style thumbnails reuse the existing preview generator with isolated SVG IDs.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -93,17 +93,17 @@
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium and WebKit covered portrait, short landscape, tablet, desktop and embedded layouts. Inspected screenshots of the dock, themes, launcher rows, named samples, style list, parameters, zoom and export. Verified Rensselaer Union in the alphabetical launcher, mobile style name, list and panel title, and desktop dropdown and selected value through reload in both engines. Checked all 24 styles at 320 × 568 in Chromium. Browsers exercised keyboard navigation and focus return, mobile theme changes, launcher text contrast of at least 4.5:1, simulated keyboard shrink and reduced motion."
+      "evidence": "Chromium and WebKit covered narrow phones, short landscape, the 837 × 785 layout, tablet, desktop and embedded layouts. Inspected the launcher, dock, style and color lists, adjustments, zoom and export in rendered views. Verified Rensselaer Union casing, keyboard focus and Escape, theme changes, launcher link contrast of at least 4.5:1, simulated keyboard height and reduced motion. At 320 × 568 Chromium checked 24 styles and opened 18 visible parameter menus, checking for clipping and 44 px minimum rows."
     },
     {
       "name": "interaction",
       "result": "passed",
-      "evidence": "Playwright Chromium dispatched touch gestures for one-finger style changes at Fit, scrolling, slider editing, expanding and dismissing the sheet, pinch, pan, cancellation and rotation. Checked ordinary motion and interrupted transitions, including red canvas continuity. WebKit and Chromium exercised launcher playback, names, links, Escape and export dismissal."
+      "evidence": "In Chromium and WebKit checked hit targets on every named launcher row, then opened samples through text, image and arrow by mouse and touch at 837 × 785. Tested dropdown commitment, focus, zoom presets, outside dismissal and fade removal after scrolling Export. Chromium dispatched touch gestures for scrolling, swipe, slider editing, panel expansion and dismissal, pinch, pan, cancellation and rotation. Also checked interrupted motion and red canvas continuity."
     },
     {
       "name": "preview-export-parity",
       "result": "passed",
-      "evidence": "Browser smoke downloaded SVGs for 18 styles and checked PNG signatures in both engines. Compared Triangle Grid SVG and PNG downloads byte for byte in each engine before and after panel changes and zoom. The decoded smaller transparent Red on Gray PNG measured 1160 × 762 with 80 px outer margins and opaque ink RGB (214, 0, 28). No new GIF encoding check."
+      "evidence": "Both engines passed 129 zoom pixel checks each over 20 styles and seven themes. Compared Triangle Grid header SVG, downloaded SVG and 1160 × 762 PNG at Fit and 400% at DPR 3. Browser smoke downloaded SVGs for 18 styles and checked PNG signatures in each engine. No new GIF encoding check."
     },
     {
       "name": "physical-devices",

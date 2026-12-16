@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Experimental next-gen marquee interface for the RPI Bar Generator.">
   <title>RPI Bar Generator Marquee Experiment</title>
-  <link href="css/marquee-ui.css?v=20261216-mobile-studio" rel="stylesheet" type="text/css">
+  <link href="css/marquee-ui.css?v=20261216-studio-menus" rel="stylesheet" type="text/css">
   <link href="css/page-entrance.css?v=20261209-longer-welcome" rel="stylesheet" type="text/css">
   <script src="js/utils/pageEntrance.js?v=20261209-longer-welcome" data-entry-kind="selector" data-entry-stagger></script>
   <script src="js/utils/generatorRoutes.js?v=20261216-snap-waveform"></script>
@@ -31,11 +31,8 @@
           <p role="status">Unable to load the bar gallery.</p>
           <a href="generator/solid/">Open the generator</a>
         </div>
-        <header class="launcher_header">
-          <div>
-            <h1>The Bar Generator</h1>
-            <p>Tap a bar to edit</p>
-          </div>
+        <h1 class="marquee_visually-hidden">The Bar Generator</h1>
+        <div class="launcher_controls" role="group" aria-label="Gallery controls">
           <button id="launcher-playback" type="button" aria-label="Pause scrolling" aria-controls="marquee-stage" hidden>
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
               <path class="launcher_pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
@@ -48,7 +45,7 @@
               <path class="launcher_rows" d="M3 5h7m4 0h7M3 12h3m4 0h11M3 19h10m4 0h4"/>
             </svg>
           </button>
-        </header>
+        </div>
         <nav id="launcher-index" class="launcher_index" aria-label="Bar styles" hidden></nav>
         <div class="marquee_scene" data-entrance-plane="selector">
           <div class="marquee_stage" id="marquee-stage" data-marquee-stage></div>
@@ -77,9 +74,9 @@
     </main>
   </div>
 
-  <script src="js/utils/marqueeSamples.js?v=20261216-mobile-studio"></script>
-  <script src="js/marqueeUi.js?v=20261216-mobile-studio"></script>
-  <script src="js/utils/mobileBrowser.js?v=20261216-mobile-studio"></script>
+  <script src="js/utils/marqueeSamples.js?v=20261216-studio-menus"></script>
+  <script src="js/marqueeUi.js?v=20261216-studio-menus"></script>
+  <script src="js/utils/mobileBrowser.js?v=20261216-studio-menus"></script>
 </body>
 
 </html>

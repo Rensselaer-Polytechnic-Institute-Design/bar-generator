@@ -11,8 +11,9 @@ Choose **Bar + RPI** (the default complete mark) or **Bar only** in the export m
 On Home, click or tap a bar to open its sample in the editor. Swipe to browse a
 row on touchscreens. Press **Space** to pause or resume the scrolling rows.
 Hover or keyboard focus holds an individual lane. The launcher respects your
-device’s reduced-motion setting. On phones, use the pause button or open
-**Browse by name** to choose a still example from an alphabetical list.
+device’s reduced-motion setting. The controls at the bottom right on phones
+let you pause the rows or **Browse by name**. Tap anywhere on a named row
+to open that example.
 
 On a narrow screen, **Styles**, **Color**, **Adjust** and **Export** stay at
 the bottom. At Fit, swipe across the preview to try another bar. In portrait
@@ -155,7 +156,12 @@ These checks use Chromium's isolated headless clipboard for real MIME readback. 
 
 ## Preview zoom
 
-100% fits the complete mark to the available preview area. Enlarge up to 400% to inspect the bar. Use the − / + buttons, enter a percentage, or scroll over the preview. Drag while enlarged. Fit or the 0 key restores the full mark; + and − also work outside text controls. Two-finger pinch inside the viewer enlarges the artwork; pinch outside it and browser keyboard zoom enlarge the page.
+Open the percentage menu at the top right on compact screens or at the lower
+right of the desktop preview. Choose a preset, use − or +, or type a value
+from 100% to 400%. **Fit to view** or the 0 key restores the complete mark.
+Scroll or pinch over the preview to zoom and drag while enlarged. The + and
+− keys also work outside controls. Pinch outside the preview or use browser
+zoom to enlarge the page.
 
 Zoom is relative to the current viewport and does not change downloads. The same 100% setting can be larger on a desktop than on a phone. Check the final placement size separately before using a complex bar pattern.
 

@@ -77,6 +77,15 @@ async function main() {
         const links = page.locator('#launcher-index a');
         assert.equal(await links.count(), styles.length);
         assert.equal(await page.locator('#marquee-stage').evaluate(stage => stage.inert), true);
+        assert.ok((await page.locator('h1').boundingBox()).height <= 1);
+        // Check the whole native link, including the still and the trailing arrow.
+        assert.deepEqual(await links.evaluateAll(rows => rows.filter(link => {
+          link.scrollIntoView({ block: 'center' });
+          const rect = link.getBoundingClientRect();
+          return [0.08, 0.75, 0.98].some(x => !link.contains(
+            document.elementFromPoint(rect.left + rect.width * x, rect.top + rect.height / 2)
+          ));
+        }).map(link => link.textContent)), []);
         const named = await links.evaluateAll(links => links.map(link => ({
           name: link.textContent.trim(), route: new URL(link.href).pathname, src: link.querySelector('img').src
         })));

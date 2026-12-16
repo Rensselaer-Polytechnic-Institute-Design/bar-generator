@@ -1381,6 +1381,7 @@ async function initMarqueeScene(samples, stream) {
           const link = document.createElement('a');
           link.href = entry.href || getGeneratorHref(entry.value, entry.query);
           link.textContent = entry.label;
+          link.setAttribute('aria-label', entry.label);
           const image = document.createElement('img');
           image.alt = '';
           image.src = entry.path;
@@ -1390,6 +1391,8 @@ async function initMarqueeScene(samples, stream) {
       }
       cancelInteractions();
       index.hidden = !show;
+      // The entrance plane spans the gallery, including the gaps between lanes.
+      stage.parentElement.inert = show;
       stage.inert = show;
       view.setAttribute('aria-expanded', String(show));
       view.setAttribute('aria-label', show ? 'Show scrolling bars' : 'Browse by name');
