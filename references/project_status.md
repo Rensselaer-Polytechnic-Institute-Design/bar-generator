@@ -1,3 +1,13 @@
+## December 16 repository transfer links
+
+The repo moved from `tennitech/the-bar-generator` to
+`Rensselaer-Polytechnic-Institute-Design/bar-generator`, and GitHub Pages moved
+to `https://rensselaer-polytechnic-institute-design.github.io/bar-generator/`.
+The app header, in-app issue link, issue forms, security contact, contributor
+guide and package metadata now use the new addresses. Git links redirect after
+a transfer; Pages URLs don't. Dated QA, audit and status records keep their
+original links. See [issue #283](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator/issues/283).
+
 ## December 16 Frontify source ownership
 
 RPI Design maintains the [private Content Block](https://github.com/Rensselaer-Polytechnic-Institute-Design/bar-generator-frontify)
