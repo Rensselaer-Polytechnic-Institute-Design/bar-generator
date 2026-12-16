@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-16",
-  "reviewer": "Anthropic model via Claude Code, self-review",
+  "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "6426fd4674158be9a45874c0016ed9f6a207db959cb0345beeffc6a364cd6610",
+  "changeFingerprint": "920c5acdda88f89f7595899e831a56869179a7b4656fb8917d6e70e9a66c2e83",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "Release steps describe the actual Content Block deploy behavior observed on December 16, so maintainers act on evidence.",
+      "rationale": "Adds an explicit choice between blended and single-oscillator Waveform types and shows where each shape sits, so people can explore the system and also pick a precise state.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,35 +16,45 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Contributor instructions use RPI naming, plain steps, a specific observed error and a clear recovery action without claims or slogans.",
+      "rationale": "The owner-chosen SNAP TO WAVEFORM label and the screen-reader value text state what the control does and the actual gain shares, without claims or slogans. The explanatory hint under Type was removed at the owner's request; the icons and label carry the meaning.",
       "sources": [
         "naming-conventions",
         "voice-tone"
       ]
     },
     "interface": {
-      "status": "not-applicable",
-      "rationale": "Public documentation only. No interface, media, output or asset changes.",
-      "sources": []
+      "status": "reviewed",
+      "rationale": "Reuses the existing switch and slider styles, tokens and fonts. New stop icons sit under the same 1px stop ticks used by the Motion speed marks and are 24x16 line drawings in currentColor using only polylines (primitive geometry, no fill, gradient or imagery); inactive icons use the secondary text color and the current pure stop uses the primary ink, never red. Icons are aria-hidden and state is also given by the label and value text. Native checkbox and range keep keyboard access. Checked dark and light themes at 1280x687 and 390x844 with no overflow; icons centre under each stop within 1px.",
+      "sources": [
+        "design-principles",
+        "color",
+        "typography",
+        "pattern"
+      ]
     },
     "bar-and-exports": {
-      "status": "not-applicable",
-      "rationale": "Public documentation only. No interface, media, output or asset changes.",
-      "sources": []
+      "status": "reviewed",
+      "rationale": "No change to synthesis, scope geometry, logo vectors, viewport or export paths. Snapping only restricts Type to whole values that already existed. Stop icons are interface marks, not bar artwork, and are documented as idealized shapes rather than plots of the synthesized signal.",
+      "sources": [
+        "logo-system",
+        "the-bar",
+        "color",
+        "pattern"
+      ]
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "Public documentation only. No interface, media, output or asset changes.",
+      "rationale": "No photography, video, seal, spirit mark, email or gallery material changes.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "Public documentation only. No interface, media, output or asset changes.",
+      "rationale": "No asset, font or license changes.",
       "sources": []
     },
     "governance": {
       "status": "reviewed",
-      "rationale": "The public guide documents the release check and recovery order without private diffs, tokens or release evidence; private source and its upload check stay in the private repository.",
+      "rationale": "Brand sources, policy and checks are unchanged. Records the change in project_status.md and waveform_notes.md and refreshes this review for the actual file state.",
       "sources": [
         "home",
         "about-our-brand",
@@ -80,13 +90,13 @@
       "B09",
       "B10"
     ],
-    "disposition": "The decorative UI icon does not rely on any interpretation currently open in B01–B10."
+    "disposition": "Snap to Waveform and its stop icons do not rely on any interpretation currently open in B01–B10."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-contributor-documentation",
-  "approvalRationale": "Contributor release instructions and a status note only. No change to the generator or its artwork.",
-  "approvalEvidence": "No formal institutional approval claimed.",
-  "publicationScope": "Public release-guide and status documentation. The block source and its upload check stay in the private repository.",
+  "approvalStatus": "not-required-for-control-behaviour",
+  "approvalRationale": "Adds a mode and decorative stop icons to an existing Waveform control. No new bar treatment, color, asset or geometry.",
+  "approvalEvidence": "No formal institutional approval claimed. User acceptance of the preview is pending.",
+  "publicationScope": "Public generator Waveform controls, labels, tests and documentation.",
   "checks": [
     {
       "name": "brand-policy",
@@ -96,17 +106,27 @@
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "All 1,298 tests passed across 106 suites on Node 22.24.0."
-    },
-    {
-      "name": "documentation-links",
-      "result": "passed",
-      "evidence": "Checked the new #deploy-and-publish-privately anchor from project_status.md and the npm run check:upload command against the private block branch."
+      "evidence": "All 1,305 tests passed across 107 suites on Node 22.23.5."
     },
     {
       "name": "rendered-ui",
+      "result": "passed",
+      "evidence": "scripts/waveformSnapSmoke.js passed in Chromium at 1280x687 and 390x844: blend label, snap on toggle, keyboard step, active icon, icon centring within 1px, share-link restore, toggle off, Reset and a legacy ?waveformType=1.4 link. Dark and light theme screenshots reviewed at 2x."
+    },
+    {
+      "name": "preview-export-parity",
       "result": "not-applicable",
-      "evidence": "No site or runtime changes."
+      "evidence": "Unchanged output: no renderer, scope, GIF or SVG/PNG code changed. Pure Shapes only limits the existing Type value to whole stops, which the existing preview/export parity paths already handle. No new export was decoded in this change."
+    },
+    {
+      "name": "webkit-and-physical-devices",
+      "result": "pending",
+      "evidence": "WebKit and real touch devices were not available in this session."
+    },
+    {
+      "name": "user-acceptance",
+      "result": "pending",
+      "evidence": "Awaiting the owner's preview test."
     }
   ]
 }

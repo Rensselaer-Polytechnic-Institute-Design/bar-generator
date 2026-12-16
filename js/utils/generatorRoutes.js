@@ -56,6 +56,7 @@
     'waveformNote',
     'waveformSpeed',
     'waveformReverse',
+    'waveformSnap',
     'waveformEnvelope',
     'waveformEnvelopeType',
     'waveformEnvelopeWaves',

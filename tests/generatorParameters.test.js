@@ -96,3 +96,8 @@ test('Music restores canonical notes, explicit empty phrases and bounded sound c
   expect(read('?staffNotes=C%234_0.5,rest_1,D5_1&staffTempo=9999&staffInstrument=constructor&staffNoteShape=invalid','/generator/music/'))
     .toMatchObject({staffNotes:'C#4_0.5,rest_1',staffTempo:240,staffInstrument:'piano',staffNoteShape:'square'});
 });
+
+test('Waveform Snap to Waveform restores from its query flag and defaults off', () => {
+  expect(read('?waveformType=2&waveformSnap=true')).toMatchObject({waveformType:2,waveformSnap:true});
+  expect(read('?waveformType=1.4').waveformSnap).toBe(false);
+});

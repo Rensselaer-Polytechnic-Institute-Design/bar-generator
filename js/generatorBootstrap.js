@@ -1,5 +1,5 @@
 (async function bootstrapGeneratorRoute() {
-  const sourcePath = window.__RPI_GENERATOR_PAGE_SOURCE__ || 'generator/index.html?v=20261209-download-all';
+  const sourcePath = window.__RPI_GENERATOR_PAGE_SOURCE__ || 'generator/index.html?v=20261216-snap-waveform';
   const descriptionTag = document.querySelector('meta[name="description"]');
 
   function loadScript(src) {
@@ -20,7 +20,7 @@
       return window.GeneratorRoutes;
     }
 
-    await loadScript('js/utils/generatorRoutes.js?v=20261209-row-offset-controls');
+    await loadScript('js/utils/generatorRoutes.js?v=20261216-snap-waveform');
     return window.GeneratorRoutes || null;
   }
 
@@ -46,7 +46,7 @@
     const bodyClone = doc.body.cloneNode(true);
     const scriptSources = Array.from(bodyClone.querySelectorAll('script[src]'))
       .map(script => script.getAttribute('src'))
-      .filter(src => src && !(window.GeneratorRoutes && src.startsWith('js/utils/generatorRoutes.js?v=20261209-row-offset-controls')));
+      .filter(src => src && !(window.GeneratorRoutes && src.startsWith('js/utils/generatorRoutes.js?v=20261216-snap-waveform')));
     if (window.__RPI_GENERATOR_ROUTE_STYLE__ === 'lunar') {
       const lunarSource = 'js/utils/lunarBarAsset.js?v=20261103-save-removal';
       const patternIndex = scriptSources.findIndex(src => src.startsWith('js/utils/barPattern.js?v='));
@@ -56,7 +56,7 @@
     // Download dependencies together; async=false preserves their execution order.
     const shellSources = Array.from(doc.querySelectorAll('script[src]'), script => script.getAttribute('src'));
     const earlyScripts = new Set();
-    const earlySources = ['waveformNotes', 'numericControls', 'selectorPreviews', 'rulerScale', 'loopingGif', 'featherIcons', 'shareState', 'randomizeHistory', 'musicStyle', 'nucleotidePattern', 'dataGraph', 'dataGraphControls', 'barPattern', 'tickerDisplay', 'profanityFilter', 'quantumModel', 'quantumStudyModel', 'motionSpeed', 'sidebarSections', 'waveformAudio', 'waveformScope', 'generatorParameters', 'barInformation']
+    const earlySources = ['waveformNotes', 'waveformShapes', 'numericControls', 'selectorPreviews', 'rulerScale', 'loopingGif', 'featherIcons', 'shareState', 'randomizeHistory', 'musicStyle', 'nucleotidePattern', 'dataGraph', 'dataGraphControls', 'barPattern', 'tickerDisplay', 'profanityFilter', 'quantumModel', 'quantumStudyModel', 'motionSpeed', 'sidebarSections', 'waveformAudio', 'waveformScope', 'generatorParameters', 'barInformation']
       .map(name => shellSources.find(src => src.startsWith(`js/utils/${name}.js`))).filter(Boolean);
     await Promise.all(earlySources.map(source => { earlyScripts.add(source); return loadScript(source); }));
     // Reconcile fetched shell CSS before inserting its chrome (also protects old route stubs).

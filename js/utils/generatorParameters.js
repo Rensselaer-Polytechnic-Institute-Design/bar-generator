@@ -86,6 +86,7 @@ function read() {
       : window.WaveformNotes.fromLegacy(params.get('waveformFrequency')),
     waveformSpeed: window.loopingGifUtils.normalizeLoopSpeed('waveform', params.get('waveformSpeed')),
     waveformReverse: params.get('waveformReverse') === 'true',
+    waveformSnap: params.get('waveformSnap') === 'true',
 
 
     // Circles parameters

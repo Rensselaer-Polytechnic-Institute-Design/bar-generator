@@ -159,7 +159,16 @@
         || root.querySelector(`#${CSS.escape(display.id.replace(/-display$/, ''))}`);
       if (!field || !field.dataset.urlParameter) return;
       let value = field.value;
-      if (display.id === 'waveform-type-display') value = ['SINE', 'SAWTOOTH', 'SQUARE', 'PULSE'][Math.min(3, Math.max(0, Math.round(Number(value))))];
+      if (display.id === 'waveform-type-display' && scope.WaveformShapes) {
+        // Pure mode limits Type to whole stops before the runtime binds.
+        if (root.querySelector('#waveform-snap-toggle')?.checked) {
+          field.step = String(scope.WaveformShapes.PURE_STEP);
+          field.value = value = String(scope.WaveformShapes.snap(value));
+        }
+        field.setAttribute('aria-valuetext', scope.WaveformShapes.valueText(value));
+        scope.WaveformShapes.syncMarks(field);
+        value = scope.WaveformShapes.label(value);
+      }
       else if (display.id === 'waveform-note-display' && scope.WaveformNotes) {
         const note = scope.WaveformNotes.get(value); value = note.name;
         field.setAttribute('aria-valuetext', `${note.name}, ${note.frequencyHz.toFixed(3)} hertz`);
