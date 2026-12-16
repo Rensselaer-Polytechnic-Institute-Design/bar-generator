@@ -18,8 +18,10 @@ to open that example.
 On a narrow screen, **Styles**, **Color**, **Adjust** and **Export** stay at
 the bottom. At Fit, swipe across the preview to try another bar. In portrait
 you can also use the arrows or tap the style name to see the list. Tap or
-drag the handle up for more room to edit. Drag down or choose **Done** to
-close the panel. Pinch to enlarge the design and drag to inspect it.
+drag the handle up for more room to edit. Drag the handle down or choose
+**Done** to close the panel. The editor stays in the viewport. Scroll within
+a list or the options below the Export heading to reach more controls.
+Pinch to enlarge the design and drag to inspect it.
 **Adjust** also includes the bar explanation and the More options menu.
 
 Public Share controls are currently unavailable. Existing snapshot links still

@@ -158,6 +158,9 @@ async function main() {
       await page.waitForTimeout(150);
       assert.ok(await scroller.evaluate(element => element.scrollTop) > 0,
         'vertical touch swipe scrolls the control sheet');
+      const title = await page.locator('#studio-title').boundingBox();
+      await swipe({ x: title.x + 10, y: title.y + 8 }, { x: title.x + 10, y: title.y + 100 });
+      assert.equal(await page.locator('#app-sidebar').evaluate(e => e.inert), false, 'dragging a title cannot dismiss its sheet');
       const grip = page.locator('#studio-grip');
       const center = async () => {
         const bounds = await grip.boundingBox();
@@ -169,6 +172,27 @@ async function main() {
       assert.ok(expanded.y < start.y && expanded.y > 60);
       await swipe(expanded, { x: expanded.x, y: expanded.y + 90 });
       assert.equal(await page.locator('#app-sidebar').evaluate(e => e.inert), true);
+      const still = () => page.evaluate(() => [
+        scrollY, document.body.scrollTop, document.getElementById('studio-dock').getBoundingClientRect().top,
+        document.querySelector('.canvas-viewport').getBoundingClientRect().top
+      ]);
+      const editor = await still();
+      await swipe({ x: 100, y: 200 }, { x: 100, y: 400 });
+      assert.deepEqual(await still(), editor);
+      await page.locator('#save-button').tap();
+      const done = page.locator('#studio-export-close');
+      const heading = await done.boundingBox();
+      const list = page.locator('#export-scroll');
+      const top = (await list.boundingBox()).y;
+      await swipe({ x: 45, y: heading.y + 18 }, { x: 45, y: top + 120 });
+      await swipe({ x: 10, y: top + 30 }, { x: 10, y: top + 190 });
+      assert.equal(await list.evaluate(el => el.scrollTop), 0);
+      assert.deepEqual(await done.boundingBox(), heading);
+      await swipe({ x: 10, y: top + 190 }, { x: 10, y: top + 30 });
+      await page.waitForFunction(() => document.getElementById('export-scroll').scrollTop > 0);
+      assert.deepEqual(await done.boundingBox(), heading);
+      assert.deepEqual(await still(), editor);
+      await done.tap();
       await cdp.detach();
       console.log('chromium: dispatched touch swipe scrolls sheet and horizontal drag edits slider');
     }
@@ -207,11 +231,32 @@ async function main() {
     await page.locator('#zoom-controls summary').tap();
     await page.locator('#zoom-reset-btn').tap();
     await page.locator('#save-button').tap();
-    const menu = page.locator('#save-menu');
+    const menu = page.locator('#export-scroll');
     await page.waitForSelector('#save-menu[data-more]');
-    await menu.evaluate(element => { element.scrollTop = element.scrollHeight; });
+    const fixedPositions = () => page.evaluate(() => [
+      scrollY, document.body.scrollTop, document.documentElement.scrollTop,
+      ...['#studio-dock', '#save-menu', '.studio_export-heading', '#studio-export-close', '.canvas-viewport']
+        .map(selector => document.querySelector(selector).getBoundingClientRect().top)
+    ]);
+    const fixed = await fixedPositions();
+    assert.deepEqual(fixed.slice(0, 3), [0, 0, 0]);
+    await menu.evaluate(element => {
+      window.scrollBy(0, 600);
+      document.getElementById('save-menu').scrollTop = 400;
+      element.scrollTop = element.scrollHeight;
+    });
     await page.waitForSelector('#save-menu:not([data-more])');
     assert.ok(await menu.evaluate(element => element.scrollTop > 0));
+    assert.deepEqual(await fixedPositions(), fixed);
+    assert.equal(await page.locator('#save-menu').evaluate(el => el.scrollTop), 0);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForFunction(() => document.getElementById('studio-dock').getBoundingClientRect().bottom === innerHeight);
+    await settle(page);
+    assert.ok(await menu.evaluate(el => el.scrollTop === 0 && el.scrollHeight <= el.clientHeight));
+    assert.ok(await page.locator('#save-all').evaluate(el =>
+      el.getBoundingClientRect().bottom <= document.getElementById('studio-dock').getBoundingClientRect().top));
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.waitForSelector('#save-menu[data-more]');
     const downloadPromise = page.waitForEvent('download');
     await page.locator('#save-svg').tap();
     const download = await downloadPromise;

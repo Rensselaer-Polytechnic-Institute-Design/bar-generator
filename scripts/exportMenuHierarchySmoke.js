@@ -31,14 +31,22 @@ const evidence = process.env.RPI_EVIDENCE_DIR;
           padding: Number.parseFloat(getComputedStyle(row).paddingInlineStart)
         };
       }));
-      assert(sizeRows.every((row, index) => row.lines === 1 && row.padding >= 12
-        && row.width === sizeRows[0].width && (index === 0 || row.top > sizeRows[index - 1].top)));
+      const compact = width <= 900;
+      if (compact) {
+        assert(sizeRows.every(row => row.lines >= 1 && row.lines <= 2 && row.top === sizeRows[0].top));
+        assert(await menu.locator('.export_size-option').evaluateAll(labels =>
+          labels.every(label => label.clientHeight >= 44 && label.clientWidth >= label.scrollWidth)));
+      } else {
+        assert(sizeRows.every((row, index) => row.lines === 1 && row.padding >= 12
+          && row.width === sizeRows[0].width && (index === 0 || row.top > sizeRows[index - 1].top)));
+      }
 
       const fit = async () => {
         const box = await menu.boundingBox();
         assert(box.x >= 0 && box.x + box.width <= width + 1);
         assert(box.y >= 0 && box.y + box.height <= height + 1);
-        assert(await menu.evaluate(el => el.scrollWidth <= el.clientWidth));
+        assert(await menu.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight === el.clientHeight));
+        assert(await page.locator('#export-scroll').evaluate(el => el.scrollWidth <= el.clientWidth));
       };
       assert.deepEqual(await actions(), ['Download PNG', 'Copy PNG', 'Download SVG', 'Copy SVG', 'Download JPG', 'Download GIF', 'Download all (ZIP)']);
       assert.equal(await menu.getByText('Dimensions include clear space.', { exact: true }).count(), 0);
@@ -101,7 +109,8 @@ const evidence = process.env.RPI_EVIDENCE_DIR;
         assert.equal(await page.evaluate(() => document.activeElement.id), 'save-png');
       }
       assert(await page.locator('#save-jpg').isDisabled());
-      assert.equal(await page.locator('#save-jpg').evaluate(button => getComputedStyle(button).borderTopStyle), 'dashed');
+      assert.equal(await page.locator('#save-jpg').evaluate(button => getComputedStyle(button).borderTopStyle), compact ? 'solid' : 'dashed');
+      assert(await page.locator('#save-jpg .option-desc').isVisible());
       await page.locator('#export-include-background').check();
       await page.locator('#export-size-medium').check();
       assert.equal(await page.locator('#export-dimensions').textContent(), 'PNG / JPG / GIF · 2314 × 1677 px');

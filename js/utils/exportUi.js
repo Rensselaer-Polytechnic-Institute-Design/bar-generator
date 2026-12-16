@@ -191,7 +191,8 @@
     if (focusWasInMenu) cancel.focus({ preventScroll: true });
     // Scroll only this menu. scrollIntoView can pan the document or embedding
     // viewport on mobile WebKit, moving the artwork and header out of place.
-    if (menu && !menu.classList.contains('hidden')) menu.scrollTop = menu.scrollHeight;
+    const scroller = byId('export-scroll');
+    if (scroller && !menu.classList.contains('hidden')) scroller.scrollTop = scroller.scrollHeight;
     lastProgressAt = -Infinity;
     return active;
   }

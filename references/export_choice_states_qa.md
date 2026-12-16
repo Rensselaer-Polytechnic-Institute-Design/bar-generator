@@ -1,6 +1,24 @@
 # Export choice-state consistency
 
-November 11, 2026. Scope: export composition cards, image-size choices and adjacent
+## December 16, 2026
+
+Compact Export keeps its heading separate from a single scroll area. The
+composition cards retain their diagrams. Background and size use grouped
+segments with a bold selected label and a contrasting surface. Keyboard
+focus draws inside the segment to avoid clipping. Larger controls and
+native radio keyboard behavior remain available. The menu height stays
+stable across changes to the chosen format, background and progress state.
+In Chromium and WebKit at 320, 390 and 1440 pixels wide, checked both
+editor sizes for stable label positions, keyboard navigation, focus after
+arrow keys, disabled states and cancellation. On macOS, Option-Tab includes
+native controls in WebKit. Preview-frame checks covered all six available
+sizes. Physical devices and screen readers remain unverified.
+
+The earlier notes describe the previous layout.
+
+## November 11, 2026
+
+Scope: export composition cards, image-size choices and adjacent
 export action surfaces. The separate three-dot menu/dialog work in #184 is not
 included.
 

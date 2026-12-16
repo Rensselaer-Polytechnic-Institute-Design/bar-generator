@@ -1,3 +1,18 @@
+## December 16 editor scrolling and Export
+
+The launcher and editor use a fixed viewport. The alphabetical list,
+sidebar, popovers and Export options scroll independently when needed.
+Only the grip above a portrait sidebar title resizes or dismisses the sheet
+by dragging. Export and Done sit outside the scroll area. The bottom fade
+tracks remaining content, including changes to progress and available actions.
+
+Compact Export keeps native radio groups for Composition, Background and
+Size. The last two use segmented controls. Wide compact displays place
+settings and actions side by side. The preview fits in the remaining space
+above the sheet and is hidden if that space is too short for the mark.
+The export model, original vectors, filters, dimensions and file policies
+are unchanged. Testing on a physical phone is pending.
+
 ## December 16 Music visibility
 
 Music is hidden at the owner's request. The launcher, style pickers and

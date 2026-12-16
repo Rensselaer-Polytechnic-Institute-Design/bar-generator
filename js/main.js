@@ -3514,12 +3514,19 @@ function handleClickOutside(event) {
   }
 }
 
+function setExportExpanded(expanded) {
+  if (!saveButton || saveButton.getAttribute('aria-expanded') === String(expanded)) return;
+  const update = () => saveButton.setAttribute('aria-expanded', String(expanded));
+  if (mobileStudio && isCompactLayoutViewport()) mobileStudio.changeLayout(update);
+  else update();
+}
+
 function hideSaveMenu() {
   if (saveMenu) {
     saveMenu.inert = true;
     saveMenu.classList.add('hidden');
   }
-  if (saveButton) saveButton.setAttribute('aria-expanded', 'false');
+  setExportExpanded(false);
 }
 
 function setSaveOptionCopy(optionElement, optionCopy) {
@@ -3579,9 +3586,9 @@ function toggleSaveMenu(e) {
     }
     saveMenu.inert = false;
     saveMenu.classList.remove('hidden');
-    if (saveButton) saveButton.setAttribute('aria-expanded', 'true');
+    setExportExpanded(true);
     if (isCompactLayoutViewport()) {
-      saveMenu.scrollTop = 0;
+      document.getElementById('export-scroll').scrollTop = 0;
       document.getElementById('studio-export-close').focus({ preventScroll: true });
     }
   }
@@ -5864,8 +5871,13 @@ function handleViewportHeightChange() {
   const layoutModeChanged = syncResponsiveLayoutMode();
   requestSaveButtonResponsiveLayout();
   if (viewportHeightChanged || layoutModeChanged) {
-    if (document.documentElement.hasAttribute('data-keyboard') && appSidebar?.contains(document.activeElement)) {
-      document.activeElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    // A keyboard resize may expose less of the active field. Only move its
+    // scroller, never the page or a parent frame hosting the editor.
+    if (document.documentElement.hasAttribute('data-keyboard') && sidebarScroll?.contains(document.activeElement)) {
+      const field = document.activeElement.getBoundingClientRect();
+      const area = sidebarScroll.getBoundingClientRect();
+      if (field.top < area.top) sidebarScroll.scrollTop += field.top - area.top;
+      else if (field.bottom > area.bottom) sidebarScroll.scrollTop += field.bottom - area.bottom;
     }
     scheduleResponsiveCanvasResize();
     startResponsiveLayoutAnimation(layoutModeChanged ? 460 : 220);

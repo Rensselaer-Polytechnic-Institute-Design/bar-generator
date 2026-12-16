@@ -9,24 +9,24 @@ window.MobileStudio = (() => {
   function create({ sidebar, scroller, adjust, styleSelect, colorModeSelect, resize, previewLayout, hideExport }) {
     const tools = { style: byId('studio-style'), color: byId('studio-color'), adjust };
     const choices = byId('studio-choices');
-    const heading = byId('studio-heading');
     const title = byId('studio-title');
     const grip = byId('studio-grip');
     const done = byId('mobile-controls-close');
     const more = byId('sidebar-more');
     const save = byId('save-button').parentElement;
     const exportMenu = byId('save-menu');
+    const exportScroll = byId('export-scroll');
     const updateExportFade = () => {
-      const remaining = exportMenu.scrollHeight - exportMenu.clientHeight - exportMenu.scrollTop;
+      const remaining = exportScroll.scrollHeight - exportScroll.clientHeight - exportScroll.scrollTop;
       exportMenu.toggleAttribute('data-more', remaining > 1);
       // Taper the cue over the final pixels instead of shading a fully visible action.
       exportMenu.style.setProperty('--export-remaining', Math.max(0, remaining) + 'px');
     };
     // The available formats and status message can change while the sheet is open.
     const exportObserver = new ResizeObserver(updateExportFade);
-    exportObserver.observe(exportMenu);
-    for (const section of exportMenu.children) exportObserver.observe(section);
-    exportMenu.addEventListener('scroll', updateExportFade, { passive: true });
+    exportObserver.observe(exportScroll);
+    for (const section of exportScroll.children) exportObserver.observe(section);
+    exportScroll.addEventListener('scroll', updateExportFade, { passive: true });
     const viewer = document.querySelector('.canvas-viewport');
     const name = byId('studio-name');
     const info = byId('bar-information');
@@ -280,12 +280,10 @@ window.MobileStudio = (() => {
       let suppressClick = false;
       handle.addEventListener('pointerdown', event => {
         if (!event.isPrimary || event.button !== 0 || drag || (vertical && !portrait.matches)) return;
-        if (done.contains(event.target)) return;
         suppressClick = false;
         const start = vertical ? event.clientY : event.clientX;
         drag = { id: event.pointerId, start, distance: 0 };
-        // Capture on the button itself so a stationary tap still clicks it.
-        (vertical && grip.contains(event.target) ? grip : handle).setPointerCapture(event.pointerId);
+        handle.setPointerCapture(event.pointerId);
       });
       handle.addEventListener('pointermove', event => {
         if (event.pointerId !== drag?.id) return;
@@ -314,14 +312,14 @@ window.MobileStudio = (() => {
         if (drag?.id === event.pointerId) cancelDrag();
       });
       handle.addEventListener('click', event => {
-        if (suppressClick && event.detail && !done.contains(event.target)) {
+        if (suppressClick && event.detail) {
           event.preventDefault();
           event.stopImmediatePropagation();
         }
       }, true);
     }
 
-    bindHandle(heading, true);
+    bindHandle(grip, true);
     bindHandle(byId('studio-current'), false);
     grip.addEventListener('click', () => expand(!sidebar.hasAttribute('data-tall')));
     byId('studio-current').addEventListener('click', event => toggle('style', event.currentTarget));
@@ -339,7 +337,7 @@ window.MobileStudio = (() => {
       cancelDrag();
       cancelMotion();
     });
-    return { toggle, syncTools, setCompact, syncSelection, step };
+    return { toggle, syncTools, setCompact, syncSelection, step, changeLayout };
   }
   return { create };
 })();

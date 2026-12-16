@@ -61,7 +61,6 @@ body {
   color: var(--rpi-white);
   font-family: 'RPIGeist', -apple-system, BlinkMacSystemFont, sans-serif;
   height: var(--viewport-height);
-  min-height: 100dvh;
   overflow: hidden;
   touch-action: manipulation;
   user-select: none;
@@ -69,6 +68,12 @@ body {
   -webkit-touch-callout: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body:has(.marquee_scene) {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
 }
 
 img {
@@ -671,7 +676,7 @@ img {
     z-index: 1;
     padding-inline: var(--launcher-inset);
     overflow-y: auto;
-    overscroll-behavior: contain;
+    overscroll-behavior: none;
     touch-action: pan-y pinch-zoom;
   }
   .launcher_index a {

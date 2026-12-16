@@ -3,7 +3,7 @@ const vm = require('node:vm');
 
 function fixture(clipboard, nucleotide, withOptions = false) {
   const document = { readyState: 'complete', listeners: {}, addEventListener(type, callback) { (this.listeners[type] ||= []).push(callback); }, activeElement: null };
-  const ids = ['save-menu', 'save-button', 'save-png', 'save-jpg', 'save-svg', 'save-loop-gif', 'export-size-select', 'export-size-large', 'export-size-medium', 'export-size-standard',
+  const ids = ['save-menu', 'export-scroll', 'save-button', 'save-png', 'save-jpg', 'save-svg', 'save-loop-gif', 'export-size-select', 'export-size-large', 'export-size-medium', 'export-size-standard',
     'export-progress', 'export-message', 'export-meter', 'export-cancel', 'copy-png', 'copy-svg',
     'export-composition-logo', 'export-composition-bar', 'export-composition-preview-logo', 'export-composition-preview-bar', 'export-dimensions', 'export-settings',
     'export-track', 'export-fill', 'export-percent', 'export-detail', 'export-blocked-note', 'export-input-note', 'style-select', 'color-mode-select', 'quantum-speed-slider'];
@@ -33,6 +33,17 @@ function fixture(clipboard, nucleotide, withOptions = false) {
   vm.runInNewContext(fs.readFileSync(require.resolve('../js/utils/exportUi'), 'utf8'), context);
   return { ui: context.logoExportUI, elements, document, context, hideSaveMenu: context.hideSaveMenu };
 }
+
+test('starting an export reveals progress inside the body without scrolling the heading', () => {
+  const { ui, elements } = fixture();
+  const dialog = elements['save-menu'];
+  const scroller = elements['export-scroll'];
+  Object.assign(dialog, { scrollTop: 0, scrollHeight: 800 });
+  Object.assign(scroller, { scrollTop: 5, scrollHeight: 720 });
+  expect(ui.begin('svg')).toBeTruthy();
+  expect(scroller.scrollTop).toBe(720);
+  expect(dialog.scrollTop).toBe(0);
+});
 
 test('Mission Control closes an open export menu and rejects new download or copy jobs', () => {
   const clipboard = { sync: jest.fn() };
