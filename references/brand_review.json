@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-16",
+  "reviewedOn": "2026-12-17",
   "reviewer": "OpenAI GPT-6 via Codex, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "fe52fe3662846f2c5a33fd162c7b367bae8c8633b750c13924b17a663d2d86e8",
+  "changeFingerprint": "e24185a258b52844b1b642020bc5175b51efc530f6aa2609b99d01af1a63d289",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -49,7 +49,7 @@
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "No new asset files, fonts, marks, media or redistribution permissions. Inline control glyphs are simple interface shapes.",
+      "rationale": "Review screenshots document the existing application, using its bundled type, vectors and Feather controls. No new source assets, marks, media or licensing changes. The distribution questions in asset_licensing.md remain open.",
       "sources": []
     },
     "governance": {
@@ -77,8 +77,8 @@
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-interface-change",
   "approvalRationale": "Interaction and layout work within the existing palette, assets, logo and export controls. No new institutional mark or permission requested.",
-  "approvalEvidence": "No formal institutional approval claimed. Owner testing remains pending.",
-  "publicationScope": "Local changes to the launcher, routed editor, interaction tests and documentation. No deployment.",
+  "approvalEvidence": "The project owner authorized release of the previewed interface on December 17. No formal institutional approval claimed.",
+  "publicationScope": "Public release through Rensselaer-Polytechnic-Institute-Design/bar-generator and its GitHub Pages site. The two review images show only the running project UI at 390 × 844 and 1280 × 720.",
   "checks": [
     {
       "name": "brand-policy",
@@ -112,8 +112,8 @@
     },
     {
       "name": "user-acceptance",
-      "result": "pending",
-      "evidence": "Awaiting the owner’s preview test."
+      "result": "passed",
+      "evidence": "The owner accepted the mobile and desktop preview handoff at e36d998c and requested publication on December 17. No additional device or test details supplied."
     }
   ]
 }
