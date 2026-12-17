@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "OpenAI GPT-6 via Codex, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "db6daa2eb018bcba974fd05c2480344c984c342b03f141a301d795ab96ea20a2",
+  "changeFingerprint": "908733d86972db15e8ae5093c9a8c85830bdf92056b23229117ccda37d5dd9af",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -78,7 +78,7 @@
   "approvalStatus": "not-required-for-interface-change",
   "approvalRationale": "Interaction and layout work within the existing palette, assets, logo and export controls. No new institutional mark or permission requested.",
   "approvalEvidence": "No release or institutional approval claimed.",
-  "publicationScope": "Local feature branch for review. No deployment.",
+  "publicationScope": "Public draft PR including screenshots of the standalone generator with sample text. No additional source assets. No production deployment.",
   "checks": [
     {
       "name": "brand-policy",
@@ -93,7 +93,7 @@
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium synthetic parent verified branded address, Copy link and reload for Binary. At 390 × 844 checked Share with Enter using a simulated share API and inspected the focused manual link after clipboard denial. Checked a Ruler link on reload."
+      "evidence": "Chromium synthetic parent verified branded address, Copy link and reload for Binary. At 390 × 844 checked Share with Enter using a simulated share API and inspected the focused manual link after clipboard denial. Checked a Ruler link on reload. Standalone desktop and emulated phone screenshots show the HELLO design and Export panel. Web Share availability simulated on mobile."
     },
     {
       "name": "preview-export-parity",
