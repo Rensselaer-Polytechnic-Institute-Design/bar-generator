@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "760bcd092b697fd7aa8abd3f31e2730c515e6008ff875a2112f8a3e9f0884b3e",
+  "changeFingerprint": "4bb20065dd2466c73c40e4260438b8ab4d030db579f20e59a5cae9fe281323d8",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -96,7 +96,7 @@
   "approvalStatus": "not-required-for-editor-chrome-layout",
   "approvalRationale": "Changes only where and how the desktop editor shows its preview zoom control. No bar treatment, color, asset, geometry or export change.",
   "approvalEvidence": "Requested by the project owner in the project thread on December 17, 2026. No formal institutional approval claimed. User acceptance of the preview is pending.",
-  "publicationScope": "Public generator desktop zoom control placement and style, its documentation and review screenshots of the generator preview.",
+  "publicationScope": "Public generator desktop zoom control placement and style, its documentation and before/after review screenshots of the generator preview in review-images/desktop-zoom-header.",
   "checks": [
     {
       "name": "brand-policy",
