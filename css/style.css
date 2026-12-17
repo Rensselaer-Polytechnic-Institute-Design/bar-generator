@@ -528,30 +528,7 @@ body {
   margin: 0 0 var(--control-field-gap);
 }
 
-.bar_information-row {
-  --about-audio-size: 1.75rem;
-  position: relative;
-}
-
-.bar_information-audio {
-  position: absolute;
-  inset-block-start: calc((var(--control-touch-size) - var(--about-audio-size)) / 2);
-  inset-inline-end: 0;
-}
-
-.bar_information-audio[hidden],
-.bar_information-audio button[hidden] {
-  display: none;
-}
-
-.bar_information-audio .preview-control-btn {
-  min-width: var(--about-audio-size);
-  min-height: var(--about-audio-size);
-}
-
-.bar_information-row:has(.bar_information-audio:not([hidden])) .bar_information-toggle {
-  margin-inline-end: calc(var(--about-audio-size) + 0.5rem);
-}
+.bar_information-row { position: relative; }
 
 .bar_information {
   margin: 0 0 0.25rem;
@@ -629,12 +606,10 @@ body {
   line-height: 1.5;
 }
 
-.bar_information .bar_information-credit {
-  display: none;
-  margin-top: 0.5rem;
-}
-
+/* Keep names together when they fit, but allow wrapping at high text zoom. */
 .bar_information a {
+  display: inline-block;
+  max-width: 100%;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -644,18 +619,6 @@ body {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
-
-body.theme-lunar .bar_information-credit { display: block; }
-
-.bar_information-details { margin-top: 0.5rem; }
-.bar_information-details[hidden] { display: none; }
-.bar_information-details summary { padding-block: 0.625rem; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
-.bar_information-details summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.bar_information-people { margin: 0; padding: 0; list-style: none; }
-.bar_information-people li + li { margin-top: 0.5rem; }
-.bar_information-people a { display: block; padding-block: 0.25rem; font-size: 0.75rem; line-height: 1.4; }
-.bar_information-people span { display: block; color: var(--text-secondary); font-size: 0.75rem; line-height: 1.4; }
-
 
 /* ─── Selects & Inputs ─── */
 
@@ -701,7 +664,8 @@ body.theme-lunar .bar_information-credit { display: block; }
   font-family: 'RPIGeistMono', monospace;
   font-size: 12px;
   color: var(--text-primary);
-  transition: all var(--duration-fast) ease;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
 }
 
 .control-input:hover {
@@ -4013,26 +3977,23 @@ body.theme-lunar .export_menu { min-width: 0; }
   outline: 2px solid var(--accent-color);
   outline-offset: 3px;
 }
+/* Quiet header text links share one theme color: the launcher and desktop zoom. */
+body { --header-link-text: var(--rpi-black); }
+body:is(.theme-white, .theme-gray-on-black, .theme-lunar) { --header-link-text: var(--rpi-gray); }
+body:is(.theme-white-on-red, .theme-gray-on-red) { --header-link-text: var(--rpi-white); }
+
 .header_launcher-link {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
   min-height: 2.75rem;
-  color: var(--rpi-black);
+  color: var(--header-link-text);
   font: 400 0.875rem/1.25rem 'RPIGeist', 'Geist', sans-serif;
   letter-spacing: 0;
   text-decoration: none;
   white-space: nowrap;
   touch-action: manipulation;
-}
-
-body:is(.theme-white, .theme-gray-on-black, .theme-lunar) .header_launcher-link {
-  color: var(--rpi-gray);
-}
-
-body:is(.theme-white-on-red, .theme-gray-on-red) .header_launcher-link {
-  color: var(--rpi-white);
 }
 
 .header_launcher-content {
@@ -4133,8 +4094,6 @@ body:is(.theme-white-on-red, .theme-gray-on-red) .header_launcher-link {
     padding-bottom: 0;
   }
   .app-layout:has(.app-sidebar.active) .app-main { margin-right: var(--compact-rail-width); }
-  .zoom_controls { bottom: 1.5rem; }
-  .app-layout:has(.app-sidebar.active) .zoom_controls { display: none; }
   .app-header { padding-left: max(0.5rem, env(safe-area-inset-left, 0px)); }
   .header_launcher-link {
     min-width: 2.75rem;
@@ -4681,9 +4640,54 @@ body .color_theme-select:has(> .custom-select-trigger:focus-visible) .color_them
   font-size: 0.75rem;
   line-height: 1.5;
 }
-.motion_speed-marks { position: relative; height: 1.5rem; margin: var(--control-hint-gap) calc(var(--slider-thumb-width) / 2) 0; pointer-events: none; color: var(--text-secondary); }
-.motion_speed-mark { position: absolute; top: 0; transform: translateX(-50%); font-family: "RPIGeistMono", monospace; font-size: 0.625rem; line-height: 1.25rem; }
-.motion_speed-mark::before { content: ''; display: block; width: 1px; height: 0.25rem; margin-inline: auto; background: currentColor; opacity: 0.45; }
+/* One row of speed presets. Keep the ticks at the slider's true rates.
+   Separate adjacent labels just enough for independent press targets. */
+.motion_speed-marks {
+  --speed-row: 1.875rem;
+  position: relative;
+  height: var(--speed-row);
+  margin: var(--control-hint-gap) calc(var(--slider-thumb-width) / 2) 0;
+  container-type: inline-size;
+}
+.motion_speed-mark {
+  /* 0.25 / (4 - 0.2) spans 6.58% of the thumb's path. */
+  --pitch: clamp(1.625rem, 10.5cqi, 2.25rem);
+  --offset: max(0px, (var(--pitch) - 6.58cqi) / 2);
+  --shift: 0px;
+  position: absolute;
+  top: 0;
+  transform: translateX(calc(-50% + var(--shift)));
+  width: calc(var(--pitch) - 2px);
+  height: 100%;
+  padding: 0.25rem 0 0;
+  background: transparent;
+  border: 0;
+  color: var(--text-secondary);
+  font: 400 0.875rem/1.25rem 'RPIGeistMono', monospace;
+  cursor: pointer;
+}
+.motion_speed-mark:first-child { --shift: calc(-1 * var(--offset)); }
+.motion_speed-mark:nth-child(2) { --shift: var(--offset); }
+.motion_speed-mark:nth-child(3) { --shift: max(0px, var(--offset) + var(--pitch) - 13.15cqi); }
+.motion_speed-mark:nth-child(4) { --shift: max(0px, var(--offset) + 2 * var(--pitch) - 39.47cqi); }
+.motion_speed-mark::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 0.25rem;
+  transform: translateX(calc(-50% - var(--shift)));
+  pointer-events: none;
+  background: currentColor;
+  opacity: 0.65;
+}
+.motion_speed-mark[aria-pressed="true"] { color: var(--text-primary); font-weight: 700; }
+.motion_speed-mark[aria-pressed="true"]::before { opacity: 1; width: 2px; }
+.motion_speed-mark:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+@media (hover: hover) {
+  .motion_speed-mark:hover { color: var(--text-primary); }
+}
 /* Waveform Type stops: one icon per single-oscillator shape, centred under its whole value. */
 .waveform_type-marks { position: relative; height: 1.375rem; margin: var(--control-hint-gap) calc(var(--slider-thumb-width) / 2) 0; pointer-events: none; color: var(--text-secondary); }
 .waveform_type-mark { position: absolute; top: 0; display: block; line-height: 0; transform: translateX(-50%); transition: color var(--duration-fast) ease; }

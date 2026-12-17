@@ -34,6 +34,8 @@ window.MobileStudio = (() => {
     exportScroll.addEventListener('scroll', updateExportFade, { passive: true });
     const viewer = document.querySelector('.canvas-viewport');
     const name = byId('studio-name');
+    const position = byId('studio-position');
+    const ordinal = byId('studio-ordinal');
     const info = byId('bar-information');
     const footer = byId('sidebar-footer');
     let compact = false;
@@ -114,8 +116,21 @@ window.MobileStudio = (() => {
       const current = styleSelect.selectedOptions[0];
       if (!current) return;
       if (name.textContent !== current.textContent) name.textContent = current.textContent;
-      const number = n => String(n).padStart(2, '0');
-      byId('studio-position').textContent = number(styles.indexOf(current) + 1) + ' / ' + number(styles.length);
+      const index = styles.indexOf(current);
+      if (position.childElementCount !== styles.length) {
+        position.replaceChildren(...styles.map(() => {
+          const tick = document.createElement('span');
+          tick.className = 'studio_tick';
+          return tick;
+        }));
+      }
+      // Retain the same ticks so only the outgoing and incoming bars animate.
+      const previous = position.querySelector('.is-current');
+      if (previous !== position.children[index]) {
+        previous?.classList.remove('is-current');
+        position.children[index]?.classList.add('is-current');
+        ordinal.textContent = index < 0 ? '' : (index + 1) + ' of ' + styles.length;
+      }
       title.textContent = active === 'style' || active === 'color'
         ? tools[active].textContent.trim() : current.textContent;
       if (active === 'adjust') {
@@ -249,8 +264,8 @@ window.MobileStudio = (() => {
         const rest = sidebar.getBoundingClientRect();
         const start = portrait.matches ? offset.top - rest.top : offset.left - rest.left;
         animate(sidebar, [
-          { visibility: 'visible', transform: direction + '(' + start + 'px)' },
-          { visibility: 'visible', transform: outside }
+          { visibility: 'visible', opacity: 1, transform: direction + '(' + start + 'px)' },
+          { visibility: 'visible', opacity: 1, transform: outside }
         ], 245);
         return;
       }

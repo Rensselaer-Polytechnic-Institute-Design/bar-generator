@@ -1,5 +1,12 @@
 // Descriptions explain the implemented pattern; source records live in references/bar_information_cards.md.
 (function (globalScope) {
+  const engineers = 'https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back';
+
+  // Derive the plain-text description and its inline links from the same copy.
+  function linkedDescription(title, ...parts) {
+    return { title, parts, text: parts.map(part => part.label ?? part).join('') };
+  }
+
   const descriptions = {
   "graph": {
     "title": "Data Graph",
@@ -89,15 +96,22 @@
     "title": "Ring Wavefunction",
     "text": "Quantum physics says tiny particles also behave like waves. Picture one particle traveling around a ring: only certain waves fit, like notes on a guitar string. This bar combines three of them. The ribbons show that combined wave from three angles as it shifts and loops. It pictures the math, not a real particle’s path or measured data."
   },
-  "runway": {
-    "title": "Runway",
-    "text": "Inspired by the painted markings on an airport runway, this bar brings a piece of the airfield into the RPI Flying Club identity.",
-    "link": { "label": "RPI Flying Club", "href": "https://fly.union.rpi.edu/" }
-  },
-  "lunar": {
-    "title": "Artemis II",
-    "text": "This mark celebrates Artemis II’s splashdown on April 10, 2026, at 8:07 p.m. EDT. The graphic of the moon was sourced from BOROMIR, an open-source lunar renderer developed for NASA by RPI grad, Maeve Marshall ’23, ’24G."
-  }
+  "runway": linkedDescription("Runway",
+    "Inspired by the painted markings on an airport runway, this bar brings a piece of the airfield into the ",
+    { label: "RPI Flying Club", href: "https://fly.union.rpi.edu/" },
+    " identity."
+  ),
+  "lunar": linkedDescription("Artemis II",
+    "This bar celebrates Artemis II’s splashdown on April 10, 2026, at 8:07 p.m. EDT. RPI alumni helped guide Orion around the Moon and back. ",
+    { label: "Reid Wiseman ’97", href: "https://news.rpi.edu/2026/04/13/engineers-who-reached-moon-how-rpi-became-launchpad-stars" },
+    " commanded the mission. In Houston, ",
+    { label: "Paul McKee ’17, ’18G, ’23G", href: engineers },
+    " worked on optical navigation, and ",
+    { label: "Maeve Marshall ’23, ’24G", href: engineers },
+    " supported Orion’s docking camera. The lunar imagery comes from ",
+    { label: "BOROMIR", href: "https://github.com/the-astronot/boromir/blob/main/README.md" },
+    ", the open-source renderer she built at RPI."
+  )
 };
 
   // Keep the original copy in source, but expose only cards for public styles.
@@ -114,25 +128,26 @@
     root.querySelector('#bar-information-title').textContent = description.title;
     const paragraph = root.querySelector('#bar-information-description');
     if (paragraph.textContent !== description.text) {
-      paragraph.textContent = description.text;
-      if (description.link) {
-        const { label, href } = description.link;
-        const [before, after] = description.text.split(label);
-        const anchor = paragraph.ownerDocument.createElement('a');
-        anchor.href = href;
-        anchor.textContent = label;
-        paragraph.replaceChildren(before, anchor, after);
+      if (description.parts) {
+        paragraph.replaceChildren(...description.parts.map(part => {
+          if (typeof part === 'string') return part;
+          const anchor = paragraph.ownerDocument.createElement('a');
+          anchor.href = part.href;
+          anchor.textContent = part.label;
+          if (style.value === 'lunar') {
+            anchor.target = '_blank';
+            anchor.rel = 'noopener noreferrer';
+          }
+          return anchor;
+        }));
+      } else {
+        paragraph.textContent = description.text;
       }
     }
     const content = root.querySelector('#bar-information-content');
     if (content && content.dataset.style !== style.value) {
       content.scrollTop = 0;
       content.dataset.style = style.value;
-    }
-    const artemis = root.querySelector('#artemis-information');
-    if (artemis) {
-      artemis.hidden = style.value !== 'lunar';
-      if (artemis.hidden) artemis.open = false;
     }
   }
 

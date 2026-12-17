@@ -29,7 +29,7 @@
   const sidebar = document.getElementById('app-sidebar');
   const canvasSurface = document.querySelector('.logo-container');
   const headerSurface = document.querySelector('.app-header');
-  const touchLayout = window.matchMedia('(pointer: coarse) and (max-width: 1100px)');
+  const touchLayout = window.matchMedia('(max-width: 900px), (pointer: coarse) and (max-width: 1100px)');
   let embedParentOrigin = null;
   let embedSurface = null;
   function publishEmbedSurface() {
@@ -71,7 +71,10 @@
       && (Number(channels[0]) * 0.2126 + Number(channels[1]) * 0.7152
         + Number(channels[2]) * 0.0722) < 128;
     if (root.style.backgroundColor !== background) root.style.backgroundColor = background;
-    if (canvasSurface) body.style.setProperty('--browser-surface', bottomBackground);
+    if (canvasSurface) {
+      root.style.setProperty?.('--browser-bottom', bottomBackground);
+      body.style.setProperty('--browser-surface', bottomBackground);
+    }
     root.style.colorScheme = dark ? 'dark' : 'light';
     if (themeColor.content !== background) themeColor.content = background;
     embedSurface = { type: 'rpi-generator:surface', version: 1,

@@ -16,8 +16,12 @@ async function checkExportBlocked(target, activate) {
   const note = target.locator('#export-blocked-note');
   assert.equal(await note.isVisible(), true);
   assert.match(await note.textContent(), /Choose another color pair/);
-  assert.deepEqual(await target.locator('#save-menu button.save-option').evaluateAll(buttons =>
-    buttons.filter(button => !button.disabled).map(button => button.id)), []);
+  // Editable links share the menu but do not export files.
+  const files = target.locator('#save-menu .export_actions button.save-option');
+  assert.deepEqual(await files.evaluateAll(buttons => buttons.map(button => button.id)),
+    ['save-png', 'copy-png', 'save-svg', 'copy-svg', 'save-jpg', 'save-loop-gif', 'save-all']);
+  assert.deepEqual(await files.evaluateAll(buttons => buttons.filter(button => !button.disabled).map(button => button.id)), []);
+  assert.equal(await target.locator('#design-actions').isVisible(), false);
 }
 
 (async () => {
@@ -65,30 +69,27 @@ async function checkExportBlocked(target, activate) {
       await page.selectOption('#color-mode-select', 'lunar', { force: true });
       const toggle = page.locator('#mobile-menu-toggle');
       if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
-      await page.locator('#bar-information-toggle').click();
-      const details = page.locator('#artemis-information'), summary = details.locator('summary');
-      await summary.scrollIntoViewIfNeeded(); await summary.focus(); await page.keyboard.press('Enter');
-      assert.equal(await details.getAttribute('open'), '');
-      assert.equal(await details.locator('a').count(), 3);
-      assert.match(await details.innerText(), /Reid Wiseman '97/);
-      assert.match(await details.innerText(), /Maeve Marshall '23, M.Eng. '24/);
-      assert.match(await details.innerText(), /Paul McKee '17, MS '18, Ph.D. '23/);
-      for (const link of await details.locator('a').all()) {
-        assert.match(await link.getAttribute('href'), /^https:\/\/news\.rpi\.edu\//);
+      const about = page.locator('#bar-information');
+      if (!await about.evaluate(el => el.open)) await page.locator('#bar-information-toggle').click();
+      const paragraph = page.locator('#bar-information-description');
+      const alumni = paragraph.locator('a[href^="https://news.rpi.edu/"]');
+      assert.equal(await about.locator('details').count(), 0);
+      assert.ok(await paragraph.evaluate(el => el.scrollWidth <= el.clientWidth), 'credit links stay inside the About paragraph');
+      assert.deepEqual(await alumni.allTextContents(), ['Reid Wiseman ’97', 'Paul McKee ’17, ’18G, ’23G', 'Maeve Marshall ’23, ’24G']);
+      assert.equal(await paragraph.getByRole('link', { name: 'BOROMIR' }).isVisible(), true);
+      for (const link of await paragraph.locator('a').all()) {
         await link.scrollIntoViewIfNeeded(); await link.focus();
         assert.equal(await link.evaluate(el => document.activeElement === el), true);
       }
       assert.equal(await page.locator('.sidebar-footer').evaluate(el => getComputedStyle(el).position), 'relative');
       await page.locator('#report-problem-btn').scrollIntoViewIfNeeded();
       await page.screenshot({ path: path.join(evidence, `${engine}-mission-info-${width}.png`), scale: 'css' });
-      await summary.scrollIntoViewIfNeeded(); await summary.click();
-      assert.equal(await details.getAttribute('open'), null);
       await page.selectOption('#color-mode-select', 'black', { force: true });
-      assert.equal(await details.isVisible(), true, 'Artemis context follows its bar in any theme');
+      assert.equal(await alumni.count(), 3, 'Artemis context follows its bar in any theme');
       await page.selectOption('#style-select', 'solid', { force: true });
-      assert.equal(await details.isVisible(), false);
+      assert.equal(await paragraph.locator('a').count(), 0);
       await page.selectOption('#style-select', 'lunar', { force: true });
-      assert.equal(await details.isVisible(), true); assert.equal(await details.getAttribute('open'), null);
+      assert.equal(await alumni.count(), 3);
       assert.deepEqual(errors, []); results.push({ width, height, touch, missionControlExportDisabled: true, otherThemeDownloads: ['svg', 'png'], credits: 3 });
       await context.close();
     }

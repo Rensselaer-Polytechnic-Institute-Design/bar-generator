@@ -69,11 +69,10 @@ async function main() {
       // A single style can appear with several independently rendered settings.
       assert.ok(inventory.sourceCount >= styles.length && inventory.sourceCount <= inventory.count);
       assert.equal(inventory.overflow,false); assert.ok(inventory.count<300);
-      const view = page.locator('#launcher-view');
-      assert.equal(await view.isVisible(), touch);
+      assert.equal(await page.locator('#launcher-view,#launcher-playback').count(), 0);
+      assert.equal(await page.locator('#launcher-index').isVisible(), touch);
       if (touch) {
-        assert.equal(await page.locator('#launcher-playback').isVisible(), false, 'reduced motion');
-        await view.tap();
+        const originalSize = page.viewportSize();
         const links = page.locator('#launcher-index a');
         assert.equal(await links.count(), styles.length);
         assert.equal(await page.locator('#marquee-stage').evaluate(stage => stage.inert), true);
@@ -93,8 +92,11 @@ async function main() {
         assert.equal(named.find(link => link.route.endsWith('/generator/union/'))?.name, 'Rensselaer Union');
         assert.equal(new Set(named.map(link => link.route)).size, styles.length);
         assert.equal(new Set(named.map(link => link.src)).size, styles.length);
-        await view.tap();
-        assert.equal(await page.locator('#marquee-stage').evaluate(stage => stage.inert), false);
+        await page.setViewportSize({width:1200,height:820});
+        await page.waitForFunction(() => !document.querySelector('#marquee-stage').inert);
+        assert.equal(await page.locator('#launcher-index').isVisible(), false);
+        await page.setViewportSize(originalSize);
+        await page.locator('#launcher-index').waitFor();
       }
       await page.screenshot({ path:path.join(evidence,`${engine}-${touch?'touch':'desktop'}-home.png`) });
       checks.push({ touch,inventory });
@@ -267,16 +269,7 @@ async function main() {
     // the same editable design and trigger after the visible close action.
     const normal = await browser.newPage({ reducedMotion:'no-preference',viewport:{width:390,height:844},hasTouch:true,isMobile:true });
     await normal.goto(base);
-    const playback = normal.locator('#launcher-playback');
-    await playback.tap();
-    assert.equal(await playback.getAttribute('aria-label'), 'Resume scrolling');
-    await normal.locator('#launcher-view').tap();
-    assert.equal(await playback.isVisible(), false);
-    await normal.locator('#launcher-view').tap();
-    assert.equal(await playback.getAttribute('aria-label'), 'Resume scrolling');
-    await playback.tap();
-    assert.equal(await playback.getAttribute('aria-label'), 'Pause scrolling');
-    await normal.locator('#launcher-view').tap();
+    await normal.locator('#launcher-index').waitFor();
     const example = normal.locator('#launcher-index a').filter({ hasText:'Triangle Grid' });
     const destination = await example.evaluate(link => link.href);
     await Promise.all([normal.waitForURL(destination, { waitUntil:'commit' }), example.tap()]);

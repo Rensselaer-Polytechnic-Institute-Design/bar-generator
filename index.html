@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <link rel="prefetch" href="generator/index.html?v=20261217-share-editor" as="document">
+  <link rel="prefetch" href="generator/index.html?v=20261217-artemis-arrows" as="document">
   <meta name="description" content="Choose a bar design and create an RPI logo with The Bar Generator.">
   <title>The Bar Generator | RPI</title>
-  <link href="css/marquee-ui.css?v=20261216-editor-edges" rel="stylesheet" type="text/css">
+  <link href="css/marquee-ui.css?v=20261217-mobile-viewport" rel="stylesheet" type="text/css">
   <link href="css/page-entrance.css?v=20261209-longer-welcome" rel="stylesheet" type="text/css">
   <script src="js/utils/pageEntrance.js?v=20261209-longer-welcome" data-entry-kind="selector" data-entry-stagger></script>
   <script src="js/utils/generatorRoutes.js?v=20261216-style-availability"></script>
@@ -25,31 +25,17 @@
 <body>
   <div class="page-wrapper marquee_page">
     <main class="main-wrapper">
-      <a class="marquee_skip-link" href="generator/solid/" aria-describedby="marquee-motion-description">Open the generator</a>
+      <a class="marquee_skip-link" href="generator/solid/">Open the generator</a>
       <span class="marquee_visually-hidden" id="marquee-motion-description" role="status">Press Space to pause or resume scrolling. Dragging still works while paused.</span>
-      <section class="section_marquee_hero" data-entrance-page="selector" aria-label="Bar designs" aria-keyshortcuts="Space" aria-describedby="marquee-motion-description">
+      <section class="section_marquee_hero" data-entrance-page="selector" aria-label="Bar designs">
         <div class="marquee_recovery" data-marquee-error hidden>
           <p role="status">Unable to load the bar gallery.</p>
           <a href="generator/solid/">Open the generator</a>
         </div>
         <h1 class="marquee_visually-hidden">The Bar Generator</h1>
-        <div class="launcher_controls" role="group" aria-label="Gallery controls">
-          <button id="launcher-playback" type="button" aria-label="Pause scrolling" aria-controls="marquee-stage" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-              <path class="launcher_pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
-              <path class="launcher_play" d="M6 3.5v17l14-8.5z"/>
-            </svg>
-          </button>
-          <button id="launcher-view" type="button" aria-label="Browse by name" aria-controls="launcher-index" aria-expanded="false" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-              <path class="launcher_list" d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/>
-              <path class="launcher_rows" d="M3 5h7m4 0h7M3 12h3m4 0h11M3 19h10m4 0h4"/>
-            </svg>
-          </button>
-        </div>
         <nav id="launcher-index" class="launcher_index" aria-label="Bar styles" hidden></nav>
         <div class="marquee_scene" data-entrance-plane="selector">
-          <div class="marquee_stage" id="marquee-stage" data-marquee-stage></div>
+          <div class="marquee_stage" id="marquee-stage" aria-keyshortcuts="Space" aria-describedby="marquee-motion-description" data-marquee-stage></div>
         </div>
 
         <p class="marquee_visually-hidden" id="marquee-browse-instructions">Use Left and Right Arrow to browse bars. Press Enter to show details.</p>
@@ -76,9 +62,9 @@
   </div>
 
   <script src="js/utils/designHost.js?v=20261217-share-editor" data-design-launcher></script>
-  <script src="js/utils/marqueeSamples.js?v=20261217-share-editor"></script>
-  <script src="js/marqueeUi.js?v=20261216-studio-menus"></script>
-  <script src="js/utils/mobileBrowser.js?v=20261216-studio-menus"></script>
+  <script src="js/utils/marqueeSamples.js?v=20261217-mobile-viewport"></script>
+  <script src="js/marqueeUi.js?v=20261217-mobile-viewport"></script>
+  <script src="js/utils/mobileBrowser.js?v=20261217-mobile-viewport"></script>
 </body>
 
 </html>

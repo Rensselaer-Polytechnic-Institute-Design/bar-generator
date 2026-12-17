@@ -8,15 +8,15 @@ A browser tool for Rensselaer Polytechnic Institute (RPI) bar designs. Choose a 
 
 Choose **Bar + RPI** (the default complete mark) or **Bar only** in the export menu. **High resolution · Recommended** is selected by default. PNG exports and copies contain 4096 px of artwork width, on a 4752 × 3121 px complete-mark canvas or 4752 × 951 px bar-only canvas. **Smaller file** retains 1000 px artwork width on 1160 × 762 / 1160 × 232 px canvases. GIF keeps its separate 2000/1000 px artwork limits; its actual dimensions appear before download. All include proportional clear space and a transparent background. SVG remains vector at either size. GIF uses binary transparency; PNG preserves smooth partial alpha. See [export sizes, timing, and measured cost](references/transparent_gif_exports.md) and [high-resolution verification](references/high_resolution_exports.md).
 
-On Home, click or tap a bar to open its sample in the editor. Swipe to browse a
-row on touchscreens. Press **Space** to pause or resume the scrolling rows.
-Hover or keyboard focus holds an individual lane. The launcher respects your
-device’s reduced-motion setting. The controls at the bottom right on phones
-let you pause the rows or **Browse by name**. Tap anywhere on a named row
-to open that example.
+Home shows an alphabetical list on compact screens. Tap the name, sample
+or arrow to open the same design. On desktop, click a moving bar or use
+the arrow keys to browse. Hover or focus holds a lane. **Space** pauses
+or resumes the rows for keyboard users. Reduced motion stops automatic
+scrolling. Resizing selects the appropriate layout automatically.
 
 On a narrow screen, **Bar style**, **Color pair**, **Adjust** and **Export**
-stay at the bottom. Tap any tool to switch directly to it. Color pair shows
+stay at the bottom. The tall tick above the style name marks the current
+design. Tap an arrow to browse or the name to select a style directly. Color pair shows
 the current pattern in each ink and background combination. For secondary
 colors, use the information button beside the heading to read the guide.
 Dashed outlines mark unavailable exports. At Fit, swipe across the preview to try another bar. In portrait
@@ -129,6 +129,8 @@ RPI_SITE_URL=http://127.0.0.1:8000 node scripts/motionPreferenceSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/motionAuditSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/routedStartupSmoke.js
 
+RPI_SITE_URL=http://127.0.0.1:8000 node scripts/mobilePresetsSmoke.js
+RPI_SITE_URL=http://127.0.0.1:8000 RPI_BROWSER=webkit node scripts/mobilePresetsSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/zoomSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 RPI_BROWSER=webkit node scripts/zoomSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/transparentGifSmoke.js
@@ -166,12 +168,19 @@ These checks use Chromium's isolated headless clipboard for real MIME readback. 
 
 ## Preview zoom
 
-Open the percentage menu at the top right on compact screens or at the lower
-right of the desktop preview. Choose a preset, use − or +, or type a value
-from 100% to 400%. **Fit to view** or the 0 key restores the complete mark.
-Scroll or pinch over the preview to zoom and drag while enlarged. The + and
-− keys also work outside controls. Pinch outside the preview or use browser
-zoom to enlarge the page.
+Open the percentage menu at the top right of the preview on phones and
+desktops. Choose **25%**, **50%**, **100%**, **200%**
+or **400%**, or type a percentage within those bounds. **Fit to view** or
+the 0 key returns to 100%. Scroll or pinch over the preview to zoom and drag
+while enlarged. The + and − keys also work outside controls. Pinch outside
+the preview or use browser zoom to enlarge the page.
+
+When audio is available, use the speaker beside zoom to play or pause it.
+Both controls stay available while you edit. Choosing a zoom level closes
+only the percentage menu.
+On animated bars, open **Adjust** on a phone or **Motion** in the desktop
+sidebar. The marks below Speed select **¼×**, **½×**, **1×**, **2×**
+or **4×**. Drag the slider or select the number to enter a precise value.
 
 Zoom is relative to the current viewport and does not change downloads. The same 100% setting can be larger on a desktop than on a phone. Check the final placement size separately before using a complex bar pattern.
 

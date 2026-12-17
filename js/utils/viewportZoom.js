@@ -5,12 +5,12 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   const MARK_WIDTH = 250;
   const MARK_HEIGHT = 150.911;
-  const STOPS = [100, 125, 150, 200, 250, 300, 400];
+  const STOPS = [25, 50, 100, 200, 400];
   // Fit (100%) stops growing once the mark reaches a common 1200px content
   // container. Wide and high-resolution displays keep surrounding space
   // instead of a wall-sized logo; zoom still enlarges from this baseline.
   const MAX_FIT_MARK_WIDTH = 1200;
-  const clampZoom = value => Math.max(1, Math.min(4, Number(value) || 1));
+  const clampZoom = value => Math.max(0.25, Math.min(4, Number(value) || 1));
 
   function getFitLayout(width, height, reservedControlSpace = 88) {
     width = Math.max(1, Number(width) || 1);
@@ -34,7 +34,7 @@
     const next = direction > 0
       ? STOPS.find(stop => stop > percent + 0.1)
       : [...STOPS].reverse().find(stop => stop < percent - 0.1);
-    return (next || (direction > 0 ? 400 : 100)) / 100;
+    return (next || (direction > 0 ? 400 : 25)) / 100;
   }
 
   function getPanBounds(layout, level) {

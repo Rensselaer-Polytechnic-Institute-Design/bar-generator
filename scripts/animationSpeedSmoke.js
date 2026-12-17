@@ -31,7 +31,7 @@ const evidence = process.env.RPI_EVIDENCE_DIR || `/tmp/rpi-speed-icon-${engine}`
         assert.equal(await slider.getAttribute('step'), '0.001');
         assert.equal(await page.locator(`#${prefix}-speed-display`).innerText(), '1×');
         await slider.focus(); await page.keyboard.press('ArrowRight');
-        assert.equal(Number(await slider.inputValue()), Number((Number(initial) * 1.05).toFixed(3)));
+        assert.equal(Number(await slider.inputValue()), Number((Number(initial) * 2).toFixed(3)));
         await page.locator(`#${prefix}-speed-display`).click();
         const editor = page.locator(`#${prefix}-speed-display`).locator('..').locator('input');
         await editor.fill('0.25'); await editor.press('Enter');

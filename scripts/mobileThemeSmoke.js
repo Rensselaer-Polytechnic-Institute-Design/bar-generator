@@ -34,6 +34,7 @@ async function main() {
           topSurface: getComputedStyle(document.querySelector('.app-header')).backgroundColor,
           hint: document.querySelector('meta[name="theme-color"]').content,
           root: getComputedStyle(document.documentElement).backgroundColor,
+          edges: getComputedStyle(document.documentElement).backgroundImage,
           body: getComputedStyle(document.body).backgroundColor,
           pageScale: visualViewport.scale, scroll: [scrollX, scrollY],
           mode: currentColorMode, transition: getComputedStyle(panel).transitionDuration };
@@ -43,6 +44,7 @@ async function main() {
       assert.ok(state.launcherWidth >= 44);
       assert.equal(state.hint, state.topSurface, JSON.stringify(state));
       assert.equal(state.body, state.surface);
+      assert.ok(state.edges.includes(state.surface), state.edges);
       assert.equal(state.panelOpen, open);
       assert.equal(state.root, state.topSurface);
       assert.equal(state.pageScale, 1);
@@ -152,9 +154,9 @@ async function main() {
     const picker = desktop.locator('#style-select + .custom-select-trigger');
     await picker.click();
     const union = desktop.locator('#style-select-options [data-value="union"]');
-    assert.equal((await union.innerText()).trim(), 'Rensselaer Union');
+    assert.equal((await union.innerText()).trim(), 'RENSSELAER UNION');
     await union.click();
-    assert.equal((await picker.innerText()).trim(), 'Rensselaer Union');
+    assert.equal((await picker.innerText()).trim(), 'RENSSELAER UNION');
     assert.deepEqual(errors, []);
     console.log(`${browserName}: native casing, repeated/two-toggle menu stability, per-frame canvas sizing, focus/Escape, simulated keyboard viewport, orientation and desktop caps passed`);
   } finally { await browser.close(); }

@@ -15,9 +15,9 @@
   <link rel="preload" href="assets/fonts/RPIGeist-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/RPIGeist-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/RPIGeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="css/style.css?v=20261217-share-editor" rel="stylesheet" type="text/css" />
-  <link href="css/editor-accessibility.css?v=20261217-control-spacing" rel="stylesheet" type="text/css">
-  <link href="css/studio.css?v=20261217-share-editor" rel="stylesheet">
+  <link href="css/style.css?v=20261217-artemis-arrows" rel="stylesheet" type="text/css" />
+  <link href="css/editor-accessibility.css?v=20261217-artemis-arrows" rel="stylesheet" type="text/css">
+  <link href="css/studio.css?v=20261217-artemis-arrows" rel="stylesheet">
   <script src="js/utils/editorAccessibility.js?v=20261110-larger-controls-release"></script>
   <link href="css/page-entrance.css?v=20261104-letter-resolve" rel="stylesheet" type="text/css">
   <script src="js/utils/asciiEntrance.js?v=20261110-combined-brand-refinement"></script>
@@ -29,7 +29,7 @@
   <script src="js/utils/customDropdowns.js?v=20261217-editor-dock"></script>
   <script src="js/utils/parameterControls.js?v=20261216-snap-waveform"></script>
   <script src="js/utils/rulerScale.js?v=20261103-resting-motion-ruler"></script>
-  <script src="js/utils/loopingGif.js?v=20261209-row-offset-controls"></script>
+  <script src="js/utils/loopingGif.js?v=20261217-mobile-viewport"></script>
   <script src="js/utils/featherIcons.js?v=20261104-parameter-action-recovery"></script>
   <script src="js/utils/numericControls.js?v=20261103-save-removal"></script>
   <script src="js/utils/designHost.js?v=20261217-share-editor"></script>
@@ -44,7 +44,7 @@
   <script src="js/utils/barPattern.js?v=20261209-row-offset-controls"></script>
   <script src="js/utils/tickerDisplay.js?v=20261201-ticker-span"></script>
   <script src="js/utils/profanityFilter.js?v=20261103-save-removal"></script>
-  <script src="js/utils/motionSpeed.js?v=20261209-row-offset-controls"></script>
+  <script src="js/utils/motionSpeed.js?v=20261217-mobile-viewport"></script>
   <script src="js/utils/sidebarSections.js?v=20261111-waveform-notes-r2"></script>
   <script src="js/utils/quantumStudyModel.js?v=20261111-quantum-studies-r2"></script>
   <script src="js/utils/quantumModel.js?v=20261111-short-ring"></script>
@@ -477,7 +477,7 @@
               <label for="ticker-speed-slider" class="control-label">SPEED <span id="ticker-speed-display" data-slider-value>1×</span></label>
               <input type="range" id="ticker-speed-slider" data-url-parameter="tickerSpeed" min="0.08" max="1.6" step="0.001" value="0.4" class="control-slider"
                 aria-label="Ticker Motion Speed" aria-describedby="ticker-speed-unit">
-              <p id="ticker-speed-unit" class="u-sr-only">0.2–4× default speed<span class="u-sr-only">. Drag gently snaps at 0.5×, 1× and 2×; type or use keys for fine adjustments.</span></p>
+              <p id="ticker-speed-unit" class="u-sr-only">0.2–4× default speed<span class="u-sr-only">. Use the arrow keys for presets from 0.25× to 4×. Drag or type for fine adjustments.</span></p>
             </div>
           </div>
 
@@ -503,7 +503,7 @@
             <div class="control slider-control runtime_speed-control">
               <label for="quantum-speed-slider" class="control-label">SPEED <span id="quantum-speed-display" data-slider-value>1×</span></label>
               <input id="quantum-speed-slider" type="range" min="0.2" max="4" step="0.001" value="1" class="control-slider" aria-label="Ring Wavefunction playback speed" aria-describedby="quantum-speed-unit">
-              <p id="quantum-speed-unit" class="u-sr-only">0.2–4× default speed<span class="u-sr-only">. Drag gently snaps at 0.5×, 1× and 2×; type or use keys for fine adjustments.</span></p>
+              <p id="quantum-speed-unit" class="u-sr-only">0.2–4× default speed<span class="u-sr-only">. Use the arrow keys for presets from 0.25× to 4×. Drag or type for fine adjustments.</span></p>
             </div>
             <div class="control slider-control">
               <label for="quantum-phase" class="control-label">PHASE <span id="quantum-phase-display" data-slider-value>0.0%</span></label>
@@ -597,7 +597,7 @@
                   id="waveform-speed-display" data-slider-value>1×</span></label>
               <input type="range" id="waveform-speed-slider" data-url-parameter="waveformSpeed" min="0.06" max="1.2" step="0.001" value="0.3" class="control-slider"
                 aria-label="Waveform Motion Speed" aria-describedby="waveform-speed-unit">
-              <p id="waveform-speed-unit" class="u-sr-only">0.2–4× default speed<span class="u-sr-only">. Drag gently snaps at 0.5×, 1× and 2×; type or use keys for fine adjustments.</span></p>
+              <p id="waveform-speed-unit" class="u-sr-only">0.2–4× default speed<span class="u-sr-only">. Use the arrow keys for presets from 0.25× to 4×. Drag or type for fine adjustments.</span></p>
             </div>
           </div>
         </div>
@@ -972,9 +972,9 @@
             </div>
             <div class="control slider-control runtime_speed-control">
               <label for="triangle-grid-speed-slider" class="control-label">SPEED <span id="triangle-grid-speed-display" data-slider-value>1×</span></label>
-              <input type="range" id="triangle-grid-speed-slider" data-url-parameter="triangleGridSpeed" min="0.05" max="1" step="0.001" value="0.25" class="control-slider"
+              <input type="range" id="triangle-grid-speed-slider" data-url-parameter="triangleGridSpeed" min="0.05" max="1" step="0.0005" value="0.25" class="control-slider"
                 aria-label="Triangle Grid Motion Speed" aria-describedby="triangle-grid-speed-unit">
-              <p id="triangle-grid-speed-unit" class="u-sr-only">0.2–4× default speed<span class="u-sr-only">. Drag gently snaps at 0.5×, 1× and 2×; type or use keys for fine adjustments.</span></p>
+              <p id="triangle-grid-speed-unit" class="u-sr-only">0.2–4× default speed<span class="u-sr-only">. Use the arrow keys for presets from 0.25× to 4×. Drag or type for fine adjustments.</span></p>
             </div>
           </div>
         </div>
@@ -1010,27 +1010,9 @@
               <div class="bar_information-reader">
                 <div id="bar-information-content" class="bar_information-content" tabindex="0" role="region" aria-labelledby="bar-information-toggle">
                   <p id="bar-information-description"></p>
-                  <details id="artemis-information" class="bar_information-details" hidden>
-                    <summary>Learn about RPI × Artemis II</summary>
-                    <ul class="bar_information-people">
-                      <li><a href="https://news.rpi.edu/2026/04/13/engineers-who-reached-moon-how-rpi-became-launchpad-stars" target="_blank" rel="noopener noreferrer">Reid Wiseman '97</a><span>Commander</span></li>
-                      <li><a href="https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back" target="_blank" rel="noopener noreferrer">Maeve Marshall '23, M.Eng. '24</a><span>GNC Engineer</span></li>
-                      <li><a href="https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back" target="_blank" rel="noopener noreferrer">Paul McKee '17, MS '18, Ph.D. '23</a><span>Orion Optical Navigation Engineer</span></li>
-                    </ul>
-                  </details>
-                  <p class="bar_information-credit">Mission Control surface: thesis imagery by Maeve Marshall.
-                    <a href="https://github.com/the-astronot/boromir/blob/main/README.md" target="_blank"
-                      rel="noopener noreferrer">View BOROMIR source code</a>
-                  </p>
                 </div>
               </div>
             </details>
-            <div id="bar-information-audio" class="bar_information-audio" hidden>
-              <button type="button" id="waveform-audio-btn" class="preview-control-btn" data-preview-kind="audio" aria-label="Play audio preview" hidden></button>
-              <button type="button" id="morse-audio-btn" class="preview-control-btn" data-preview-kind="audio" aria-label="Play audio preview" hidden></button>
-              <button type="button" id="staff-audio-btn" class="preview-control-btn" data-preview-kind="audio" aria-label="Play audio preview" hidden></button>
-              <button type="button" id="lunar-audio-btn" class="preview-control-btn" data-preview-kind="audio" aria-label="Play Liftoff audio" hidden></button>
-            </div>
           </div>
           <div class="sidebar_footer-actions">
           <button id="report-problem-btn" class="sidebar-feedback-btn" type="button">
@@ -1071,42 +1053,51 @@
 
       <div id="studio-switcher" class="studio_mobile studio_switcher" role="group" aria-label="Browse bar styles">
         <button type="button" id="studio-previous" aria-label="Previous bar style">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+          <span aria-hidden="true">←</span>
         </button>
-        <button type="button" id="studio-current" aria-controls="app-sidebar">
-          <span id="studio-position"></span>
+        <button type="button" id="studio-current" aria-controls="app-sidebar" aria-describedby="studio-ordinal">
+          <span id="studio-position" aria-hidden="true"></span>
           <span id="studio-name" aria-live="polite"></span>
         </button>
+        <span id="studio-ordinal" class="u-sr-only"></span>
         <button type="button" id="studio-next" aria-label="Next bar style">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+          <span aria-hidden="true">→</span>
         </button>
       </div>
 
-      <details id="zoom-controls" class="workspace-controls zoom_controls" data-page-entrance>
-        <summary aria-label="Preview zoom, 100%" aria-controls="zoom-menu">
-          <span id="zoom-percent">100%</span>
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-        </summary>
-        <div class="zoom_menu" id="zoom-menu" role="group" aria-label="Preview zoom">
-          <div class="zoom_controls-row">
-            <button id="zoom-out-btn" class="workspace-btn" aria-label="Zoom out (-)" aria-keyshortcuts="-" data-tooltip="Zoom out (-)">
-              <svg data-feather="minus" class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-            <input type="text" id="zoom-level" class="zoom-level-input" value="100%" maxlength="32" aria-label="Preview zoom" role="spinbutton" inputmode="decimal" aria-valuemin="100" aria-valuemax="400" aria-valuenow="100" aria-describedby="zoom-help"
-              title="100% fits this viewport. Preview zoom does not change exports.">
-            <button id="zoom-in-btn" class="workspace-btn" aria-label="Zoom in (+)" aria-keyshortcuts="= Shift+= Plus" data-tooltip="Zoom in (+)">
-              <svg data-feather="plus" class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-          </div>
-          <button type="button" id="zoom-reset-btn" aria-current="true" aria-keyshortcuts="0">Fit to view <span>100%</span></button>
-          <button type="button" data-zoom="150">150%</button>
-          <button type="button" data-zoom="200">200%</button>
-          <button type="button" data-zoom="300">300%</button>
-          <button type="button" data-zoom="400">400%</button>
+      <div id="preview-tools" class="workspace-controls zoom_controls" data-page-entrance role="group" aria-label="Preview controls">
+        <div id="preview-audio" class="preview_audio" hidden>
+          <button type="button" id="waveform-audio-btn" class="preview-control-btn" data-preview-kind="audio" aria-label="Play audio preview" hidden></button>
+          <button type="button" id="morse-audio-btn" class="preview-control-btn" data-preview-kind="audio" aria-label="Play audio preview" hidden></button>
+          <button type="button" id="staff-audio-btn" class="preview-control-btn" data-preview-kind="audio" aria-label="Play audio preview" hidden></button>
+          <button type="button" id="lunar-audio-btn" class="preview-control-btn" data-preview-kind="audio" aria-label="Play Liftoff audio" hidden></button>
         </div>
-        <p id="zoom-status" class="u-sr-only" aria-live="polite">Whole mark · preview only</p>
-        <span id="zoom-help" class="u-sr-only">100 percent fits the full mark to this viewport. Enlarge to inspect the bar. Scroll or pinch over the preview to zoom. Drag while enlarged. Pinch outside the preview to zoom the page. Press 0 to fit. Export dimensions do not change.</span>
-      </details>
+        <details id="zoom-controls">
+          <summary aria-label="Preview zoom, 100%" aria-controls="zoom-menu">
+            <span id="zoom-percent">100%</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="zoom_menu" id="zoom-menu" role="group" aria-label="Preview zoom">
+            <div class="zoom_controls-row">
+              <button id="zoom-out-btn" class="workspace-btn" aria-label="Zoom out (-)" aria-keyshortcuts="-" data-tooltip="Zoom out (-)">
+                <svg data-feather="minus" class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <input type="text" id="zoom-level" class="zoom-level-input" value="100%" maxlength="32" aria-label="Preview zoom" role="spinbutton" inputmode="decimal" aria-valuemin="25" aria-valuemax="400" aria-valuenow="100" aria-describedby="zoom-help"
+                title="100% fits this viewport. Preview zoom does not change exports.">
+              <button id="zoom-in-btn" class="workspace-btn" aria-label="Zoom in (+)" aria-keyshortcuts="= Shift+= Plus" data-tooltip="Zoom in (+)">
+                <svg data-feather="plus" class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+            <button type="button" data-zoom="25">25%</button>
+            <button type="button" data-zoom="50">50%</button>
+            <button type="button" id="zoom-reset-btn" aria-current="true" aria-keyshortcuts="0" aria-label="Fit to view, 100%">100% <span>Fit to view</span></button>
+            <button type="button" data-zoom="200">200%</button>
+            <button type="button" data-zoom="400">400%</button>
+          </div>
+          <p id="zoom-status" class="u-sr-only" aria-live="polite">Whole mark · preview only</p>
+          <span id="zoom-help" class="u-sr-only">Zoom from 25 to 400 percent. 100 percent fits the full mark to this viewport. Scroll or pinch over the preview to zoom. Drag while enlarged. Pinch outside the preview to zoom the page. Press 0 to fit. Export dimensions do not change.</span>
+        </details>
+      </div>
     </main>
   </div>
 
@@ -1206,7 +1197,7 @@
   <script src="js/utils/quantumStudyControls.js?v=20261117-loop-controls"></script>
   <script src="js/utils/quantumControls.js?v=20261117-loop-controls"></script>
   <script src="js/utils/previewControls.js?v=20261103-save-removal"></script>
-  <script src="js/utils/viewportZoom.js?v=20261217-fit-cap"></script>
+  <script src="js/utils/viewportZoom.js?v=20261217-mobile-viewport"></script>
   <script src="js/utils/viewerTouch.js?v=20261216-studio-menus"></script>
   <script src="js/utils/themeMotion.js"></script>
   <script src="js/utils/sidebarScrollCue.js?v=20261217-editor-dock"></script>
@@ -1217,14 +1208,14 @@
   <script src="js/utils/transparentGif.js?v=20261208-shared-export-size"></script>
   <script src="js/utils/embedSupport.js?v=20261103-save-removal"></script>
   <script src="js/utils/exportUi.js?v=20261217-share-editor"></script>
-  <script src="js/utils/barInformation.js?v=20261216-style-availability"></script>
+  <script src="js/utils/barInformation.js?v=20261217-artemis-arrows"></script>
   <script>BarInformation.sync();</script>
   <script src="js/utils/animationPalette.js?v=20261103-save-removal"></script>
   <script src="js/utils/secretIntro.js?v=20261103-intro-dropdown"></script>
   <script src="js/utils/keyboardShortcuts.js?v=20261111-menu-consistency"></script>
   <script src="js/utils/inputLimitFeedback.js?v=20261110-input-limit-feedback"></script>
-  <script src="js/utils/mobileStudio.js?v=20261217-share-editor"></script>
-  <script src="js/main.js?v=20261217-share-editor"></script>
+  <script src="js/utils/mobileStudio.js?v=20261217-mobile-viewport"></script>
+  <script src="js/main.js?v=20261217-mobile-viewport"></script>
   <script src="js/utils/logoClipboard.js?v=20261209-current-bar-swatches"></script>
   <script src="js/drawing.js?v=20261209-download-all"></script>
   <script>
@@ -1238,7 +1229,7 @@
       }
     });
   </script>
-  <script src="js/utils/mobileBrowser.js?v=20261216-studio-menus"></script>
+  <script src="js/utils/mobileBrowser.js?v=20261217-mobile-viewport"></script>
 </body>
 
 </html>
