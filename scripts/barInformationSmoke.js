@@ -120,7 +120,9 @@ async function checkReadingAndMenus(browser) {
     await page.selectOption('#style-select', 'lunar', { force: true });
     for(const color of ['black','white','white-on-red','lunar']) {
       await page.selectOption('#color-mode-select',color,{force:true});
-      assert.equal(await page.locator('.bar_information-credit').isVisible(),color==='lunar');
+      assert.equal(await about.locator('details').count(), 0);
+      assert.equal(await about.locator('#bar-information-description a').count(), 4);
+      assert.equal(await about.getByRole('link', { name: 'BOROMIR' }).isVisible(), true);
       await page.locator('#bar-information').scrollIntoViewIfNeeded();
       await page.screenshot({path:`${evidence}/desktop-${color}.png`});
     }
@@ -142,7 +144,7 @@ async function checkReadingAndMenus(browser) {
     await page.selectOption('#style-select','lunar',{force:true});
     await page.selectOption('#color-mode-select','lunar',{force:true});
     await page.locator('#bar-information-toggle').click();
-    const credit=page.locator('.bar_information-credit a');
+    const credit=about.getByRole('link', { name: 'BOROMIR' });
     await credit.focus();
     assert.equal(await credit.evaluate(el=>el===document.activeElement),true);
     assert.deepEqual(errors,[]);

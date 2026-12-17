@@ -11,31 +11,49 @@ test('the card can prepare a detached routed shell before insertion', () => {
 });
 
 
-test('Artemis details follow the selected bar and close when leaving it', () => {
+function descriptionNode() {
+  return {
+    ownerDocument: { createElement: tagName => ({ tagName }) },
+    replaceChildren: jest.fn(function (...children) {
+      this.textContent = children.map(child => child.textContent ?? child).join('');
+    })
+  };
+}
+
+test('Artemis credits are inline, safe and stable across repeated syncs', () => {
+  const paragraph = descriptionNode();
   const elements = {
     '#style-select': { value: 'lunar' }, '#bar-information': {},
-    '#bar-information-title': {}, '#bar-information-description': {},
-    '#artemis-information': { hidden: true, open: false }
+    '#bar-information-title': {}, '#bar-information-description': paragraph
   };
   const root = { querySelector: selector => elements[selector] };
   sync(root);
-  expect(elements['#artemis-information'].hidden).toBe(false);
-  elements['#artemis-information'].open = true;
+  sync(root);
+  expect(paragraph.replaceChildren).toHaveBeenCalledTimes(1);
+  expect(paragraph.textContent).toBe(descriptions.lunar.text);
+  const links = paragraph.replaceChildren.mock.calls[0].filter(node => node.tagName === 'a');
+  const engineers = 'https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back';
+  expect(links.map(link => [link.textContent, link.href])).toEqual([
+    ['Reid Wiseman ’97', 'https://news.rpi.edu/2026/04/13/engineers-who-reached-moon-how-rpi-became-launchpad-stars'],
+    ['Paul McKee ’17, ’18G, ’23G', engineers],
+    ['Maeve Marshall ’23, ’24G', engineers],
+    ['BOROMIR', 'https://github.com/the-astronot/boromir/blob/main/README.md']
+  ]);
+  for (const link of links) {
+    expect(link.target).toBe('_blank');
+    expect(link.rel).toBe('noopener noreferrer');
+    expect(paragraph.textContent.split(link.textContent)).toHaveLength(2);
+  }
   elements['#style-select'].value = 'solid';
   sync(root);
-  expect(elements['#artemis-information']).toEqual({ hidden: true, open: false });
+  expect(paragraph.textContent).toBe(descriptions.solid.text);
 });
-
 
 test.each([false, true])('style changes preserve the native About disclosure state (%s)', open => {
   const elements = {
     '#style-select': { value: 'solid' }, '#bar-information': { open },
     '#bar-information-title': {},
-    '#bar-information-description': {
-      ownerDocument: { createElement: tagName => ({ tagName }) },
-      replaceChildren: jest.fn()
-    },
-    '#artemis-information': { hidden: true, open: false }
+    '#bar-information-description': descriptionNode()
   };
   const root = { querySelector: selector => elements[selector] };
   for (const style of [...Object.keys(descriptions), 'unknown', 'music', 'lunar', 'solid']) {
@@ -56,7 +74,7 @@ test.each([false, true])('style changes preserve the native About disclosure sta
 test('new style starts its explanation at the top without resetting ordinary synchronization', () => {
   const elements = {
     '#style-select': { value: 'lunar' }, '#bar-information': { open: true },
-    '#bar-information-title': {}, '#bar-information-description': {},
+    '#bar-information-title': {}, '#bar-information-description': descriptionNode(),
     '#bar-information-content': { dataset: { style: 'lunar' }, scrollTop: 50 }
   };
   const root = { querySelector: selector => elements[selector] };

@@ -91,8 +91,9 @@ const base = process.env.RPI_SITE_URL || 'http://127.0.0.1:8000';
       await cue.waitFor({ state: 'visible' });
       // Expanded descriptions never become more controls; the footer stays pinned.
       await page.selectOption('#style-select', 'lunar', { force: true });
-      await page.locator('#bar-information-toggle').click();
-      await page.locator('#artemis-information').evaluate(el => { el.open = true; });
+      const about = page.locator('#bar-information');
+      if (!await about.evaluate(el => el.open)) await page.locator('#bar-information-toggle').click();
+      assert.equal(await about.getByRole('link', { name: /Reid Wiseman/ }).isVisible(), true);
       await scroller.evaluate(el => { el.scrollTop = el.scrollHeight; });
       await cue.waitFor({ state: 'hidden' });
       await page.evaluate(() => Toast.show('Selection saved', 'success', 0));

@@ -15,9 +15,9 @@
   <link rel="preload" href="assets/fonts/RPIGeist-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/RPIGeist-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/RPIGeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="css/style.css?v=20261217-mobile-viewport" rel="stylesheet" type="text/css" />
-  <link href="css/editor-accessibility.css?v=20261217-mobile-viewport" rel="stylesheet" type="text/css">
-  <link href="css/studio.css?v=20261217-mobile-viewport" rel="stylesheet">
+  <link href="css/style.css?v=20261217-artemis-arrows" rel="stylesheet" type="text/css" />
+  <link href="css/editor-accessibility.css?v=20261217-artemis-arrows" rel="stylesheet" type="text/css">
+  <link href="css/studio.css?v=20261217-artemis-arrows" rel="stylesheet">
   <script src="js/utils/editorAccessibility.js?v=20261110-larger-controls-release"></script>
   <link href="css/page-entrance.css?v=20261104-letter-resolve" rel="stylesheet" type="text/css">
   <script src="js/utils/asciiEntrance.js?v=20261110-combined-brand-refinement"></script>
@@ -1010,18 +1010,6 @@
               <div class="bar_information-reader">
                 <div id="bar-information-content" class="bar_information-content" tabindex="0" role="region" aria-labelledby="bar-information-toggle">
                   <p id="bar-information-description"></p>
-                  <details id="artemis-information" class="bar_information-details" hidden>
-                    <summary>Learn about RPI × Artemis II</summary>
-                    <ul class="bar_information-people">
-                      <li><a href="https://news.rpi.edu/2026/04/13/engineers-who-reached-moon-how-rpi-became-launchpad-stars" target="_blank" rel="noopener noreferrer">Reid Wiseman '97</a><span>Commander</span></li>
-                      <li><a href="https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back" target="_blank" rel="noopener noreferrer">Maeve Marshall '23, M.Eng. '24</a><span>GNC Engineer</span></li>
-                      <li><a href="https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back" target="_blank" rel="noopener noreferrer">Paul McKee '17, MS '18, Ph.D. '23</a><span>Orion Optical Navigation Engineer</span></li>
-                    </ul>
-                  </details>
-                  <p class="bar_information-credit">Mission Control surface: thesis imagery by Maeve Marshall.
-                    <a href="https://github.com/the-astronot/boromir/blob/main/README.md" target="_blank"
-                      rel="noopener noreferrer">View BOROMIR source code</a>
-                  </p>
                 </div>
               </div>
             </details>
@@ -1065,7 +1053,7 @@
 
       <div id="studio-switcher" class="studio_mobile studio_switcher" role="group" aria-label="Browse bar styles">
         <button type="button" id="studio-previous" aria-label="Previous bar style">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+          <span aria-hidden="true">←</span>
         </button>
         <button type="button" id="studio-current" aria-controls="app-sidebar" aria-describedby="studio-ordinal">
           <span id="studio-position" aria-hidden="true"></span>
@@ -1073,7 +1061,7 @@
         </button>
         <span id="studio-ordinal" class="u-sr-only"></span>
         <button type="button" id="studio-next" aria-label="Next bar style">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+          <span aria-hidden="true">→</span>
         </button>
       </div>
 
@@ -1220,7 +1208,7 @@
   <script src="js/utils/transparentGif.js?v=20261208-shared-export-size"></script>
   <script src="js/utils/embedSupport.js?v=20261103-save-removal"></script>
   <script src="js/utils/exportUi.js?v=20261217-share-editor"></script>
-  <script src="js/utils/barInformation.js?v=20261216-style-availability"></script>
+  <script src="js/utils/barInformation.js?v=20261217-artemis-arrows"></script>
   <script>BarInformation.sync();</script>
   <script src="js/utils/animationPalette.js?v=20261103-save-removal"></script>
   <script src="js/utils/secretIntro.js?v=20261103-intro-dropdown"></script>
