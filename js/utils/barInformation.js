@@ -18,7 +18,7 @@
   },
   "nucleotide": {
     "title": "Nucleotide",
-    "text": "Encode 30–50 bases to export. Dashed outlines show missing bases. Shapes represent A–T/U and C–G pairing, not standard molecular symbols. Presets are transcript excerpts, not complete genes."
+    "text": "Encode 30–50 bases to export. Dashed outlines show missing bases. Shapes represent A–T/U and C–G pairing. Presets are transcript excerpts, not complete genes."
   },
   "music": {
     "title": "Music",
@@ -30,7 +30,7 @@
   },
   "ruler": {
     "title": "Ruler",
-    "text": "Whole units have the longest marks; divisions split them equally. Adjust units, divisions and thickness. This stationary, dimensionless scale does not measure physical screen length."
+    "text": "Whole units have the longest marks; divisions split them equally. Adjust units, divisions and thickness. This stationary, dimensionless scale does not measure physical screen length. Consider physical scale representation when printing."
   },
   "ticker": {
     "title": "Ticker",
@@ -49,8 +49,8 @@
     "text": "Choose a note from C1 to C6. The scope shows whole periods of the synthesized signal with an adaptive time window. Notes use equal temperament at A4 = 440 Hz."
   },
   "circles": {
-    "title": "Circles",
-    "text": "A best-candidate packing process tests circle positions and scores the space around them, then fills smaller gaps. Circle area follows πr². Density and size variation control the search; the result is a geometric arrangement, not a mathematically optimal packing."
+    "title": "Blue Noise",
+    "text": "Adapting Mitchell’s 1991 best-candidate sampling, the generator places each circle, largest first, at whichever of several random spots has the most open space; smaller ones fill the gaps. The even but irregular spread resembles the cone cells outside the center of a primate retina, whose spacing turns fine detail into faint noise instead of false patterns."
   },
   "numeric": {
     "title": "Numeric",
@@ -61,8 +61,8 @@
     "text": "What changes when a network gets wider or deeper? Three inputs feed an untrained feedforward model with two outputs. Nodes apply tanh or sigmoid to weighted sums; filled centers show activation and dashed links mark negative weights. Changing inputs recomputes each layer."
   },
   "circles-gradient": {
-    "title": "Circles Gradient",
-    "text": "Inspired by ceramic frit on automotive glass, halftone circles create an apparent gradient in one color. Dark ceramic heats faster than clear glass during manufacturing; a gradual dot pattern softens that temperature transition and helps reduce optical distortion, or “lensing.” This pattern illustrates the idea without simulating heat flow."
+    "title": "Halftone Gradient",
+    "text": "Inspired by ceramic frit on automotive glass, halftone circles create an apparent gradient in one color. Dark ceramic heats faster than clear glass during manufacturing; a gradual dot pattern softens that temperature transition and helps reduce optical distortion, or “lensing.”"
   },
   "grid": {
     "title": "Grid",
@@ -94,7 +94,7 @@
   },
   "wave-quantum": {
     "title": "Ring Wavefunction",
-    "text": "One normalized free-particle wavefunction on an ideal periodic ring combines equal-weight modes −4, 3 and 7. Three phase projections use 0°, 60° and 120°. A scrolling coordinate view unwraps one circumference and repeats in 4.28 seconds at 1×. These phase-convention-dependent amplitudes are not particle paths, probability density or measured data. Ribbon thickness and display time are drawing choices."
+    "text": "Quantum physics says tiny particles also behave like waves. Picture one particle traveling around a ring: only certain waves fit, like notes on a guitar string. This bar combines three of them. The ribbons show that combined wave from three angles as it shifts and loops. It pictures the math, not a real particle’s path or measured data."
   },
   "runway": linkedDescription("Runway",
     "Inspired by the painted markings on an airport runway, this bar brings a piece of the airfield into the ",

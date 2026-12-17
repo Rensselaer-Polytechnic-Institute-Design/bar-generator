@@ -31,9 +31,9 @@
   };
   const entries = [
     ['solid', 'Solid'], ['ruler', 'Ruler'], ['ticker', 'Ticker'],
-    ['binary', 'Binary'], ['waveform', 'Waveform'], ['circles', 'Circles'],
+    ['binary', 'Binary'], ['waveform', 'Waveform'], ['circles', 'Blue Noise'],
     ['nucleotide', 'Nucleotide'], ['numeric', 'Numeric'], ['morse', 'Morse Code'],
-    ['circles-gradient', 'Circles Gradient'],
+    ['circles-gradient', 'Halftone Gradient'],
     ['grid', 'Grid'],
     ['neural-network', 'Neural Network'], ['triangle-grid', 'Triangle Grid'],
     ['triangles', 'Triangles'], ['fibonacci-sequence', 'Fibonacci Sequence'],

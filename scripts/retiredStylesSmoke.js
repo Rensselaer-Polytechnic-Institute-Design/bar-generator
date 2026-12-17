@@ -39,7 +39,7 @@ const retired = ['gradient', 'lines', 'point-connect'];
     await page.goto(`${base}/generator/circles-gradient/`);
     await ready();
     assert.equal(await page.inputValue('#style-select'), 'circles-gradient');
-    assert.equal(await page.locator('#bar-information-title').textContent(), 'Circles Gradient');
+    assert.equal(await page.locator('#bar-information-title').textContent(), 'Halftone Gradient');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#mobile-menu-toggle').click();
     await page.locator('#bar-information-toggle').focus();
@@ -47,9 +47,17 @@ const retired = ['gradient', 'lines', 'point-connect'];
     assert.equal(await page.locator('#bar-information').getAttribute('open'), '');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.goto(base);
-    await page.waitForFunction(() => window.MarqueeCatalog?.entries?.length);
-    const values = await page.evaluate(() => MarqueeCatalog.entries.map(entry => entry.value));
-    for (const style of retired) assert.ok(!values.includes(style));
+    // The mobile launcher now renders the live samples. The archived catalog
+    // is still available for compatibility checks, but Home no longer loads it.
+    const links = page.locator('#launcher-index a');
+    await links.first().waitFor();
+    const paths = await links.evaluateAll(rows => rows.map(link => link.pathname));
+    assert.ok(paths.some(path => path.endsWith('/generator/circles-gradient/')));
+    const archive = require('../js/utils/marqueeCatalog').entries;
+    for (const style of retired) {
+      assert.ok(!paths.some(path => path.endsWith('/generator/' + style + '/')));
+      assert.ok(!archive.some(entry => entry.value === style));
+    }
     assert.equal(await page.locator('img[src*="marquee-bars/gradient."]').count(), 0);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ engine, passed: true, retired, routes: true, query: true, snapshots: true, svg: true, circlesGradient: true, mobileKeyboard: true }));

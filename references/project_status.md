@@ -12,8 +12,8 @@ The limits track the space inside the header and dock. The logo stays
 in view at Fit. A deliberate zoom still applies. Only the panel body
 scrolls. Reduced motion skips settling. Desktop controls, saved links
 and output dimensions are unchanged. See the [preview fit notes](bar_science_notes.md)
-and [mobile examples](review-images/mobile-panels/). Physical device
-checks and owner acceptance are pending.
+and [mobile examples](review-images/mobile-panels/). The owner accepted
+the preview for release. Physical device checks remain pending.
 
 ## December 17 Artemis II credits and mobile navigation
 
@@ -3756,6 +3756,7 @@ The audit found and locally repaired preference-change edge cases: relaxing redu
 *   **Export Consistency:** Introduced shared SVG bar pattern generator (`js/utils/barPattern.js`) as single source of truth for non-solid bar exports.
 
 ## 7. Known Issues / Notes
+*   December 17, 2026: Neural Network moved to Under Construction at the owner's request. It remains routable but is no longer on Home. Circles is now titled Blue Noise and Circles Gradient Halftone Gradient; routes are unchanged. See bar_information_cards.md.
 *   Official complete-vector geometry is integrated across preview, header and exports, with a 250-unit basis, 18-unit bar height and fixed 21-unit gap. See [geometry](bar_geometry.md) and [integration verification](integration_qa.md) for the measured coverage and remaining manual-review limits.
 *   October 27 brand-site review: the Pattern page excludes gradients and complex imagery as pattern elements. Existing gradient and Artemis artwork treatments need RPI owner review. Student-club and official-library approvals are separate, and free font use does not establish public redistribution rights. See the dated source checklist in references/rpi_brand_guidelines.md. No new permission or brand approval was inferred.
 

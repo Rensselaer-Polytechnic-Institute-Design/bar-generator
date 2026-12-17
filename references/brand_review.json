@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "OpenAI GPT-6 via Codex, implementation and self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "fe7ab1e4ffac8ee52f96c85b55ac299e8c7436214721aac9c8baa44babbdb281",
+  "changeFingerprint": "5a4bed30e3e5811760f71b320f211cabf56b17563edf89a1909daaab9d9fee9e",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -77,7 +77,7 @@
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-editor-layout",
   "approvalRationale": "The interaction changes layout within the existing editor and retains its identity system, artwork and export restrictions. There is no new institutional use.",
-  "approvalEvidence": "Owner requested adjustable mobile panels with a preview limit and magnetic release. Owner acceptance is pending. No formal RPI approval is claimed.",
+  "approvalEvidence": "Owner requested adjustable mobile panels with a preview limit and magnetic release and approved the preview for release. No formal RPI approval is claimed.",
   "publicationScope": "Generator shell, cache revisions, mobile controls, preview sizing, test coverage, notes and WebKit screenshots of the existing interface.",
   "checks": [
     {
@@ -93,7 +93,7 @@
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium and WebKit checked free drag, magnetic return, tap restore, arrow keys, Escape, rotation and tool switching. WebKit exposed a pressed target shrink and an Escape dismissal. Both were corrected and retested. Mobile tests include reduced motion, scrolling, fixed headings and dock, keyboard operation and a desktop regression check. Confirmed light and dark grip contrast of at least 7.17 to 1 in WebKit. Review images in references/review-images/mobile-panels include keyboard focus and a narrow landscape rail."
+      "evidence": "Chromium and WebKit checked free drag, magnetic return, tap restore, arrow keys, Escape, rotation and tool switching. WebKit exposed a pressed target shrink and an Escape dismissal. Both were corrected and retested. Mobile tests include reduced motion, scrolling, fixed headings and dock, keyboard operation and a desktop regression check. Confirmed light and dark grip contrast of at least 7.17 to 1 in WebKit. Review images in references/review-images/mobile-panels include keyboard focus and a narrow landscape rail. After integration, WebKit checked Waveform at 900 and 901 px and at 1100 and 1101 px with touch. Verified the panel grips appear only in compact layouts, including Export. The retired styles check timed out waiting on an archived catalog. Updated it to test the rendered mobile launcher and the archive, then verified it passed in WebKit."
     },
     {
       "name": "preview-export-parity",
@@ -107,8 +107,8 @@
     },
     {
       "name": "user-acceptance",
-      "result": "pending",
-      "evidence": "Owner testing and release decision pending for this local branch."
+      "result": "passed",
+      "evidence": "Owner accepted the mobile panel handoff at b07b1b56 and asked to ship it. No separate physical device result was reported. Integration with b20dbd59 retains the same resizing code and refreshes the screenshot with the latest style names."
     }
   ]
 }

@@ -281,10 +281,9 @@
               <select id="style-select" data-url-parameter="style" class="control-select">
                 <optgroup label="Dynamic">
                   <option value="binary">Binary</option>
-                  <option value="circles">Circles</option>
-                  <option value="circles-gradient" data-launcher-fixed>Circles Gradient</option>
+                  <option value="circles">Blue Noise</option>
+                  <option value="circles-gradient" data-launcher-fixed>Halftone Gradient</option>
                   <option value="morse">Morse Code</option>
-                  <option value="neural-network">Neural Network</option>
                   <option value="nucleotide">Nucleotide</option>
                   <option value="numeric">Numeric</option>
                   <option value="wave-quantum">Ring Wavefunction</option>
@@ -312,6 +311,7 @@
                 <option value="rabi">Rabi</option>
                   <option value="graph">Data Graph</option>
                   <option value="truss">Truss</option>
+                  <option value="neural-network">Neural Network</option>
                 </optgroup>
               </select>
             </div>
@@ -840,7 +840,7 @@
           <div class="control-header">PARAMETERS</div>
           <div class="control">
             <label for="circles-gradient-variant-slider" class="control-label">PRESET</label>
-            <select id="circles-gradient-variant-slider" class="control-select" data-url-parameter="circlesGradientVariant" aria-label="Circles Gradient Preset">
+            <select id="circles-gradient-variant-slider" class="control-select" data-url-parameter="circlesGradientVariant" aria-label="Halftone Gradient Preset">
               <option value="1">Reference rows</option>
               <option value="2">Left to right</option>
               <option value="3">Center peak</option>
@@ -848,23 +848,23 @@
           </div>
           <div class="control slider-control">
             <label for="circles-gradient-columns" class="control-label">COLUMNS <span id="circles-gradient-columns-display" data-slider-value>29</span></label>
-            <input type="range" id="circles-gradient-columns" data-url-parameter="circlesGradientColumns" min="8" max="48" step="1" value="29" class="control-slider" aria-label="Circles Gradient Columns">
+            <input type="range" id="circles-gradient-columns" data-url-parameter="circlesGradientColumns" min="8" max="48" step="1" value="29" class="control-slider" aria-label="Halftone Gradient Columns">
           </div>
           <div class="control slider-control">
             <label for="circles-gradient-rows" class="control-label">ROWS <span id="circles-gradient-rows-display" data-slider-value>3</span></label>
-            <input type="range" id="circles-gradient-rows" data-url-parameter="circlesGradientRows" min="1" max="5" step="1" value="3" class="control-slider" aria-label="Circles Gradient Rows">
+            <input type="range" id="circles-gradient-rows" data-url-parameter="circlesGradientRows" min="1" max="5" step="1" value="3" class="control-slider" aria-label="Halftone Gradient Rows">
           </div>
           <div class="control slider-control">
             <label for="circles-gradient-size" class="control-label">DOT SIZE <span id="circles-gradient-size-display" data-slider-value>100</span></label>
-            <input type="range" id="circles-gradient-size" data-url-parameter="circlesGradientSize" min="25" max="100" step="1" value="100" class="control-slider" aria-label="Circles Gradient Dot Size">
+            <input type="range" id="circles-gradient-size" data-url-parameter="circlesGradientSize" min="25" max="100" step="1" value="100" class="control-slider" aria-label="Halftone Gradient Dot Size">
           </div>
           <div class="control slider-control">
             <label for="circles-gradient-contrast" class="control-label">SIZE CONTRAST <span id="circles-gradient-contrast-display" data-slider-value>100</span></label>
-            <input type="range" id="circles-gradient-contrast" data-url-parameter="circlesGradientContrast" min="0" max="100" step="1" value="100" class="control-slider" aria-label="Circles Gradient Size Contrast">
+            <input type="range" id="circles-gradient-contrast" data-url-parameter="circlesGradientContrast" min="0" max="100" step="1" value="100" class="control-slider" aria-label="Halftone Gradient Size Contrast">
           </div>
           <div class="control slider-control">
             <label for="circles-gradient-stagger" class="control-label">ROW OFFSET <span id="circles-gradient-stagger-display" data-slider-value>100</span></label>
-            <input type="range" id="circles-gradient-stagger" data-url-parameter="circlesGradientStagger" min="0" max="100" step="1" value="100" class="control-slider" aria-label="Circles Gradient Row Offset">
+            <input type="range" id="circles-gradient-stagger" data-url-parameter="circlesGradientStagger" min="0" max="100" step="1" value="100" class="control-slider" aria-label="Halftone Gradient Row Offset">
           </div>
           <div class="control control_row control_row-toggle">
             <label for="circles-gradient-reverse" class="control-label control_row-label">REVERSE</label>
