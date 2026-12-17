@@ -291,10 +291,12 @@ async function main() {
     assert.equal(await desktop.locator('.mobile_controls-header').isVisible(), false);
     assert.equal(await desktop.locator('#style-select').isVisible(), false);
     assert.equal(await desktop.locator('#style-select + .custom-select-trigger').isVisible(), true);
-    await desktop.locator('#zoom-controls summary').click();
-    await desktop.locator('#zoom-level').click();
-    await desktop.keyboard.press('ArrowRight');
-    assert.equal(await desktop.locator('#zoom-level').evaluate(e => getComputedStyle(e).outlineStyle), 'solid');
+    await desktop.locator('#zoom-controls summary').focus();
+    await desktop.keyboard.press('Enter');
+    assert.equal(await desktop.locator('#zoom-level').isVisible(), false);
+    await desktop.keyboard.press('Tab');
+    assert.equal(await desktop.evaluate(() => document.activeElement.id), 'zoom-reset-btn');
+    assert.equal(await desktop.locator('#zoom-reset-btn').evaluate(e => getComputedStyle(e).outlineStyle), 'solid');
     if (evidence) await desktop.screenshot({ path: path.join(evidence, `${browserName}-desktop.png`), scale: 'css' });
     assert.deepEqual(errors, []);
     console.log(`${browserName}: repeated theme surfaces, pointercancel, SVG download, viewport keyboard/pinch distinction, desktop controls passed`);

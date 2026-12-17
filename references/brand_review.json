@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "0a5b8fced6b768de4d1eacf193a1a544f0303f11fdab30e8afa240d07bfbbb98",
+  "changeFingerprint": "1b464670b80c13c9e088871a1dc398c5e27579c6fdd5ce2b5a87b6703d46653d",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Design Principles ask supporting chrome to be calm with clear hierarchy. On desktop the zoom percentage now matches Back to launcher: RPIGeist 400 at 0.875rem (Typography lists Geist for navigation and interface elements), the same theme ink via a shared token, no border or fill, hover underline and the same 2px focus outline. Ink is identical to the launcher in all ten color modes, so contrast is unchanged from the existing launcher pairs. The menu keeps its RPIGeistMono numerals. Compact layouts are unchanged. No new motion; the existing popover animation keeps its reduced-motion guard.",
+      "rationale": "Design Principles ask supporting chrome to be calm with clear hierarchy. On desktop the zoom percentage now matches Back to launcher: RPIGeist 400 at 0.875rem (Typography lists Geist for navigation and interface elements), the same theme ink via a shared token, no border or fill, hover underline and the same 2px focus outline. Ink is identical to the launcher in all ten color modes, so contrast is unchanged from the existing launcher pairs. The menu keeps its RPIGeistMono numerals. Compact layouts are unchanged. No new motion; the existing popover animation keeps its reduced-motion guard. After owner review the desktop menu drops the -/+ entry row as redundant: Fit and the 150-400% presets stay as native buttons reachable by Tab, and the +, - and 0 shortcuts, scroll and pinch still give finer steps. Compact keeps the row.",
       "sources": [
         "design-principles",
         "color",
@@ -111,7 +111,7 @@
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium at 1440x900, 1024x700 and 1920x1080 with the sidebar open and closed: zoom sits in the header row, vertically aligned with the launcher (both 44 px tall at y=6) and 20 px inside the preview's right edge; menu opens downward; no overlap with header actions or the lunar counter at 1101-1440 px. Ink matches the launcher in all ten color modes. Keyboard focus shows a 2px outline; Enter opens the menu. Compact 390x844, 820x1180 touch and 880x700 positions and styles are identical to main. zoomSmoke (129 pixel checks), headerLayoutSmoke (50 cases), headerHomeSmoke, viewerTouchSmoke, mobileThemeSmoke and browserSmoke passed in Chromium."
+      "evidence": "Chromium at 1440x900, 1024x700 and 1920x1080 with the sidebar open and closed: zoom sits in the header row, vertically aligned with the launcher (both 44 px tall at y=6) and 20 px inside the preview's right edge; menu opens downward; no overlap with header actions or the lunar counter at 1101-1440 px. Ink matches the launcher in all ten color modes. Keyboard focus shows a 2px outline; Enter opens the menu. Compact 390x844, 820x1180 touch and 880x700 positions and styles are identical to main. zoomSmoke (129 pixel checks), headerLayoutSmoke (50 cases), headerHomeSmoke, viewerTouchSmoke, mobileThemeSmoke and browserSmoke passed in Chromium. After hiding the desktop -/+ row: zoomSmoke now drives + and the 400% preset and passed; keyboard Enter opens the menu and Tab reaches Fit to view with a visible outline."
     },
     {
       "name": "preview-export-parity",

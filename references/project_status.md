@@ -5,7 +5,10 @@ preview, in the header row opposite Back to launcher, instead of floating at
 the bottom right. It uses the launcher's quiet text style: RPIGeist 400 at
 0.875rem, the same theme ink (new shared `--header-link-text` token), no
 border or fill, an underline on hover and the same 2px focus outline. Its
-menu opens downward from the top right. The position is fixed beside the
+menu opens downward from the top right and lists only Fit to view and the
+150-400% presets; the −/+ entry row is hidden on desktop after owner review
+because the +, − and 0 shortcuts, scroll and pinch already cover finer steps.
+Compact layouts keep the row. The position is fixed beside the
 sidebar edge, so it stays put when the design controls open or close.
 Because the control no longer sits below the artwork, desktop Fit no longer
 reserves space at the bottom, and the mark centers in the preview. Compact

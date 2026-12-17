@@ -166,6 +166,8 @@
     white-space: nowrap;
   }
   #zoom-controls summary:focus-visible { outline-offset: 2px; }
+  /* Presets cover the menu; +, − and 0, scroll and pinch cover finer steps. */
+  #zoom-controls .zoom_controls-row { display: none; }
   #zoom-controls .zoom_menu {
     inset: calc(100% + 0.25rem) 0 auto auto;
     max-height: calc(var(--viewport-height) - var(--header-safe-height) - 1.5rem);

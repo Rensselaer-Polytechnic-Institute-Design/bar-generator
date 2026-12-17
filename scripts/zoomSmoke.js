@@ -122,14 +122,18 @@ async function main() {
         await check();
       }
     }
-    // Actual buttons, percent entry, wheel and Fit follow the same renderer path.
+    // Shortcuts, menu presets, wheel and Fit follow the same renderer path.
+    // Desktop menus offer presets only; the -/+ entry row stays compact-only.
     const zoom = page.locator('#zoom-controls summary');
     await zoom.click();
-    for (let i = 0; i < 6; i++) await page.locator('#zoom-in-btn').click();
-    await check();
-    await page.locator('#zoom-reset-btn').click();
+    assert.equal(await page.locator('#zoom-controls .zoom_controls-row').isVisible(), false);
     await zoom.click();
-    await page.locator('#zoom-level').fill('400'); await page.locator('#zoom-level').press('Enter');
+    await page.evaluate(() => document.activeElement?.blur());
+    for (let i = 0; i < 6; i++) await page.keyboard.press('+');
+    await check();
+    await page.keyboard.press('0');
+    await zoom.click();
+    await page.locator('#zoom-controls [data-zoom="400"]').click();
     await check();
     await zoom.click();
     await page.locator('#zoom-reset-btn').click();
