@@ -78,6 +78,13 @@ pattern illustrates the idea without simulating heat flow." The remaining text
 still makes no thermal claim beyond the cited NuVision context ("inspired by",
 "helps reduce"); the tool has no thermal model or material parameters.
 
+### Ruler printing note, same day
+
+At the owner's request, Ruler adds a closing sentence: "Consider physical scale
+representation when printing." It reminds people that the dimensionless scale
+gains a physical length only once printed at a chosen size; the generator still
+makes no physical-measurement claim.
+
 ### Ring Wavefunction, big-picture version, same day
 
 The owner found the high school version still too detailed. The card now gives

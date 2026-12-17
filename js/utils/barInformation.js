@@ -23,7 +23,7 @@
   },
   "ruler": {
     "title": "Ruler",
-    "text": "Whole units have the longest marks; divisions split them equally. Adjust units, divisions and thickness. This stationary, dimensionless scale does not measure physical screen length."
+    "text": "Whole units have the longest marks; divisions split them equally. Adjust units, divisions and thickness. This stationary, dimensionless scale does not measure physical screen length. Consider physical scale representation when printing."
   },
   "ticker": {
     "title": "Ticker",
