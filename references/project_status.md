@@ -1,3 +1,26 @@
+## December 17 compact sharing integration under local review
+
+PR #292 shipped the editor panels and color pairs at `c0d8e7fd`. The
+separate local integration combines that release with draft #291 at
+`a3917d68`. Sharing has not been released. A single cache revision covers
+the route shells, Launcher prefetch, editor styles and sharing scripts.
+
+The [link contract](share_links.md) covers editable copies, data handling
+and compatibility. The link controls sit above image settings inside the
+existing Export scroll area. Both layouts show a selected URL when automatic
+copy fails. Embedded sharing requires the direct parent handshake. Older
+embeds retain file actions. Returning to the Launcher clears the host code.
+The draft fixes stale routes after style changes, oversized edits, inactive
+Numeric drafts, and phase resets during Ticker, Well Modes and Rabi restore.
+
+Local Chromium and WebKit checks covered the paired address and reload,
+the routed field inventory, seeded and paused artwork, graphs, legacy links,
+keyboard access and a simulated cancellation and clipboard denial. The
+earlier screenshots in draft #291 illustrate its original UI. The local
+integration adds an Editable design group and disclosure. Verify the
+deployed sign-in flow, query handling and physical devices separately.
+Owner acceptance and publication of sharing remain pending.
+
 ## December 17 editor panels and color pairs
 
 The four compact tools switch directly on activation. A press on Export

@@ -3,11 +3,11 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "OpenAI GPT-6 via Codex, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "27b7765afe9047770c4e616a05b47e4f6b6fc852cab1834ac18add1c8cb83afb",
+  "changeFingerprint": "d6e0a48845d4313ef9dec29f34311cbb930f197a089e4cceffc41a60ec55bed2",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "People can compare the same working pattern across the existing color pairs and switch directly between choosing a design, adjusting it and exporting it.",
+      "rationale": "Sharing lets a recipient investigate a real pattern and edit their own copy. The actual editor, its controls and its artwork demonstrate the system.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Bar style and Color pair describe the individual choices in both layouts. Background names the actual color. Disabled actions explain recovery. The guide keeps the supplied advice and Brand Hub link. Existing proper names and organization capitalization are unchanged.",
+      "rationale": "Editable design, Copy link and Share distinguish the composition from a downloaded file. The UI explains who can see the inputs, how to copy manually and how to shorten long data. RPI and Rensselaer Union names are unchanged.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "The dock switches on click, leaving the current tool active through pointerdown. One change updates the fit, tool and focus. Motion follows tool order and respects reduced motion. Style selection uses the existing RPI red and a check. A pair combines the real bar, background and readable name. Small text uses a neutral where needed. The contextual guide is quieter, with an accessible name and keyboard ring. The picker and information dialogs cue overflow while the heading stays visible. Unavailable export choices use dashed edges and explanations.",
+      "rationale": "A separate link group precedes file settings in Export. It uses the existing grid, RPIGeist labels, RPIGeistMono URL, neutral contrast, square controls and focus states. Manual selection remains inside the scroll area with the heading fixed. The fade follows remaining content and the mobile dock retains its reduced-motion behavior. Unsupported embeds keep the existing file actions alone.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "Each picker opening reuses the current SVG fragment with isolated internal references, including both official Artemis II source variants. Uniform sample scaling preserves the bar aspect ratio. No changes to the 500 × 36 design space, model, simulation, data, profanity filter, motion in the bar, official vectors, rendering, encoding, or export eligibility. Mission Control stays preview only.",
+      "rationale": "Compact links use the existing sanitized controls, permitted color pairs and seeded model. A single restore keeps paused Ticker positions. Well Modes and Rabi no longer replay the manual reset toggle. Motion preferences and Quantum pause apply on receipt. No new geometry, scientific equations, assets, palette, music access or export permissions. The official vectors, fixed 500 × 36 design space, clear space and distinct still and motion export conventions remain in force.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -44,17 +44,17 @@
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "No photography, video, audio, seal, spirit marks or email changes. Visual checks use the running generator.",
+      "rationale": "The three inherited draft review images are standalone editor screenshots with sample data. No photography, video, audio, seal, athletics, mascot or email changes.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "Reused the bundled Feather info glyph from third_party/feather/icons/info.svg with its existing MIT notice and license. No new source asset, change to the license, or expanded distribution. The outstanding permissions described in asset_licensing.md remain open.",
+      "rationale": "No new source assets or permission changes. Copy and Share reuse the unmodified pinned Feather SVG geometry under third_party/feather/LICENSE. Licensing questions in references/asset_licensing.md remain open. No private host imagery or implementation is included.",
       "sources": []
     },
     "governance": {
       "status": "not-applicable",
-      "rationale": "The UI, smoke checks, unit tests and documentation use the existing project rules and guard. No changes to governance, policy, dependencies or the source archive.",
+      "rationale": "No changes to brand policy, source captures, instruction files, tool adapters or enforcement. The checks exercise sharing, restoration, export and existing restrictions.",
       "sources": []
     }
   },
@@ -72,48 +72,53 @@
       "B09",
       "B10"
     ],
-    "disposition": "B01–B10 retain existing controls. For B04 the bar still uses the exact permitted colors while Gray on Red, Silver on Blue, Red on Gray and Blue on Silver use legible neutral small text. No new pair, artwork, permission or export path."
+    "disposition": "B01–B10 retain existing restrictions. Sharing supplies controls to the same generator. No additional logo or color choices, organization lockups, media usage, or approvals are implied. Interface text uses the existing neutral surfaces under B04."
   },
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-interface-change",
-  "approvalRationale": "Interface and interaction refinements within existing controls and permissions. No new institutional mark or use requested.",
-  "approvalEvidence": "The owner accepted the previewed UI at 99d2a390 and requested publication on December 17. No formal institutional approval claimed.",
-  "publicationScope": "Publish the editor update to Rensselaer-Polytechnic-Institute-Design/bar-generator and the existing GitHub Pages site. Preview frames and screenshots remain local.",
+  "approvalRationale": "Local integration of existing controls and supported patterns. No proposed exception, third-party distribution or new institutional asset use.",
+  "approvalEvidence": "No institutional approval claimed. Approval of the preceding visual release does not cover this sharing integration.",
+  "publicationScope": "Local review only. No publication of the sharing revisions, installation of a host block or distribution of private material.",
   "checks": [
     {
       "name": "brand-policy",
       "result": "passed",
-      "evidence": "Source coverage and review fingerprint checked against origin/main using npm run check:brand."
+      "evidence": "Self-review against the November 17 captured pages. Checked source coverage and the current tree against origin/main using npm run check:brand."
     },
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "Node 22.22.0 ran 1,313 tests in 107 Jest suites, including color contrast, help visibility, the pinned Feather glyph, scroll cues, availability, focus and export behavior."
+      "evidence": "Node 22 ran 1,325 Jest tests in 108 suites, including fixed compact codes, malformed fields, hidden data, legacy state, cache consistency and palette checks."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Inspected the dock and pair samples at 320 and 390 pixels, the 844-pixel landscape layout and the desktop controls at 1280 and 1320 pixels. Chromium and WebKit exercised six compact sizes, portrait and landscape, both text preferences, all available pairs, hover, keyboard focus, and the secondary guidance dialog."
+      "evidence": "Inspected phone, landscape and desktop Export layouts. Chromium and WebKit exercised 320, 390, 844, 900, 901 and 1440 pixel widths. Checked the design notice and link action contrast, existing file actions, focus, fixed header and reduced motion."
     },
     {
       "name": "interaction",
       "result": "passed",
-      "evidence": "Chromium and WebKit reproduced dismissal during pointerdown on the previous build. The click still completed in automation. Checked one-tap transitions both ways with all three tools, rapid changes, reduced motion, focus, Escape and Done, selected-row position, scroll edges, disabled JPG recovery and Mission Control. Tested open, close, focus containment, backdrop, scrolling and return for the guide."
+      "evidence": "designLinkStandaloneSmoke verified keyboard copy, simulated cancellation and denied clipboard selection, closed state, active playback, receiver reduced motion, schema coverage and oversized recovery. designLinkSmoke exercised branded copy, reload, unpaired parent rejection and Launcher reset in Chromium and WebKit. Local paired tests additionally checked invalid codes, clearing large inputs from the address and preserving unrelated navigation."
     },
     {
       "name": "preview-export-parity",
       "result": "passed",
-      "evidence": "Compared current picker fragments with generated Ruler and Artemis II SVG paths. Verified transparent PNG corner alpha for Gold, Silver and Gray. Grid SVG downloads from Chromium and WebKit matched their captured snapshots, including the exact ink and background for Black on Gold and Blue on Silver. No export renderer changes."
+      "evidence": "Compact reopened settings and captured SVG matched for seeded Circles, Ticker, Wave Quantum, Well Modes, Rabi and a multi-series graph. Legacy shareSmoke compared real SVG downloads for all 23 routed styles. exportMenuHierarchySmoke exercised PNG, JPG, SVG and ZIP downloads. No claim of per-pixel comparison across all possible inputs."
+    },
+    {
+      "name": "live-host",
+      "result": "pending",
+      "evidence": "Signed-out authentication, query retention and installed production host behavior require coordinated verification before rollout. Use sample data."
     },
     {
       "name": "physical-devices",
       "result": "pending",
-      "evidence": "Chromium and WebKit used emulated viewports and input. A physical touch device, native Safari and assistive technology remain untested."
+      "evidence": "Browser checks on macOS used emulated dimensions and scripted share and clipboard outcomes. Physical phones, native system sheets and assistive technology remain unverified."
     },
     {
       "name": "user-acceptance",
-      "result": "passed",
-      "evidence": "After reviewing picker, Export and guidance refinements, the owner accepted the 99d2a390 handoff and requested release. The owner did not specify a test device. The release record alone changed afterwards."
+      "result": "pending",
+      "evidence": "The local sharing integration awaits owner review. The drafts remain separate from the released editor changes."
     }
   ]
 }

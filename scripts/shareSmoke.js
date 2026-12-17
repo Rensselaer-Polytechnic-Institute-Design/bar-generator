@@ -1,4 +1,4 @@
-// Legacy snapshot compatibility remains while public Share controls are removed.
+// Legacy snapshot compatibility and historical naming controls.
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const { chromium, webkit } = require('playwright');
@@ -6,7 +6,7 @@ const browserName = process.env.RPI_BROWSER || 'chromium';
 const styles = [...require('../js/utils/generatorRoutes').ROUTABLE_STYLE_VALUES];
 const base = process.env.RPI_SITE_URL || 'http://127.0.0.1:8000';
 const evidence = process.env.RPI_EVIDENCE_DIR;
-async function ready(page) { await page.waitForFunction(() => window.barShareController); }
+async function ready(page) { await page.waitForFunction(() => window.barShareController && document.querySelector('canvas[data-preview-ready=true]')); }
 async function svg(page) {
   const waiting = page.waitForEvent('download');
   await page.evaluate(() => saveSVG());
@@ -32,6 +32,7 @@ async function svg(page) {
         if (spec.type === 'checkbox') field.checked = !id.includes('motion');
         else if (spec.options) field.value = spec.options[spec.options.length - 1];
         else if (spec.type === 'range') field.value = spec.min + Math.floor((spec.max - spec.min) / spec.step / 2) * spec.step;
+        else if (id.startsWith('graph-data')) field.value = '0, 1, 2, 5';
         else field.value = id === 'numeric-input' ? '31415926' : 'Café 東京 🚀';
         field.dispatchEvent(new Event(spec.type === 'range' || spec.type === 'text' ? 'input' : 'change', { bubbles: true }));
       }
@@ -64,9 +65,10 @@ async function svg(page) {
       console.log(`PASS ${style}: complete controls + paused phase + actual SVG`);
     }
     // Approved palette choices restore alongside complete controls; no arbitrary colors.
-    for (const color of ['black', 'white', 'red', 'blue', 'gold', 'silver', 'gray', 'lunar']) {
+    for (const color of ['black', 'white', 'white-on-red', 'gray-on-red', 'blue', 'gold', 'silver', 'gray', 'lunar']) {
       const link = await page.evaluate(color => {
         const state = barShareController.capture(); state.controls['color-mode-select'] = color;
+        if (color === 'lunar') state.controls['style-select'] = 'lunar';
         return location.href.split('#')[0] + BarShareState.encodeState(state, barShareController.manifest);
       }, color);
       await page.goto(link); await ready(page);
@@ -93,19 +95,20 @@ async function svg(page) {
     // Legacy query remains supported; empty shared fields remain empty.
     await page.goto(`${base}/generator/morse/?morseText=Legacy&colorMode=red`); await ready(page);
     assert.equal(await page.inputValue('#morse-input'), 'Legacy');
-    assert.equal(await page.inputValue('#color-mode-select'), 'red');
+    assert.equal(await page.inputValue('#color-mode-select'), 'black');
     await page.goto(`${base}/generator/solid/#bar=broken!`); await ready(page);
     assert.match(await page.locator('#toast-container').textContent(), /malformed/);
-    assert.equal(await page.locator('#p5-container canvas').count(), 1);
+    // The navigation transition briefly overlays the main canvas.
+    assert.equal(await page.locator('#p5-container canvas[data-preview-ready=true]').count(), 1);
     // Mobile + reduced motion respect receiver preference even if sender enabled animation.
     const reduced = await browser.newPage({ viewport:{width:390,height:844}, reducedMotion:'reduce' });
-    await reduced.goto(`${base}/generator/ruler/`); await ready(reduced);
+    await reduced.goto(`${base}/generator/ticker/`); await ready(reduced);
     const movingLink = await reduced.evaluate(() => {
-      const state = barShareController.capture(); state.controls['ruler-motion-toggle'] = true;
+      const state = barShareController.capture(); state.controls['ticker-motion-toggle'] = true;
       state.name = 'Mobile shared bar'; return location.href.split('#')[0] + BarShareState.encodeState(state, barShareController.manifest);
     });
     await reduced.goto(movingLink); await ready(reduced);
-    assert.equal(await reduced.isChecked('#ruler-motion-toggle'), false);
+    assert.equal(await reduced.isChecked('#ticker-motion-toggle'), false);
     assert.equal(await reduced.locator('#share-loaded-name').textContent(), 'Mobile shared bar');
     assert.ok((await reduced.title()).startsWith('Mobile shared bar'));
     assert.equal(await reduced.locator('.share_caption').count(), 0);
@@ -126,6 +129,6 @@ async function svg(page) {
     }
     assert.deepEqual(errors, []);
     assert.ok(requests.every(url => url.startsWith(base) || url.startsWith('blob:') || url.startsWith('data:')), 'no external server requests');
-    console.log('PASS history, edited-fragment reload, legacy links, malformed recovery, Share removal, Unicode/XSS, reduced motion, mobile');
+    console.log('PASS history, edited-fragment reload, legacy links, malformed recovery, legacy toolbar removal, Unicode/XSS, reduced motion, mobile');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode=1; });

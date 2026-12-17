@@ -8,7 +8,7 @@
     return button && !button.hidden && !button.disabled;
   });
   const downloadLabel = format => format === 'all' ? 'ZIP' : format.toUpperCase();
-  const controls = () => [...Object.values(downloadIds), 'save-all', 'export-size-select', 'export-size-large', 'export-size-medium', 'export-size-standard', 'copy-svg', 'copy-png', 'export-composition-logo', 'export-composition-bar', 'export-background-transparent', 'export-include-background'].map(byId).filter(Boolean);
+  const controls = () => [...Object.values(downloadIds), 'save-all', 'export-size-select', 'export-size-large', 'export-size-medium', 'export-size-standard', 'copy-svg', 'copy-png', 'design-copy', 'design-share', 'export-composition-logo', 'export-composition-bar', 'export-background-transparent', 'export-include-background'].map(byId).filter(Boolean);
   const text = (id, value) => { const element = byId(id); if (element) element.textContent = value; };
   function size() { const value = byId('export-size-select')?.value; return value === 'standard' || value === 'medium' ? value : 'large'; }
   function includeBackground() { return Boolean(byId('export-include-background')?.checked); }
@@ -144,6 +144,7 @@
       if (restoreFocus) trigger?.focus({ preventScroll: true });
     }
     root.logoClipboard?.sync(credits);
+    root.barShareController?.syncSharing?.(credits);
     for (const id of [...Object.values(downloadIds), 'save-all']) {
       const button = byId(id);
       if (button) {

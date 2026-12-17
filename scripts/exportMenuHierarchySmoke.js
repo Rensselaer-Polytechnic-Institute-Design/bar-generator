@@ -48,7 +48,8 @@ const evidence = process.env.RPI_EVIDENCE_DIR;
         assert(await menu.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight === el.clientHeight));
         assert(await page.locator('#export-scroll').evaluate(el => el.scrollWidth <= el.clientWidth));
       };
-      assert.deepEqual(await actions(), ['Download PNG', 'Copy PNG', 'Download SVG', 'Copy SVG', 'Download JPG', 'Download GIF', 'Download all (ZIP)']);
+      const linkActions = await page.locator('#design-share').isVisible() ? ['Copy link', 'Share'] : ['Copy link'];
+      assert.deepEqual(await actions(), [...linkActions, 'Download PNG', 'Copy PNG', 'Download SVG', 'Copy SVG', 'Download JPG', 'Download GIF', 'Download all (ZIP)']);
       assert.equal(await menu.getByText('Dimensions include clear space.', { exact: true }).count(), 0);
       await fit();
       const contrast = await menu.evaluate(menu => {
@@ -62,7 +63,8 @@ const evidence = process.env.RPI_EVIDENCE_DIR;
         return [
           ratio(menu.querySelector('#export-dimensions'), menu),
           ratio(menu.querySelector('legend'), menu),
-          ...['#save-png', '#copy-png', '#save-all'].map(selector => {
+          ratio(menu.querySelector('#design-note'), menu),
+          ...['#design-copy', '#save-png', '#copy-png', '#save-all'].map(selector => {
             const button = menu.querySelector(selector);
             return ratio(button.querySelector('.option-label'), button);
           })
@@ -109,7 +111,7 @@ const evidence = process.env.RPI_EVIDENCE_DIR;
         assert.equal(await page.evaluate(() => document.activeElement.id), 'save-png');
       }
       assert(await page.locator('#save-jpg').isDisabled());
-      assert.equal(await page.locator('#save-jpg').evaluate(button => getComputedStyle(button).borderTopStyle), compact ? 'solid' : 'dashed');
+      assert.equal(await page.locator('#save-jpg').evaluate(button => getComputedStyle(button).borderTopStyle), 'dashed');
       assert(await page.locator('#save-jpg .option-desc').isVisible());
       await page.locator('#export-include-background').check();
       await page.locator('#export-size-medium').check();

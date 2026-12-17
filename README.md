@@ -27,9 +27,13 @@ a list or the options below the Export heading to reach more controls.
 Pinch to enlarge the design and drag to inspect it.
 **Adjust** also includes the bar explanation and the More options menu.
 
-Public Share controls are currently unavailable. Existing snapshot links still
-load. Downloads and image copying stay in the embedded generator; access
-still depends on the host's iframe permissions.
+Choose **Export → Copy link** to share an editable design. On supported
+devices, **Share** opens the system share sheet. Links include the current
+bar’s settings and text. Anyone with the code can recover them. Keep private
+data out of the editor. Very large designs may require an image export.
+Standalone links open directly in the generator. Existing snapshot links
+still load. In a compatible Brand Hub embed, the page address can include
+your inputs as you edit. See [sharing and data handling](references/share_links.md).
 See [embedded export requirements and test coverage](references/frontify_exports.md).
 
 ## Project intent and reading map
@@ -226,6 +230,8 @@ Additional focused rendering, legacy-snapshot and interaction checks:
 RPI_SITE_URL=http://127.0.0.1:8000 npm run test:integration
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/triangleShareSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/shareSmoke.js
+RPI_SITE_URL=http://127.0.0.1:8000 node scripts/designLinkSmoke.js
+RPI_SITE_URL=http://127.0.0.1:8000 node scripts/designLinkStandaloneSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/embedSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/geometrySmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/geometryEdgesSmoke.js
