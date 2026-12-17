@@ -54,6 +54,11 @@
   --control-label-gap: 0.5rem;
   --control-section-gap: 1.5rem;
   --control-hint-gap: 0.375rem;
+  /* A range input is taller than its thumb so it stays easy to grab. Sidebar
+     sliders cancel that extra box with negative margins, so the visible
+     thumb sits exactly the label gap and the field gap from its neighbors. */
+  --slider-height: 1.5rem;
+  --slider-thumb-height: 1.125rem;
 
   /* Brand Core (from RPI Brand Guidelines §Color) */
   --rpi-red: #D6001C;
@@ -261,7 +266,8 @@ body {
 .sidebar-divider {
   height: 1px;
   background-color: var(--border-color);
-  margin: 16px 0;
+  /* With its 1px rule, the divider spans one section gap, like Motion. */
+  margin: calc((var(--control-section-gap) - 1px) / 2) 0;
 }
 
 /* Main Workspace */
@@ -491,8 +497,8 @@ body {
   color: var(--text-primary);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  margin-bottom: 16px;
-  padding-bottom: 8px;
+  margin-bottom: var(--control-field-gap);
+  padding-bottom: var(--control-label-gap);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -718,7 +724,6 @@ body.theme-lunar .bar_information-credit { display: block; }
 
 .slider-control {
   --slider-thumb-width: 10px;
-  margin-bottom: 8px;
 }
 
 .control-slider {
@@ -3679,7 +3684,7 @@ body:has(.app-header) {
   }
   .sidebar-content { padding: 1rem; }
   .sidebar-footer { padding-inline: 1rem; }
-  :root { --control-field-gap: 1.25rem; }
+  :root { --control-field-gap: 1.25rem; --slider-height: 2.75rem; --slider-thumb-height: 1.75rem; }
   .control-label { font-size: 0.75rem; letter-spacing: 0.04em; }
   .control-header { flex-wrap: wrap; row-gap: 0.5rem; }
   .control-header-actions { gap: 0.5rem; }
@@ -3925,6 +3930,8 @@ body:has(.app-header) {
   min-height: 2.75rem;
 }
 html[data-editor-size="large"] :is(.color_guidance-heading, .color_guidance-button) { min-height: var(--editor-large-target); }
+/* Pull the taller row up by half its extra height, so the label still sits one field gap below Bar style. */
+html[data-editor-size="large"] #app-sidebar .color_guidance-heading { margin-top: calc((var(--editor-large-label) * 1.5 - var(--editor-large-target)) / 2); }
 .color_guidance-heading .control-label { margin: 0; }
 .color_guidance-button {
   display: grid;
@@ -4227,8 +4234,8 @@ body:is(.theme-white-on-red, .theme-gray-on-red) .header_launcher-link {
 }
 #app-sidebar .slider_value-display:hover { box-shadow: none; }
 #app-sidebar .control-slider {
-  min-height: 1.5rem;
-  margin: 0.25rem 0;
+  height: var(--slider-height);
+  margin-block: calc((var(--slider-thumb-height) - var(--slider-height)) / 2);
   background: transparent;
 }
 #app-sidebar .control-slider::-webkit-slider-runnable-track { height: 2px; background: var(--slider-track); }
@@ -4661,11 +4668,11 @@ body .color_theme-select:has(> .custom-select-trigger:focus-visible) .color_them
   font-size: 0.75rem;
   line-height: 1.5;
 }
-.motion_speed-marks { position: relative; height: 1.25rem; margin-inline: calc(var(--slider-thumb-width) / 2); pointer-events: none; color: var(--text-secondary); }
+.motion_speed-marks { position: relative; height: 1.5rem; margin: var(--control-hint-gap) calc(var(--slider-thumb-width) / 2) 0; pointer-events: none; color: var(--text-secondary); }
 .motion_speed-mark { position: absolute; top: 0; transform: translateX(-50%); font-family: "RPIGeistMono", monospace; font-size: 0.625rem; line-height: 1.25rem; }
 .motion_speed-mark::before { content: ''; display: block; width: 1px; height: 0.25rem; margin-inline: auto; background: currentColor; opacity: 0.45; }
 /* Waveform Type stops: one icon per single-oscillator shape, centred under its whole value. */
-.waveform_type-marks { position: relative; height: 1.375rem; margin-inline: calc(var(--slider-thumb-width) / 2); pointer-events: none; color: var(--text-secondary); }
+.waveform_type-marks { position: relative; height: 1.375rem; margin: var(--control-hint-gap) calc(var(--slider-thumb-width) / 2) 0; pointer-events: none; color: var(--text-secondary); }
 .waveform_type-mark { position: absolute; top: 0; display: block; line-height: 0; transform: translateX(-50%); transition: color var(--duration-fast) ease; }
 .waveform_type-mark.is-sine { left: 0%; }
 .waveform_type-mark.is-sawtooth { left: 33.3333%; }

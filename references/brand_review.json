@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-17",
-  "reviewer": "OpenAI GPT-6 via Codex, self-review",
+  "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "27b7765afe9047770c4e616a05b47e4f6b6fc852cab1834ac18add1c8cb83afb",
+  "changeFingerprint": "270a386be6bc31834325fe1f40b2d445b0b509d98449da4a7f93eb227e68c448",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "People can compare the same working pattern across the existing color pairs and switch directly between choosing a design, adjusting it and exporting it.",
+      "rationale": "A consistent, documented spacing system makes the controls calmer and easier to scan, so the generated bar stays the focus.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Bar style and Color pair describe the individual choices in both layouts. Background names the actual color. Disabled actions explain recovery. The guide keeps the supplied advice and Brand Hub link. Existing proper names and organization capitalization are unchanged.",
+      "rationale": "No interface text changes. The README command and project_status spacing table use plain, specific language.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "The dock switches on click, leaving the current tool active through pointerdown. One change updates the fit, tool and focus. Motion follows tool order and respects reduced motion. Style selection uses the existing RPI red and a check. A pair combines the real bar, background and readable name. Small text uses a neutral where needed. The contextual guide is quieter, with an accessible name and keyboard ring. The picker and information dialogs cue overflow while the heading stays visible. Unavailable export choices use dashed edges and explanations.",
+      "rationale": "Applies the existing :root spacing tokens to desktop and large-control sidebar sliders, section headers, the divider and the large-mode Color pair row, as AGENTS.md section 11 requires. Keeps #290's grouped switches and leaves the compact studio.css layout unchanged. No colors, fonts or weights change; sliders keep their full hit area. Checked desktop and large-control layouts for every style after merging current main; keyboard focus is unchanged.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "Each picker opening reuses the current SVG fragment with isolated internal references, including both official Artemis II source variants. Uniform sample scaling preserves the bar aspect ratio. No changes to the 500 × 36 design space, model, simulation, data, profanity filter, motion in the bar, official vectors, rendering, encoding, or export eligibility. Mission Control stays preview only.",
+      "rationale": "No change to logo vectors, bar geometry, preview canvas, header artwork or export paths. Only sidebar CSS spacing changes. Shared JS is not touched.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -44,18 +44,36 @@
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "No photography, video, audio, seal, spirit marks or email changes. Visual checks use the running generator.",
+      "rationale": "No photography, video, seal, spirit mark, email or gallery material changes.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "Reused the bundled Feather info glyph from third_party/feather/icons/info.svg with its existing MIT notice and license. No new source asset, change to the license, or expanded distribution. The outstanding permissions described in asset_licensing.md remain open.",
+      "rationale": "No asset, font or license changes.",
       "sources": []
     },
     "governance": {
-      "status": "not-applicable",
-      "rationale": "The UI, smoke checks, unit tests and documentation use the existing project rules and guard. No changes to governance, policy, dependencies or the source archive.",
-      "sources": []
+      "status": "reviewed",
+      "rationale": "Brand sources, policy and guard are unchanged. Records the spacing scale in project_status.md, adds an optional browser check to README and refreshes this review.",
+      "sources": [
+        "home",
+        "about-our-brand",
+        "who-we-are",
+        "naming-conventions",
+        "voice-tone",
+        "design-principles",
+        "logo-system",
+        "the-bar",
+        "seal",
+        "color",
+        "typography",
+        "pattern",
+        "video",
+        "photography",
+        "spirit-marks",
+        "inspiration-gallery-1",
+        "email-signature"
+      ]
     }
   },
   "blockingConflicts": [],
@@ -72,48 +90,43 @@
       "B09",
       "B10"
     ],
-    "disposition": "B01–B10 retain existing controls. For B04 the bar still uses the exact permitted colors while Gray on Red, Silver on Blue, Red on Gray and Blue on Silver use legible neutral small text. No new pair, artwork, permission or export path."
+    "disposition": "The spacing cleanup does not rely on any interpretation currently open in B01–B10."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-interface-change",
-  "approvalRationale": "Interface and interaction refinements within existing controls and permissions. No new institutional mark or use requested.",
-  "approvalEvidence": "The owner accepted the previewed UI at 99d2a390 and requested publication on December 17. No formal institutional approval claimed.",
-  "publicationScope": "Publish the editor update to Rensselaer-Polytechnic-Institute-Design/bar-generator and the existing GitHub Pages site. Preview frames and screenshots remain local.",
+  "approvalStatus": "not-required-for-interface-spacing",
+  "approvalRationale": "Sidebar spacing consistency only. No bar treatment, color, asset or geometry change.",
+  "approvalEvidence": "No formal institutional approval claimed. User acceptance of the preview is pending.",
+  "publicationScope": "Public generator desktop sidebar CSS, an optional browser check and documentation.",
   "checks": [
     {
       "name": "brand-policy",
       "result": "passed",
-      "evidence": "Source coverage and review fingerprint checked against origin/main using npm run check:brand."
+      "evidence": "Brand guard passed with the recorded changed-file fingerprint."
     },
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "Node 22.22.0 ran 1,313 tests in 107 Jest suites, including color contrast, help visibility, the pinned Feather glyph, scroll cues, availability, focus and export behavior."
+      "evidence": "All 1,313 tests passed across 107 suites on Node 22.23.5 after merging main at c0d8e7f."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Inspected the dock and pair samples at 320 and 390 pixels, the 844-pixel landscape layout and the desktop controls at 1280 and 1320 pixels. Chromium and WebKit exercised six compact sizes, portrait and landscape, both text preferences, all available pairs, hover, keyboard focus, and the secondary guidance dialog."
-    },
-    {
-      "name": "interaction",
-      "result": "passed",
-      "evidence": "Chromium and WebKit reproduced dismissal during pointerdown on the previous build. The click still completed in automation. Checked one-tap transitions both ways with all three tools, rapid changes, reduced motion, focus, Escape and Done, selected-row position, scroll edges, disabled JPG recovery and Mission Control. Tested open, close, focus containment, backdrop, scrolling and return for the guide."
+      "evidence": "scripts/controlSpacingSmoke.js passed in Chromium: 254 visible gaps across every style in desktop (1440x1000) and large-control layouts, after merging main at c0d8e7f. scripts/waveformSnapSmoke.js still passes. Before/after screenshots against main reviewed. The compact layout is out of scope."
     },
     {
       "name": "preview-export-parity",
-      "result": "passed",
-      "evidence": "Compared current picker fragments with generated Ruler and Artemis II SVG paths. Verified transparent PNG corner alpha for Gold, Silver and Gray. Grid SVG downloads from Chromium and WebKit matched their captured snapshots, including the exact ink and background for Black on Gold and Blue on Silver. No export renderer changes."
+      "result": "not-applicable",
+      "evidence": "Unchanged output: only sidebar CSS spacing changed; no renderer, header or export code changed."
     },
     {
-      "name": "physical-devices",
+      "name": "webkit-and-physical-devices",
       "result": "pending",
-      "evidence": "Chromium and WebKit used emulated viewports and input. A physical touch device, native Safari and assistive technology remain untested."
+      "evidence": "WebKit and real touch devices were not available in this session."
     },
     {
       "name": "user-acceptance",
-      "result": "passed",
-      "evidence": "After reviewing picker, Export and guidance refinements, the owner accepted the 99d2a390 handoff and requested release. The owner did not specify a test device. The release record alone changed afterwards."
+      "result": "pending",
+      "evidence": "Awaiting the owner's preview test."
     }
   ]
 }
