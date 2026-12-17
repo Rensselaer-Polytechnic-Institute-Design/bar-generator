@@ -1,5 +1,142 @@
 # Bar information cards
 
+## December 17, 2026 Circles plain-language rewrite
+
+The owner found the Circles About text hard to follow. The card now says what
+the viewer sees and how it is made in everyday words: circles spaced apart,
+larger ones placed first at the most open of several random spots, smaller ones
+filling leftover gaps, and what Density and Variation change. It keeps the
+qualification that the pattern shows a placement process, not data. The earlier
+"best-candidate", "πr²" and "not optimal" wording is dropped from the card; the
+non-optimal caveat stays in [bar science notes](bar_science_notes.md).
+The copy says "spaced apart", not "never touch": a December 17 browser check
+found the smallest rendered circles can overlap by up to about 0.17 px after
+bounds fitting (12 Density/Variation settings, 5,569 circles).
+Sources inspected: `calculatePhaseParameters`, `executePackingPhase`,
+`calculatePlacementScore`, `executeGapFillingPhase` and `hasCollisionFast`
+(spacing multiplier 2.0) in `js/main.js`. The algorithm is unchanged.
+
+### Best-candidate and retina references, same day
+
+On request, the card now names the algorithm and its link to vision science:
+"Circles are placed largest first, each at whichever of several random spots
+has the most open space; smaller ones fill the gaps. This adapts Mitchell's 1991
+best-candidate sampling. Its even but irregular spread resembles the cone cells
+outside the center of a monkey retina, which Yellott found turn fine detail into
+faint noise instead of false ripples." (57 words.)
+
+- Mitchell, D. P. (1991). [Spectrally optimal sampling for distribution ray
+  tracing](https://history.siggraph.org/?p=120583). *Computer Graphics* 25(4),
+  SIGGRAPH '91. Section 4 adds each sample by generating several random
+  candidates and keeping the one farthest from its nearest existing point, and
+  cites Yellott for the same arrangement in monkey photoreceptors.
+- Yellott, J. I. Jr. (1983). Spectral consequences of photoreceptor sampling in
+  the rhesus retina. *Science* 221(4608), 382-385,
+  [doi:10.1126/science.6867716](https://doi.org/10.1126/science.6867716). Extrafoveal
+  cones scatter detail above their Nyquist limit into broadband noise rather
+  than moiré.
+
+"Adapts" is deliberate: the app uses a fixed candidate count per phase
+(25-45, not Mitchell's growing count), scores candidates by weighted nearest
+gap, edge distance and local density rather than nearest distance alone, places
+circles of varying radii in large-to-small phases and adds a gap-filling pass.
+"Resembles" is deliberate: the bar is not a model of a retina and no spectrum
+is measured. The Density/Variation sentence and "not data" line were dropped
+for length; the controls stay labeled in the sidebar.
+
+### Owner rewrite and "Circles - Blue Noise" name, same day
+
+The owner supplied a rewrite and renamed the style "Circles - Blue Noise" in
+the style menu, Home marquee and About title. The route, `circles` value, URL
+parameters and saved links are unchanged. Editorial fixes to the owner's
+draft: the opening phrase now modifies "the generator" (not "circles"),
+"largest first" and "whichever of several random spots" are restored so the
+placement and gap-filling steps stay accurate, "effects" became the specific
+effect Yellott reported, and "primate" keeps the claim within the rhesus
+evidence. Final text (56 words):
+
+"Adapting Mitchell's 1991 best-candidate sampling, the generator places each
+circle, largest first, at whichever of several random spots has the most open
+space; smaller ones fill the gaps. The even but irregular spread resembles the
+cone cells outside the center of a primate retina, whose spacing turns fine
+detail into faint noise instead of false patterns."
+
+"Blue noise" names the spectral character of such even-but-irregular point
+sets (energy concentrated at high frequencies). Mitchell's paper describes the
+same goal as Poisson-disk-like, high-frequency sampling; the app's variant is
+not spectrally measured.
+
+### Names "Blue Noise" and "Halftone Gradient", same day
+
+At the owner's request, Circles is now titled "Blue Noise" (replacing the
+interim "Circles - Blue Noise") and Circles Gradient is titled "Halftone
+Gradient" in the style menu, Home marquee link names, About titles and the
+Halftone Gradient control labels. Routes (`circles`, `circles-gradient`), URL
+parameters, element IDs, saved links and supplied asset filenames are
+unchanged. The owner also removed Halftone Gradient's closing sentence, "This
+pattern illustrates the idea without simulating heat flow." The remaining text
+still makes no thermal claim beyond the cited NuVision context ("inspired by",
+"helps reduce"); the tool has no thermal model or material parameters.
+
+### Ruler printing note, same day
+
+At the owner's request, Ruler adds a closing sentence: "Consider physical scale
+representation when printing." It reminds people that the dimensionless scale
+gains a physical length only once printed at a chosen size; the generator still
+makes no physical-measurement claim.
+
+### Ring Wavefunction, big-picture version, same day
+
+The owner found the high school version still too detailed. The card now gives
+the big picture (58 words):
+
+"Quantum physics says tiny particles also behave like waves. Picture one
+particle traveling around a ring: only certain waves fit, like notes on a
+guitar string. This bar combines three of them. The ribbons show that combined
+wave from three angles as it shifts and loops. It pictures the math, not a real
+particle's path or measured data."
+
+Mapping: "only certain waves fit" is the periodic boundary allowing integer
+modes (the guitar-string analogy is illustrative; a ring's modes travel rather
+than stand); "combines three" is modes −4, 3 and 7; "three angles" are the 0°,
+60° and 120° phase projections; "shifts and loops" covers time evolution and the
+scrolling, looping display required by quantum_model.md. Mode numbers, the
+direction split and the other technical caveats now live only in
+quantum_model.md. This supersedes the high school version below.
+
+### Neural Network to Under Construction; Nucleotide trim, same day
+
+At the owner's request, Neural Network moves from Dynamic to Under Construction
+in the style menu. It stays routable and selectable at
+`/generator/neural-network/`, but the Home launcher excludes Under Construction
+styles, so it no longer appears there. Its About text is unchanged.
+
+Nucleotide drops "not standard molecular symbols" at the owner's request:
+"Shapes represent A–T/U and C–G pairing." The test that required that phrase now
+checks only the remaining qualifications (30–50 bases, not complete genes).
+
+### Ring Wavefunction for a high school reader, same day
+
+At the owner's request, the card is rewritten for a high school student:
+
+"Picture one quantum particle moving freely around a perfect ring. Quantum
+physics treats it as a wave, and only whole numbers of waves fit around a ring.
+This bar mixes three: 3 and 7 waves going one way, 4 going the other. The three
+ribbons are three views of one wave, not the particle's path or measured data.
+The view scrolls so it loops." (64 words; longer than the 58-word guide because
+it keeps the required scrolling-view disclosure from quantum_model.md.)
+
+Mapping to the model in [quantum_model.md](quantum_model.md): "moving freely"
+is the free particle (no potential); "whole numbers of waves fit" is the
+periodic boundary that allows only integer modes; "3 and 7 ... one way, 4 ...
+the other" are modes 3, 7 and −4 with equal weights; "three views of one wave"
+are the 0°, 60° and 120° phase projections of one complex amplitude; "the view
+scrolls so it loops" is the scrolling coordinate chart. Dropped for readability:
+"normalized", the projection angles, the 4.28 s cycle, "phase-convention-
+dependent", "not probability density" and the ribbon-thickness note. The model
+and drawing are unchanged; those details remain in quantum_model.md. The unit
+test now checks the plain-language qualifications instead.
+
 ## December 17, 2026 Artemis II credits
 
 One paragraph now links the three RPI graduates and the source of the lunar
