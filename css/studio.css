@@ -141,6 +141,46 @@
 }
 @keyframes studioPopover { from { opacity: 0; scale: 0.96; } }
 
+/* Desktop: zoom sits in the header row at the top right of the preview, as a
+   quiet text control matching Back to launcher. Compact keeps its own anchor. */
+@media (min-width: 901px) and (pointer: fine), (min-width: 901px) and (pointer: none), (min-width: 1101px) {
+  #zoom-controls {
+    --zoom-hover: transparent;
+    position: fixed;
+    z-index: 50;
+    top: calc((var(--header-height) - 2.75rem) / 2);
+    right: calc(var(--sidebar-width) + 1.25rem);
+    bottom: auto;
+    margin: 0;
+  }
+  #zoom-controls summary {
+    gap: 0.375rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--header-link-text);
+    font: 400 0.875rem/1.25rem 'RPIGeist', 'Geist', sans-serif;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  #zoom-controls summary:focus-visible { outline-offset: 2px; }
+  /* Presets cover the menu; +, − and 0, scroll and pinch cover finer steps. */
+  #zoom-controls .zoom_controls-row { display: none; }
+  #zoom-controls .zoom_menu {
+    inset: calc(100% + 0.25rem) 0 auto auto;
+    max-height: calc(var(--viewport-height) - var(--header-safe-height) - 1.5rem);
+    transform-origin: top right;
+  }
+  @media (hover: hover) {
+    #zoom-controls summary:hover #zoom-percent {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+}
+
 /* Feedback on the chrome never animates the artwork or an exported diagram. */
 @media (prefers-reduced-motion: no-preference) {
   .sidebar_section-icon { transition: transform var(--studio-motion); }
