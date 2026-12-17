@@ -15,7 +15,7 @@ async function checkExportBlocked(target, activate) {
   assert.equal(await target.locator('#save-menu').isVisible(), false);
   const note = target.locator('#export-blocked-note');
   assert.equal(await note.isVisible(), true);
-  assert.match(await note.textContent(), /Choose another color theme/);
+  assert.match(await note.textContent(), /Choose another color pair/);
   assert.deepEqual(await target.locator('#save-menu button.save-option').evaluateAll(buttons =>
     buttons.filter(button => !button.disabled).map(button => button.id)), []);
 }

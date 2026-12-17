@@ -61,7 +61,7 @@ test('Mission Control closes an open export menu and rejects new download or cop
   }
   expect(ui.begin('png')).toBeNull();
   expect(ui.explainBlocked()).toBe(true);
-  expect(elements['export-blocked-note'].textContent).toMatch(/Choose another color theme/);
+  expect(elements['export-blocked-note'].textContent).toMatch(/Choose another color pair/);
 
   elements['color-mode-select'].value = 'black';
   ui.sync();

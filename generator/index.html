@@ -15,18 +15,18 @@
   <link rel="preload" href="assets/fonts/RPIGeist-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/RPIGeist-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/RPIGeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="css/style.css?v=20261216-editor-edges" rel="stylesheet" type="text/css" />
+  <link href="css/style.css?v=20261217-editor-dock" rel="stylesheet" type="text/css" />
   <link href="css/editor-accessibility.css?v=20261216-editor-edges" rel="stylesheet" type="text/css">
-  <link href="css/studio.css?v=20261216-editor-edges" rel="stylesheet">
+  <link href="css/studio.css?v=20261217-editor-dock" rel="stylesheet">
   <script src="js/utils/editorAccessibility.js?v=20261110-larger-controls-release"></script>
   <link href="css/page-entrance.css?v=20261104-letter-resolve" rel="stylesheet" type="text/css">
   <script src="js/utils/asciiEntrance.js?v=20261110-combined-brand-refinement"></script>
   <script src="js/utils/pageEntrance.js?v=20261110-combined-brand-refinement"></script>
   <script src="js/utils/generatorRoutes.js?v=20261216-style-availability"></script>
-  <script src="js/utils/themeMode.js?v=20261110-exact-theme-text"></script>
-  <script src="js/utils/selectorPreviews.js?v=20261216-studio-menus"></script>
+  <script src="js/utils/themeMode.js?v=20261217-editor-dock"></script>
+  <script src="js/utils/selectorPreviews.js?v=20261217-editor-dock"></script>
   <script src="js/utils/secondaryColorGuidance.js?v=20261208-generator-fixes"></script>
-  <script src="js/utils/customDropdowns.js?v=20261216-studio-menus"></script>
+  <script src="js/utils/customDropdowns.js?v=20261217-editor-dock"></script>
   <script src="js/utils/parameterControls.js?v=20261216-snap-waveform"></script>
   <script src="js/utils/rulerScale.js?v=20261103-resting-motion-ruler"></script>
   <script src="js/utils/loopingGif.js?v=20261209-row-offset-controls"></script>
@@ -116,16 +116,16 @@
       </a>
       <button id="studio-style" class="studio_mobile studio_tool" data-studio-tool type="button" aria-controls="app-sidebar" aria-expanded="false">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h20v3H2zm0 6.5h8v3H2zm10 0h5v3h-5zm7 0h3v3h-3zM2 17h3v3H2zm5 0h3v3H7zm5 0h10v3H12z"/></svg>
-        Styles
+        Bar style
       </button>
       <button id="studio-color" class="studio_mobile studio_tool" data-studio-tool type="button" aria-controls="app-sidebar" aria-expanded="false">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
           <circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M5.64 18.36A9 9 0 0 0 18.36 5.64Z"/>
         </svg>
-        Color
+        Color pair
       </button>
       <div class="save-section">
-        <button id="save-button" class="save-button primary-button" aria-haspopup="dialog" aria-expanded="false"
+        <button id="save-button" data-studio-tool class="save-button primary-button" aria-haspopup="dialog" aria-expanded="false"
           aria-controls="save-menu">
           <span id="save-button-label">Export</span>
           <svg data-feather="download" class="icon-right icon-download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -166,7 +166,7 @@
                   </label>
                   <label class="export_background-option export_choice">
                     <input id="export-include-background" type="radio" name="export-background">
-                    <span class="export_choice-label"><span class="export_choice-text">Theme color</span><span class="export_choice-reserve" aria-hidden="true">Theme color</span></span>
+                    <span class="export_choice-label" id="export-background-name"><span class="export_choice-text">Color</span><span class="export_choice-reserve" aria-hidden="true">Color</span></span>
                   </label>
                 </div>
               </fieldset>
@@ -210,7 +210,7 @@
               <div class="export_pair">
                 <button id="save-jpg" class="save-option" type="button" disabled><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                   <span class="option-label">Download JPG</span>
-                  <span class="option-desc">Requires theme background</span>
+                  <span class="option-desc">Choose a background color</span>
                 </button>
                 <button id="save-loop-gif" class="save-option" type="button" hidden><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                   <span class="option-label">Download GIF</span>
@@ -237,7 +237,7 @@
           </div>
         </div>
       </div>
-      <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Open design controls" aria-expanded="false"
+      <button id="mobile-menu-toggle" data-studio-tool class="mobile-menu-toggle" aria-label="Open design controls" aria-expanded="false"
         aria-controls="app-sidebar">
         <svg class="studio_mobile" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
           <path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>
@@ -304,7 +304,13 @@
           </div>
 
           <div class="control">
-            <label id="color-mode-select-label" for="color-mode-select" class="control-label">COLOR THEME</label>
+            <div class="color_guidance-heading">
+              <label id="color-mode-select-label" for="color-mode-select" class="control-label">COLOR PAIR</label>
+              <button type="button" id="secondary-color-help" class="color_guidance-button" hidden
+                aria-label="Usage guide for secondary colors" aria-haspopup="dialog" aria-controls="secondary-color-dialog">
+                <span class="color_guidance-label"><svg data-feather="info" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Usage guide</span></span>
+              </button>
+            </div>
             <div class="select-wrapper">
               <select id="color-mode-select" data-url-parameter="colorMode" class="control-select">
                 <optgroup label="Primary">
@@ -323,8 +329,6 @@
                 <option value="lunar">Mission Control</option>
               </select>
             </div>
-            <button type="button" id="secondary-color-help" class="color_guidance-button"
-              aria-haspopup="dialog" aria-controls="secondary-color-dialog" hidden><span class="color_guidance-label">How to use secondary colors</span></button>
           </div>
         </div>
 
@@ -983,7 +987,7 @@
 
         </div>
       </div>
-      <div class="sidebar-footer">
+      <div class="sidebar-footer" id="sidebar-footer">
           <div class="bar_information-row">
             <details id="bar-information" class="bar_information">
               <summary id="bar-information-toggle" class="bar_information-toggle">
@@ -1095,9 +1099,9 @@
 
   <dialog id="secondary-color-dialog" class="report_dialog color_guidance-dialog"
     aria-labelledby="secondary-color-title">
-    <div class="report_dialog-panel">
+    <div class="report_dialog-panel is-guide" data-guide-panel>
       <div class="report_dialog-header">
-        <h2 id="secondary-color-title" class="report_dialog-title" tabindex="-1" autofocus>Secondary Color Usage</h2>
+        <h2 id="secondary-color-title" class="report_dialog-title" tabindex="-1" autofocus>Secondary colors</h2>
         <button type="button" id="secondary-color-close" class="report_dialog-secondary">Close</button>
       </div>
       <ul class="color_guidance-list">
@@ -1112,7 +1116,7 @@
   </dialog>
 
   <dialog id="keyboard-shortcuts-dialog" class="report_dialog shortcuts_dialog" aria-labelledby="keyboard-shortcuts-title" aria-describedby="keyboard-shortcuts-description">
-    <div class="report_dialog-panel">
+    <div class="report_dialog-panel is-guide" data-guide-panel>
       <div class="report_dialog-header">
         <h2 id="keyboard-shortcuts-title" class="report_dialog-title" tabindex="-1" autofocus>Keyboard shortcuts</h2>
         <button id="keyboard-shortcuts-close" class="report_dialog-secondary" type="button" aria-label="Close keyboard shortcuts">Close</button>
@@ -1128,7 +1132,7 @@
           <div class="shortcuts_row"><dt>Open export menu</dt><dd><kbd>E</kbd></dd></div>
           <div class="shortcuts_row"><dt>Show this guide</dt><dd><kbd>?</kbd></dd></div>
           <div class="shortcuts_row"><dt>Next quick style</dt><dd><kbd>Shift + Space</kbd></dd></div>
-          <div class="shortcuts_row"><dt>Previous / next color theme</dt><dd><kbd>Shift + ↑ / ↓</kbd></dd></div>
+          <div class="shortcuts_row"><dt>Previous / next color pair</dt><dd><kbd>Shift + ↑ / ↓</kbd></dd></div>
       </dl>
       <label class="shortcuts_preference" for="keyboard-shortcuts-enabled">
         <input id="keyboard-shortcuts-enabled" type="checkbox" checked aria-describedby="keyboard-shortcuts-note">
@@ -1192,22 +1196,22 @@
   <script src="js/utils/viewportZoom.js?v=20261103-save-removal"></script>
   <script src="js/utils/viewerTouch.js?v=20261216-studio-menus"></script>
   <script src="js/utils/themeMotion.js"></script>
-  <script src="js/utils/sidebarScrollCue.js?v=20261216-editor-edges"></script>
+  <script src="js/utils/sidebarScrollCue.js?v=20261217-editor-dock"></script>
   <script src="js/ui.js?v=20261110-quiet-undo-r3"></script>
   <script src="js/utils/logoGeometry.js?v=20261103-save-removal"></script>
   <script src="js/utils/urlState.js?v=20261103-save-removal"></script>
-  <script src="js/utils/exportOptions.js?v=20261209-current-bar-swatches"></script>
+  <script src="js/utils/exportOptions.js?v=20261217-editor-dock"></script>
   <script src="js/utils/transparentGif.js?v=20261208-shared-export-size"></script>
   <script src="js/utils/embedSupport.js?v=20261103-save-removal"></script>
-  <script src="js/utils/exportUi.js?v=20261216-panel-scroll"></script>
+  <script src="js/utils/exportUi.js?v=20261217-editor-dock"></script>
   <script src="js/utils/barInformation.js?v=20261216-style-availability"></script>
   <script>BarInformation.sync();</script>
   <script src="js/utils/animationPalette.js?v=20261103-save-removal"></script>
   <script src="js/utils/secretIntro.js?v=20261103-intro-dropdown"></script>
   <script src="js/utils/keyboardShortcuts.js?v=20261111-menu-consistency"></script>
   <script src="js/utils/inputLimitFeedback.js?v=20261110-input-limit-feedback"></script>
-  <script src="js/utils/mobileStudio.js?v=20261216-panel-scroll"></script>
-  <script src="js/main.js?v=20261216-editor-edges"></script>
+  <script src="js/utils/mobileStudio.js?v=20261217-editor-dock"></script>
+  <script src="js/main.js?v=20261217-editor-dock"></script>
   <script src="js/utils/logoClipboard.js?v=20261209-current-bar-swatches"></script>
   <script src="js/drawing.js?v=20261209-download-all"></script>
   <script>

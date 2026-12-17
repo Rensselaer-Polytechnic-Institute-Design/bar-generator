@@ -3,11 +3,11 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "OpenAI GPT-6 via Codex, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "e24185a258b52844b1b642020bc5175b51efc530f6aa2609b99d01af1a63d289",
+  "changeFingerprint": "27b7765afe9047770c4e616a05b47e4f6b6fc852cab1834ac18add1c8cb83afb",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "The compact launcher offers named, editable samples and moving rows. The editor keeps a working design in view while people explore styles, themes and the parameters behind them.",
+      "rationale": "People can compare the same working pattern across the existing color pairs and switch directly between choosing a design, adjusting it and exporting it.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Short action labels describe the task. The style list takes names and group labels from the shared picker, including the existing organization names and Under Construction status. The launcher and both pickers preserve the established capitalization of Rensselaer Union. Keyboard and touch instructions describe the implemented gestures. The size switch keeps a single visible label with a device-specific description for assistive technology.",
+      "rationale": "Bar style and Color pair describe the individual choices in both layouts. Background names the actual color. Disabled actions explain recovery. The guide keeps the supplied advice and Brand Hub link. Existing proper names and organization capitalization are unchanged.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "The launcher prioritizes the generated bars, with a visually hidden heading and one link per named sample. RPIGeist values and RPIGeistMono labels distinguish levels of information. Touch and mouse use the same neutral compact listboxes with selection marks and keyboard focus. Zoom presets use the existing preview scale. A passive fade indicates more Export content. Reduced motion, pause and keyboard controls remain available. Music is absent from the launcher, both style pickers and sequential navigation. The workspace is fixed to the viewport. Export and Done sit outside the scrolling options, with native radio segments and a second column where space permits. Only the visible grip handles vertical sheet drags. Compact controls use the desktop borders and small radii. Square switches pair color with position and a keyboard outline. About preserves native scrolling and shows progress at the edge of long text. The More menu stays clear of scroll cues. Fit and percentage presets use a common current-state mark.",
+      "rationale": "The dock switches on click, leaving the current tool active through pointerdown. One change updates the fit, tool and focus. Motion follows tool order and respects reduced motion. Style selection uses the existing RPI red and a check. A pair combines the real bar, background and readable name. Small text uses a neutral where needed. The contextual guide is quieter, with an accessible name and keyboard ring. The picker and information dialogs cue overflow while the heading stays visible. Unavailable export choices use dashed edges and explanations.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "The rendered fit reserves only the visible style switcher on compact screens. A uniform transform connects preview fits. The fixed 500 × 36 domain, official vectors, storage, filtering, simulation time, model coordinates, export sizes and eligibility are unchanged. Style thumbnails reuse the existing preview generator with isolated SVG IDs. Direct, legacy and saved Music selections resolve to Solid before rendering. The composer, model and export routines are retained unchanged. At Fit the compact preview uses the space above Export. It is hidden when the available height would crop or crowd the mark. Export progress scrolls only the options area.",
+      "rationale": "Each picker opening reuses the current SVG fragment with isolated internal references, including both official Artemis II source variants. Uniform sample scaling preserves the bar aspect ratio. No changes to the 500 × 36 design space, model, simulation, data, profanity filter, motion in the bar, official vectors, rendering, encoding, or export eligibility. Mission Control stays preview only.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -44,17 +44,17 @@
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "No changes to photography, video, seal, spirit marks or email. The launcher index uses its existing generated stills.",
+      "rationale": "No photography, video, audio, seal, spirit marks or email changes. Visual checks use the running generator.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "Review screenshots document the existing application, using its bundled type, vectors and Feather controls. No new source assets, marks, media or licensing changes. The distribution questions in asset_licensing.md remain open.",
+      "rationale": "Reused the bundled Feather info glyph from third_party/feather/icons/info.svg with its existing MIT notice and license. No new source asset, change to the license, or expanded distribution. The outstanding permissions described in asset_licensing.md remain open.",
       "sources": []
     },
     "governance": {
       "status": "not-applicable",
-      "rationale": "No policy, instruction, source archive, dependency or brand guard changes. This record covers the implementation, browser checks and documentation.",
+      "rationale": "The UI, smoke checks, unit tests and documentation use the existing project rules and guard. No changes to governance, policy, dependencies or the source archive.",
       "sources": []
     }
   },
@@ -72,48 +72,48 @@
       "B09",
       "B10"
     ],
-    "disposition": "B01–B10 remain open under the existing controls. The interface uses the same available examples, logo geometry, color pairings and permissions. It does not introduce a disputed treatment or expand export eligibility."
+    "disposition": "B01–B10 retain existing controls. For B04 the bar still uses the exact permitted colors while Gray on Red, Silver on Blue, Red on Gray and Blue on Silver use legible neutral small text. No new pair, artwork, permission or export path."
   },
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-interface-change",
-  "approvalRationale": "Interaction and layout work within the existing palette, assets, logo and export controls. No new institutional mark or permission requested.",
-  "approvalEvidence": "The project owner authorized release of the previewed interface on December 17. No formal institutional approval claimed.",
-  "publicationScope": "Public release through Rensselaer-Polytechnic-Institute-Design/bar-generator and its GitHub Pages site. The two review images show only the running project UI at 390 × 844 and 1280 × 720.",
+  "approvalRationale": "Interface and interaction refinements within existing controls and permissions. No new institutional mark or use requested.",
+  "approvalEvidence": "No institutional approval claimed. Owner acceptance of this follow-up is pending.",
+  "publicationScope": "Local review on fix/editor-dock. The review frames and browser screenshots are local test materials.",
   "checks": [
     {
       "name": "brand-policy",
       "result": "passed",
-      "evidence": "Verified the captured sources and review coverage with npm run check:brand against origin/main."
+      "evidence": "Source coverage and review fingerprint checked against origin/main using npm run check:brand."
     },
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "Node 22.22.0 ran 1,313 Jest tests in 107 suites, including deliberate swipes, gesture exclusions, launcher markup, hidden Music routes, About cards, reading progress at both scroll limits, saved state and scoped progress scrolling."
+      "evidence": "Node 22.22.0 ran 1,313 tests in 107 Jest suites, including color contrast, help visibility, the pinned Feather glyph, scroll cues, availability, focus and export behavior."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium and WebKit covered narrow phones, short landscape, the 837 × 785 layout, tablet, desktop and embedded layouts. Inspected the launcher, dock, style and color lists, adjustments, zoom and export in rendered views. Verified Rensselaer Union casing, keyboard focus and Escape, theme changes, launcher link contrast of at least 4.5:1, simulated keyboard height and reduced motion. At 320 × 568 Chromium checked 23 styles and opened 15 visible parameter menus, checking for clipping and 44 px minimum rows. Checked Export in light, dark and red themes, large and standard control sizes, keyboard focus after arrow selection and contrast of at least 4.5:1 on tested text and action pairs. Inspected Well Modes, Solid and Artemis II. At 390 × 844 the Well Modes copy spans the sheet below the header. Chromium contrast measurements on light and dark menus were above 16:1 for About and menu text and 5.4:1 for the active switch thumb. Checked reduced motion, 2 px zoom corners and Fit and 200% marks."
+      "evidence": "Inspected the dock and pair samples at 320 and 390 pixels, the 844-pixel landscape layout and the desktop controls at 1280 and 1320 pixels. Chromium and WebKit exercised six compact sizes, portrait and landscape, both text preferences, all available pairs, hover, keyboard focus, and the secondary guidance dialog."
     },
     {
       "name": "interaction",
       "result": "passed",
-      "evidence": "In Chromium and WebKit checked hit targets on every named launcher row, then opened samples through text, image and arrow by mouse and touch at 837 × 785. Tested dropdown commitment, focus, zoom presets, outside dismissal and fade removal after scrolling Export. Chromium dispatched touch gestures for scrolling, swipe, slider editing, panel expansion and dismissal, pinch, pan, cancellation and rotation. Also checked interrupted motion and red canvas continuity. Chromium and WebKit confirmed Music was absent on mobile and desktop, style navigation skipped it, and direct URLs, style queries and saved links opened Solid. Chromium and WebKit wheel checks kept document offsets, Export, Done and dock stationary across both scroll edges on six compact layouts. Tested launcher list, style picker and short desktop. Chromium touch checks verified title vs grip drag and contained Export scrolling. Both engines also scrolled the actual review frame at six sizes, including 320 × 568 and 844 × 390. The host stayed still. Chromium and WebKit exercised About at 320 × 568, 390 × 844, 844 × 390, 1280 × 540 and 1280 × 800. End scrolls the text alone. Fitting copy has no indicator. The More trigger remains usable at both control sizes with About open or closed. Checked tap, click and keyboard changes to Reverse and the editor size preference. The sidebar smoke now waits for the artwork canvas and uses the current red theme and compact color picker. Both engines passed six layouts and three themes. In both preview frames, checked More. In the phone frame, checked the reading cue clearing on expansion, stationary Export heading, launcher selection and Union casing."
+      "evidence": "Chromium and WebKit reproduced dismissal during pointerdown on the previous build. The click still completed in automation. Checked one-tap transitions both ways with all three tools, rapid changes, reduced motion, focus, Escape and Done, selected-row position, scroll edges, disabled JPG recovery and Mission Control. Tested open, close, focus containment, backdrop, scrolling and return for the guide."
     },
     {
       "name": "preview-export-parity",
       "result": "passed",
-      "evidence": "Both engines passed 129 zoom pixel checks each over 20 styles and seven themes. Compared Triangle Grid header SVG, downloaded SVG and 1160 × 762 PNG at Fit and 400% at DPR 3. Browser smoke downloaded SVGs for 18 styles and checked PNG signatures in each engine. Chromium measured an actual Waveform GIF export at 1856 × 1220 with progress. Both browsers checked themed PNG dimensions, JPEG signature, bar SVG viewBox and four-file ZIP structure after the scroll change. In both engines the SVG from a recovered Music snapshot matched a Solid export byte for byte."
+      "evidence": "Compared current picker fragments with generated Ruler and Artemis II SVG paths. Verified transparent PNG corner alpha for Gold, Silver and Gray. Grid SVG downloads from Chromium and WebKit matched their captured snapshots, including the exact ink and background for Black on Gold and Blue on Silver. No export renderer changes."
     },
     {
       "name": "physical-devices",
       "result": "pending",
-      "evidence": "The browser engines used simulated device sizes and input. Native Safari and physical touch devices have not been tested."
+      "evidence": "Chromium and WebKit used emulated viewports and input. A physical touch device, native Safari and assistive technology remain untested."
     },
     {
       "name": "user-acceptance",
-      "result": "passed",
-      "evidence": "The owner accepted the mobile and desktop preview handoff at e36d998c and requested publication on December 17. No additional device or test details supplied."
+      "result": "pending",
+      "evidence": "The new interaction and presentation changes on fix/editor-dock are available for local owner review. Acceptance remains pending."
     }
   ]
 }

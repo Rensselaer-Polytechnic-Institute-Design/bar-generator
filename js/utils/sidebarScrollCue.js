@@ -43,7 +43,7 @@
       scope.addEventListener('resize', update, { passive: true });
     }
     content.addEventListener('scroll', update, { passive: true });
-    reader.closest('details').addEventListener('toggle', update);
+    reader.closest('details')?.addEventListener('toggle', update);
     update();
   }
 
@@ -54,6 +54,7 @@
     const footer = sidebar?.querySelector('.sidebar-footer');
     if (!sidebar || !scroller || !content || !footer || sidebar.querySelector('[data-scroll-cue]')) return;
     watchReading(documentRef.getElementById('bar-information-content'));
+    documentRef.querySelectorAll('[data-guide-panel]').forEach(watchReading);
     const cue = documentRef.createElement('span');
     cue.className = 'sidebar_scroll-cue';
     cue.dataset.scrollCue = '';
@@ -69,6 +70,13 @@
     let frame = 0;
     function update() {
       frame = 0;
+      if (sidebar.dataset.panel === 'style' || sidebar.dataset.panel === 'color') {
+        const edges = readingState(scroller);
+        scroller.style.setProperty('--picker-above', (edges?.above ?? 0) + 'px');
+        scroller.style.setProperty('--picker-below', (edges?.below ?? 0) + 'px');
+        cue.hidden = true;
+        return;
+      }
       const bounds = scroller.getBoundingClientRect();
       const state = measure({ scrollHeight: scroller.scrollHeight, clientHeight: scroller.clientHeight,
         scrollTop: scroller.scrollTop, scrollerTop: bounds.top, scrollerBottom: bounds.bottom,

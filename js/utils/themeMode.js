@@ -11,15 +11,15 @@
   // Exact logo/background examples in the official Secondary Colors section (audited Nov 10).
   // These keys remain shareable; existing one-color keys now describe full compositions.
   const COLOR_SCHEMES = Object.freeze({
-    black: Object.freeze({ label: 'Black on White', bg: '#ffffff', fg: '#000000', secondary: false }),
-    white: Object.freeze({ label: 'White on Black', bg: '#000000', fg: '#ffffff', secondary: false }),
-    'white-on-red': Object.freeze({ label: 'White on Red', bg: '#d6001c', fg: '#ffffff', secondary: false }),
-    'gray-on-red': Object.freeze({ label: 'Gray on Red', bg: '#d6001c', fg: '#b9ccd8', secondary: true }),
-    blue: Object.freeze({ label: 'Silver on Blue', bg: '#0081ce', fg: '#e1edf5', secondary: true }),
-    gold: Object.freeze({ label: 'Black on Gold', bg: '#cdac38', fg: '#000000', secondary: true }),
-    gray: Object.freeze({ label: 'Red on Gray', bg: '#b9ccd8', fg: '#d6001c', secondary: true }),
-    silver: Object.freeze({ label: 'Blue on Silver', bg: '#e1edf5', fg: '#0081ce', secondary: true }),
-    'gray-on-black': Object.freeze({ label: 'Gray on Black', bg: '#000000', fg: '#b9ccd8', secondary: true }),
+    black: Object.freeze({ label: 'Black on White', backgroundName: 'White', bg: '#ffffff', fg: '#000000', secondary: false }),
+    white: Object.freeze({ label: 'White on Black', backgroundName: 'Black', bg: '#000000', fg: '#ffffff', secondary: false }),
+    'white-on-red': Object.freeze({ label: 'White on Red', backgroundName: 'Red', bg: '#d6001c', fg: '#ffffff', secondary: false }),
+    'gray-on-red': Object.freeze({ label: 'Gray on Red', backgroundName: 'Red', bg: '#d6001c', fg: '#b9ccd8', secondary: true }),
+    blue: Object.freeze({ label: 'Silver on Blue', backgroundName: 'Blue', bg: '#0081ce', fg: '#e1edf5', secondary: true }),
+    gold: Object.freeze({ label: 'Black on Gold', backgroundName: 'Gold', bg: '#cdac38', fg: '#000000', secondary: true }),
+    gray: Object.freeze({ label: 'Red on Gray', backgroundName: 'Gray', bg: '#b9ccd8', fg: '#d6001c', secondary: true }),
+    silver: Object.freeze({ label: 'Blue on Silver', backgroundName: 'Silver', bg: '#e1edf5', fg: '#0081ce', secondary: true }),
+    'gray-on-black': Object.freeze({ label: 'Gray on Black', backgroundName: 'Black', bg: '#000000', fg: '#b9ccd8', secondary: true }),
     lunar: Object.freeze({ label: 'Mission Control', bg: '#05070a', fg: '#f4f7fb', secondary: false })
   });
   const AVAILABLE_COLOR_MODES = Object.keys(COLOR_SCHEMES);
@@ -61,12 +61,10 @@
     return { mode, bg: mode === 'lunar' ? '#03060d' : scheme.bg, fg: scheme.fg };
   }
 
-  // Keep the non-color focus cue visible independently of the exact brand text ink.
-  function getThemeFocusForeground(background) {
-    const channels = background.slice(1).match(/../g).map(value => parseInt(value, 16) / 255);
-    const luminance = channels.map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+  function relativeLuminance(hex) {
+    const channels = hex.slice(1).match(/../g).map(value => parseInt(value, 16) / 255);
+    return channels.map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
       .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
-    return (luminance + 0.05) / 0.05 >= 1.05 / (luminance + 0.05) ? '#000000' : '#ffffff';
   }
 
   function styleColorThemeOption(option, colorMode) {
@@ -74,7 +72,14 @@
     option.dataset.colorTheme = pair.mode;
     option.style.setProperty('--theme-option-background', pair.bg);
     option.style.setProperty('--theme-option-foreground', pair.fg);
-    option.style.setProperty('--theme-option-focus-foreground', getThemeFocusForeground(pair.bg));
+    // Keep the mark exact. Only substitute a neutral label when the pair
+    // cannot carry normal-sized text at 4.5:1.
+    const bg = relativeLuminance(pair.bg) + 0.05;
+    const fg = relativeLuminance(pair.fg) + 0.05;
+    const neutral = bg / 0.05 >= 1.05 / bg ? '#000000' : '#ffffff';
+    const label = Math.max(fg, bg) / Math.min(fg, bg) >= 4.5 ? pair.fg : neutral;
+    option.style.setProperty('--theme-option-label', label);
+    option.style.setProperty('--theme-option-focus-foreground', neutral);
   }
 
   function applyColorScheme(target, colorMode) {

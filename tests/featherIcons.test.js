@@ -22,7 +22,8 @@ test('static action icons use the same exact Feather child geometry and decorati
   const html = fs.readFileSync(path.join(__dirname, '../generator/index.html'), 'utf8');
   const matches = Array.from(html.matchAll(/<svg data-feather="([a-z-]+)"[^>]*>([\s\S]*?)<\/svg>/g));
   // Dialog headers now share a text Close action; navigation/action icons remain pinned.
-  expect(matches).toHaveLength(6);
+  expect(matches).toHaveLength(7);
+  expect(matches.filter(([, name]) => name === 'info')).toHaveLength(1);
   for (const [markup, name, children] of matches) {
     const expected = icons[name].match(/<svg[^>]*>([\s\S]*)<\/svg>/)[1];
     expect(children).toBe(expected);
