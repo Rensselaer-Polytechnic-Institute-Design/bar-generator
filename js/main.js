@@ -117,8 +117,6 @@ let saveMenu;
 let savePngButton;
 let saveSvgButton;
 let saveLoopGifButton;
-let styleSelectLabel;
-let colorModeSelectLabel;
 let reportProblemLabel;
 let reportProblemBtn;
 let bugReportDialog;
@@ -148,16 +146,6 @@ const DEFAULT_SAVE_MENU_COPY = {
     label: 'GIF',
     description: 'Looping animation'
   }
-};
-const DEFAULT_INTERFACE_COPY = {
-  styleLabel: 'BAR STYLE',
-  colorLabel: 'COLOR THEME',
-  reportProblem: 'Report a Problem'
-};
-const MISSION_CONTROL_INTERFACE_COPY = {
-  styleLabel: 'SIGNAL',
-  colorLabel: 'DISPLAY MODE',
-  reportProblem: 'Report Anomaly'
 };
 let lunarCounterRoot = null;
 let lunarCounterToggle = null;
@@ -1583,7 +1571,7 @@ function buildGitHubIssueUrl() {
     '',
     '### Context',
     `- Style: ${payload.styleLabel}`,
-    `- Color theme: ${colorThemeLabel}`,
+    `- Color pair: ${colorThemeLabel}`,
     `- Viewport: ${payload.viewport}`,
     `- URL: ${payload.stateUrl}`,
     `- User agent: ${payload.userAgent}`,
@@ -2260,8 +2248,6 @@ function setup() {
   sidebarScroll = document.getElementById('sidebar-scroll');
   setupHeaderLogoAnimationTrigger();
   mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-  styleSelectLabel = document.getElementById('style-select-label');
-  colorModeSelectLabel = document.getElementById('color-mode-select-label');
   reportProblemBtn = document.getElementById('report-problem-btn');
   reportProblemLabel = document.getElementById('report-problem-label');
   bugReportDialog = document.getElementById('bug-report-dialog');
@@ -2522,13 +2508,8 @@ function setup() {
     }
   });
 
-  // Setup save functionality - use delegation for robustness
-  document.addEventListener('click', function (e) {
-    const btn = e.target.closest('#save-button');
-    if (btn) {
-      toggleSaveMenu(e);
-    }
-  });
+  // All dock actions commit on click, including native keyboard activation.
+  saveButton?.addEventListener('click', toggleSaveMenu);
 
   if (savePngButton) {
     savePngButton.addEventListener('click', handleSavePngClick);
@@ -3057,7 +3038,7 @@ function setup() {
   if (launcherSampling) return;
   mobileStudio = window.MobileStudio.create({
     sidebar: appSidebar, scroller: sidebarScroll, adjust: mobileMenuToggle, styleSelect, colorModeSelect,
-    resize: syncResponsiveWorkspaceSizing, hideExport: hideSaveMenu,
+    resize: syncResponsiveWorkspaceSizing, setExportVisible,
     previewLayout: () => zoomLevel === 1 ? window.viewportZoomUtils.getFitLayout(width, height, previewControlSpace) : null
   });
   mobileStudio.setCompact(isCompactLayoutViewport());
@@ -3497,9 +3478,8 @@ function handleClickOutside(event) {
   if (event.target?.closest?.('dialog[open]')) return;
   // Only apply in compact overlay layout where the sidebar covers the workspace.
   if (!isCompactLayoutViewport()) return;
-  // Don't close if clicking on the toggle button or inside the sidebar
+  // Leave the current panel and focus intact until a dock click commits.
   if (event.target.closest?.('[data-studio-tool]') ||
-    mobileMenuToggle && mobileMenuToggle.contains(event.target) ||
     appSidebar && appSidebar.contains(event.target)) {
     return;
   }
@@ -3514,19 +3494,16 @@ function handleClickOutside(event) {
   }
 }
 
-function setExportExpanded(expanded) {
-  if (!saveButton || saveButton.getAttribute('aria-expanded') === String(expanded)) return;
-  const update = () => saveButton.setAttribute('aria-expanded', String(expanded));
-  if (mobileStudio && isCompactLayoutViewport()) mobileStudio.changeLayout(update);
-  else update();
+function setExportVisible(open) {
+  saveMenu.inert = !open;
+  saveMenu.classList.toggle('hidden', !open);
+  saveButton.setAttribute('aria-expanded', String(open));
 }
 
 function hideSaveMenu() {
-  if (saveMenu) {
-    saveMenu.inert = true;
-    saveMenu.classList.add('hidden');
-  }
-  setExportExpanded(false);
+  if (!saveMenu || saveMenu.classList.contains('hidden')) return;
+  if (mobileStudio && isCompactLayoutViewport()) mobileStudio.toggle('export');
+  else setExportVisible(false);
 }
 
 function setSaveOptionCopy(optionElement, optionCopy) {
@@ -3542,13 +3519,11 @@ function setSaveOptionCopy(optionElement, optionCopy) {
 
 function syncMissionControlInterfaceCopy() {
   const missionControlActive = isMissionControlThemeActive();
-  const interfaceCopy = missionControlActive ? MISSION_CONTROL_INTERFACE_COPY : DEFAULT_INTERFACE_COPY;
+  const reportLabel = missionControlActive ? 'Report Anomaly' : 'Report a Problem';
 
-  if (styleSelectLabel) styleSelectLabel.textContent = interfaceCopy.styleLabel;
-  if (colorModeSelectLabel) colorModeSelectLabel.textContent = interfaceCopy.colorLabel;
-  if (reportProblemLabel) reportProblemLabel.textContent = interfaceCopy.reportProblem;
+  if (reportProblemLabel) reportProblemLabel.textContent = reportLabel;
   if (reportProblemBtn) {
-    reportProblemBtn.setAttribute('aria-label', `${interfaceCopy.reportProblem} on GitHub`);
+    reportProblemBtn.setAttribute('aria-label', `${reportLabel} on GitHub`);
   }
   if (!missionControlActive) closeLunarCounterDetail();
   syncLunarSplashdownCounter();
@@ -3579,18 +3554,8 @@ function toggleSaveMenu(e) {
       hideSaveMenu();
       return;
     }
-    if (isCompactLayoutViewport() && appSidebar.classList.contains('active')) toggleMobileMenu();
-    if (!saveMenu.classList.contains('hidden')) {
-      hideSaveMenu();
-      return;
-    }
-    saveMenu.inert = false;
-    saveMenu.classList.remove('hidden');
-    setExportExpanded(true);
-    if (isCompactLayoutViewport()) {
-      document.getElementById('export-scroll').scrollTop = 0;
-      document.getElementById('studio-export-close').focus({ preventScroll: true });
-    }
+    if (mobileStudio && isCompactLayoutViewport()) mobileStudio.toggle('export');
+    else setExportVisible(saveMenu.classList.contains('hidden'));
   }
 }
 

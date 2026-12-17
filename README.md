@@ -15,8 +15,11 @@ device’s reduced-motion setting. The controls at the bottom right on phones
 let you pause the rows or **Browse by name**. Tap anywhere on a named row
 to open that example.
 
-On a narrow screen, **Styles**, **Color**, **Adjust** and **Export** stay at
-the bottom. At Fit, swipe across the preview to try another bar. In portrait
+On a narrow screen, **Bar style**, **Color pair**, **Adjust** and **Export**
+stay at the bottom. Tap any tool to switch directly to it. Color pair shows
+the current pattern in each ink and background combination. For secondary
+colors, use the information button beside the heading to read the guide.
+Dashed outlines mark unavailable exports. At Fit, swipe across the preview to try another bar. In portrait
 you can also use the arrows or tap the style name to see the list. Tap or
 drag the handle up for more room to edit. Drag the handle down or choose
 **Done** to close the panel. The editor stays in the viewport. Scroll within
@@ -141,7 +144,7 @@ Browser checks cover the 21 selectable styles, SVG downloads, a PNG file signatu
 
 ## Download all
 
-**Download all (ZIP)** packages the available files for the selected composition, background, and size. It includes PNG and SVG, plus JPG with a theme background and GIF when the selected bar and size support it.
+**Download all (ZIP)** packages the available files for the selected composition, background, and size. It includes PNG and SVG, plus JPG when you select the named background color and GIF when the selected bar and size support it.
 
 ## Clipboard copies
 
@@ -236,6 +239,7 @@ RPI_SITE_URL=http://127.0.0.1:8000 node scripts/headerHomeSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/headerLayoutSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/introLifecycleSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/iconsSmoke.js
+RPI_SITE_URL=http://127.0.0.1:8000 node scripts/editorDockSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/exportSnapshotSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/urlStateSmoke.js
 RPI_SITE_URL=http://127.0.0.1:8000 node scripts/colorPickerSmoke.js

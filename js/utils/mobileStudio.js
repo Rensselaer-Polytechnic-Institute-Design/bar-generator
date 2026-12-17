@@ -6,14 +6,19 @@ window.MobileStudio = (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const portrait = matchMedia('(orientation: portrait)');
 
-  function create({ sidebar, scroller, adjust, styleSelect, colorModeSelect, resize, previewLayout, hideExport }) {
+  function create({ sidebar, scroller, adjust, styleSelect, colorModeSelect, resize, previewLayout, setExportVisible }) {
     const tools = { style: byId('studio-style'), color: byId('studio-color'), adjust };
     const choices = byId('studio-choices');
     const title = byId('studio-title');
+    const guidance = byId('secondary-color-help');
+    const colorLabel = byId('color-mode-select-label');
     const grip = byId('studio-grip');
     const done = byId('mobile-controls-close');
     const more = byId('sidebar-more');
-    const save = byId('save-button').parentElement;
+    const exportButton = byId('save-button');
+    const exportDone = byId('studio-export-close');
+    const save = exportButton.parentElement;
+    const panelOrder = [...Object.keys(tools), 'export'];
     const exportMenu = byId('save-menu');
     const exportScroll = byId('export-scroll');
     const updateExportFade = () => {
@@ -30,6 +35,7 @@ window.MobileStudio = (() => {
     const viewer = document.querySelector('.canvas-viewport');
     const name = byId('studio-name');
     const info = byId('bar-information');
+    const footer = byId('sidebar-footer');
     let compact = false;
     let styleRows;
     let active = null;
@@ -88,15 +94,17 @@ window.MobileStudio = (() => {
         if (select === styleSelect) {
           window.SelectorPreviews.decorate(row, select, option, 'studio-');
         } else {
-          window.themeModeUtils.styleColorThemeOption(row, option.value);
-          const swatch = document.createElement('span');
-          swatch.className = 'studio_swatch';
-          row.prepend(swatch);
+          row.id = 'studio-color-' + option.value;
+          window.SelectorPreviews.addColorPreview(row, option.value);
         }
         row.addEventListener('click', () => selectOption(select, option));
         fragment.append(row);
       }
       if (select === styleSelect) styleRows = Array.from(fragment.children);
+      else {
+        choices.dataset.previewStyle = styleSelect.value;
+        window.SelectorPreviews.renderColorSamples(fragment, styleSelect.value);
+      }
       choices.replaceChildren(fragment);
     }
 
@@ -108,7 +116,8 @@ window.MobileStudio = (() => {
       if (name.textContent !== current.textContent) name.textContent = current.textContent;
       const number = n => String(n).padStart(2, '0');
       byId('studio-position').textContent = number(styles.indexOf(current) + 1) + ' / ' + number(styles.length);
-      title.textContent = active === 'style' ? 'Bar style' : active === 'color' ? 'Color theme' : current.textContent;
+      title.textContent = active === 'style' || active === 'color'
+        ? tools[active].textContent.trim() : current.textContent;
       if (active === 'adjust') {
         const fixed = ![...scroller.querySelectorAll('[data-parameter-actions]')].some(group =>
           !group.hidden && group.style.display !== 'none');
@@ -116,7 +125,7 @@ window.MobileStudio = (() => {
         sidebar.toggleAttribute('data-fixed', fixed);
       }
       if (active === 'style' || active === 'color') {
-        if (active === 'color' && Boolean(choices.querySelector('[data-choice="lunar"]')) !== (styleSelect.value === 'lunar')) {
+        if (active === 'color' && choices.dataset.previewStyle !== styleSelect.value) {
           buildChoices(colorModeSelect);
         }
         const select = active === 'style' ? styleSelect : colorModeSelect;
@@ -139,7 +148,8 @@ window.MobileStudio = (() => {
       more.open = false;
       choices.replaceChildren();
       styleRows = null;
-      active = null;
+      active = compact && !exportMenu.classList.contains('hidden') ? 'export' : null;
+      exportMenu.removeAttribute('data-swap');
       cancelAnimationFrame(focusFrame);
       cancelDrag();
       cancelMotion();
@@ -152,9 +162,11 @@ window.MobileStudio = (() => {
       report.classList.toggle('sidebar_more-option', compact);
       if (compact) {
         syncTools(false);
+        title.after(guidance);
         save.before(adjust);
         byId('keyboard-shortcuts-trigger').before(report);
       } else {
+        colorLabel.after(guidance);
         save.after(adjust);
         more.before(report);
       }
@@ -195,18 +207,43 @@ window.MobileStudio = (() => {
       if (!compact) return;
       const previous = active;
       const next = panel === previous ? null : panel || (previous ? null : 'adjust');
-      const offset = sidebar.getBoundingClientRect();
+      const fromExport = previous === 'export';
+      const toExport = next === 'export';
+      const swapping = Boolean(previous && next);
+      const changesSheet = fromExport || toExport;
+      const offset = (fromExport ? exportMenu : sidebar).getBoundingClientRect();
       cancelAnimationFrame(focusFrame);
       const reversing = !previous && animations.has(sidebar);
-      if (!previous || !next) stop(sidebar);
+      if (!swapping || changesSheet) stop(sidebar);
+      stop(exportMenu);
       cancelDrag();
-      hideExport();
       more.open = false;
       active = next;
       const direction = portrait.matches ? 'translateY' : 'translateX';
       const outside = direction + '(102%)';
+
+      if (next && !toExport) {
+        returnFocus = opener || tools[next];
+        if (!previous) setTall(false);
+        sidebar.dataset.panel = next;
+        if (next !== 'adjust') buildChoices(next === 'style' ? styleSelect : colorModeSelect);
+        syncSelection();
+      }
+
+      // Commit the outgoing and incoming surfaces in a single viewport fit.
+      // A switch must never visit the closed state or focus the old trigger.
+      if (!swapping || changesSheet) {
+        changeLayout(() => {
+          sidebar.classList.toggle('active', Boolean(next && !toExport));
+          if (changesSheet) {
+            exportMenu.toggleAttribute('data-swap', swapping);
+            setExportVisible(toExport);
+          }
+        });
+      } else syncTools(true);
+
       if (!next) {
-        changeLayout(() => sidebar.classList.remove('active'));
+        if (fromExport) return; // Escape and Done restore focus, outside taps keep theirs.
         const target = returnFocus?.getClientRects().length ? returnFocus : tools[previous];
         target.focus({ preventScroll: true });
         const rest = sidebar.getBoundingClientRect();
@@ -218,22 +255,31 @@ window.MobileStudio = (() => {
         return;
       }
 
-      returnFocus = opener || tools[next];
-      if (!previous) setTall(false);
-      sidebar.dataset.panel = next;
-      if (next !== 'adjust') buildChoices(next === 'style' ? styleSelect : colorModeSelect);
-      syncSelection();
-      if (!previous) {
-        changeLayout(() => sidebar.classList.add('active'));
+      if (swapping) {
+        const delta = panelOrder.indexOf(next) - panelOrder.indexOf(previous);
+        const fixed = next === 'adjust' && sidebar.hasAttribute('data-fixed');
+        const content = toExport ? exportScroll : fixed ? footer : scroller;
+        // Keep list centering relative to the destination height. Otherwise
+        // the taller Export sheet clamps scrollTop during the return trip.
+        const list = next === 'color' || next === 'style';
+        const bounds = list ? { maxHeight: scroller.clientHeight + 'px' } : {};
+        if (changesSheet && portrait.matches) {
+          const incoming = toExport ? exportMenu : sidebar;
+          const height = incoming.getBoundingClientRect().height;
+          animate(incoming, [{ height: offset.height + 'px' }, { height: height + 'px' }]);
+        }
+        animate(content, [{ ...bounds, opacity: 0.2, transform: 'translateX(' + Math.sign(delta) * 20 + 'px)' },
+          { ...bounds, opacity: 1, transform: 'none' }], 240);
+      } else if (!toExport) {
         const rest = sidebar.getBoundingClientRect();
         const delta = portrait.matches ? offset.top - rest.top : offset.left - rest.left;
         animate(sidebar, [{ transform: reversing ? direction + '(' + delta + 'px)' : outside },
           { transform: 'none' }], 360);
-      } else {
-        syncTools(true);
-        const delta = Object.keys(tools).indexOf(next) - Object.keys(tools).indexOf(previous);
-        animate(scroller, [{ opacity: 0.2, transform: 'translateX(' + Math.sign(delta) * 20 + 'px)' },
-          { opacity: 1, transform: 'none' }], 240);
+      }
+      if (toExport) {
+        exportScroll.scrollTop = 0;
+        exportDone.focus({ preventScroll: true });
+        return;
       }
       scroller.scrollTop = 0;
       if (next !== 'adjust') {
@@ -243,7 +289,9 @@ window.MobileStudio = (() => {
           let first = row;
           while (first.previousElementSibling && row.offsetTop - first.previousElementSibling.offsetTop
             <= (scroller.clientHeight - row.offsetHeight) / 2) first = first.previousElementSibling;
-          scroller.scrollTop = first.offsetTop - 6;
+          // Keep a nearby section heading with its first row.
+          if (first.previousElementSibling?.tagName === 'H3') first = first.previousElementSibling;
+          scroller.scrollTop = first.offsetTop - (first.tagName === 'H3' ? 6 : 24);
         }
       }
       focusFrame = requestAnimationFrame(() => {
@@ -328,16 +376,16 @@ window.MobileStudio = (() => {
     tools.style.addEventListener('click', () => toggle('style'));
     tools.color.addEventListener('click', () => toggle('color'));
     done.addEventListener('click', () => toggle());
-    byId('studio-export-close').addEventListener('click', () => {
-      hideExport();
-      byId('save-button').focus({ preventScroll: true });
+    exportDone.addEventListener('click', () => {
+      toggle('export');
+      exportButton.focus({ preventScroll: true });
     });
     reduced.addEventListener('change', cancelMotion);
     portrait.addEventListener('change', () => {
       cancelDrag();
       cancelMotion();
     });
-    return { toggle, syncTools, setCompact, syncSelection, step, changeLayout };
+    return { toggle, syncTools, setCompact, syncSelection, step };
   }
   return { create };
 })();

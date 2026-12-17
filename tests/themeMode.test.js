@@ -183,7 +183,7 @@ test('brand compositions apply the supplied foreground/background pair without a
   expect(properties['--preview-foreground']).toBe('#000000');
 });
 
-test('exact brand row text and independent focus cues retain documented contrast limits', () => {
+test('pair previews retain exact inks with legible labels and focus cues', () => {
   const { COLOR_SCHEMES } = require('../js/utils/themeMode');
   const luminance = hex => hex.slice(1).match(/../g).map(value => parseInt(value, 16) / 255)
     .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
@@ -196,12 +196,15 @@ test('exact brand row text and independent focus cues retain documented contrast
     const pair = getColorThemePair(mode);
     styleColorThemeOption(option, mode);
     expect(pair.fg).toBe(scheme.fg);
+    if (mode !== 'lunar') expect(scheme.label.endsWith(' on ' + scheme.backgroundName)).toBe(true);
     expect(pair.bg).toBe(mode === 'lunar' ? '#03060d' : scheme.bg);
     expect(option.dataset.colorTheme).toBe(mode);
     expect(properties['--theme-option-background']).toBe(pair.bg);
     expect(properties['--theme-option-foreground']).toBe(pair.fg);
     expect(contrast(pair.fg, pair.bg)).toBeGreaterThanOrEqual(3);
+    expect(contrast(properties['--theme-option-label'], pair.bg)).toBeGreaterThanOrEqual(4.5);
     if (contrast(pair.fg, pair.bg) < 4.5) belowSmallTextThreshold.push(mode);
+    else expect(properties['--theme-option-label']).toBe(pair.fg);
     expect(contrast(properties['--theme-option-focus-foreground'], pair.bg)).toBeGreaterThanOrEqual(4.5);
     expect(Math.max(contrast('#000000', pair.bg), contrast('#ffffff', pair.bg))).toBeGreaterThanOrEqual(4.5);
   }

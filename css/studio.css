@@ -346,6 +346,11 @@
     height: 1.375rem;
     margin: 0;
   }
+  .app-header .header-actions #save-button[aria-disabled="true"] {
+    border: 1px dashed var(--control-border);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+  }
   #save-button svg { order: -1; }
   #save-button.is-icon-only #save-button-label { display: block; }
   .app-header .header-actions :is(.studio_tool, #mobile-menu-toggle, #save-button):active {
@@ -486,6 +491,13 @@
   /* The edge fade hints at more content without painting text over fields. */
   #app-sidebar .sidebar_scroll-cue { height: 1.25rem; font-size: 0; }
   #app-sidebar .sidebar_scroll-cue-icon { display: none; }
+  /* These lists have no footer. Fade the scrollport itself at each edge. */
+  #app-sidebar:is([data-panel="style"], [data-panel="color"]) .sidebar-scroll {
+    scroll-padding-block: 1.5rem;
+    mask-image: linear-gradient(transparent, black min(1.5rem, var(--picker-above, 0px)),
+      black calc(100% - min(1.5rem, var(--picker-below, 0px))), transparent);
+  }
+  #app-sidebar:is([data-panel="style"], [data-panel="color"]) .sidebar_scroll-cue { display: none; }
   #app-sidebar .studio_choice:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
   #app-sidebar[data-panel="adjust"][data-fixed] .sidebar-scroll { display: none; }
   #app-sidebar[data-panel="adjust"][data-fixed] .sidebar-footer {
@@ -506,9 +518,15 @@
   #app-sidebar:is([data-panel="style"], [data-panel="color"]) :is(.sidebar-content > .control-group, .sidebar-footer) {
     display: none !important;
   }
-  #app-sidebar[data-panel="color"] .sidebar-content > #studio-selects { display: block !important; }
-  #studio-selects > :first-child, #studio-selects :is(.select-wrapper, .control-label) { display: none; }
-  #secondary-color-help:not([hidden]) { min-height: var(--studio-touch); font-size: 0.875rem; }
+  #app-sidebar:not([data-panel="color"]) #secondary-color-help,
+  #studio-heading .color_guidance-label > span { display: none; }
+  #studio-heading #secondary-color-help {
+    position: relative;
+    z-index: 1;
+    margin-left: -0.625rem;
+    margin-right: auto;
+  }
+  #studio-heading .color_guidance-label svg { width: 1.0625rem; height: 1.0625rem; }
   #app-sidebar:is([data-panel="style"], [data-panel="color"]) #studio-choices {
     display: flex;
     flex-direction: column;
@@ -539,9 +557,9 @@
   }
   .studio_choice + .studio_choice { margin-top: 0.125rem; }
   .studio_choice[aria-pressed="true"] {
-    background: var(--text-primary);
+    background: var(--menu-option-selected-bg);
     border-color: transparent;
-    color: var(--bg-sidebar);
+    color: var(--menu-option-selected-text);
     border-radius: var(--control-radius);
   }
   .studio_choice[aria-pressed="true"]::after {
@@ -555,17 +573,19 @@
     animation: studioMark 260ms var(--studio-ease);
   }
   #studio-choices .select_style-preview { width: 36%; flex: 0 0 36%; }
-  .studio_swatch {
-    width: 2rem;
-    height: 2rem;
-    border-radius: var(--control-radius);
-    background-color: var(--theme-option-background);
-    border: 1px solid var(--control-border);
-    display: grid;
-    place-items: center;
-    flex: none;
+  .studio_choice[data-color-theme] { justify-content: space-between; }
+  .studio_choice .color_theme-ink { flex-basis: 36%; height: 2rem; }
+  #studio-choices [data-color-theme]:is([aria-pressed="true"], :active, :focus-visible) {
+    background: var(--theme-option-background);
+    color: var(--theme-option-label);
   }
-  .studio_swatch::before { content: ''; background: var(--theme-option-foreground); width: 1rem; height: 1rem; border-radius: var(--control-radius); }
+  @media (hover: hover) {
+    .studio_choice:hover .color_theme-ink { background: transparent; box-shadow: none; }
+    #studio-choices [data-color-theme]:hover {
+      background: var(--theme-option-background);
+      color: var(--theme-option-label);
+    }
+  }
   #app-sidebar .sidebar-footer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--studio-touch);
@@ -680,6 +700,9 @@
         }
       }
     }
+    /* Moving between dock panels uses the same sideways content motion.
+       Reserve the vertical entrance and exit for the first and last tap. */
+    #save-menu.export_menu[data-swap] { animation: none; transition: none; }
     /* Avoid grey-on-grey text partway through an inversion. */
     .app-header #studio-dock :is(.studio_tool, #mobile-menu-toggle, #save-button),
     #studio-choices .studio_choice { transition-property: scale; }
@@ -807,7 +830,7 @@
   .export_menu .export_actions .save-option:disabled {
     row-gap: 0.125rem;
     padding-block: 0.25rem;
-    border-style: solid;
+    border-style: dashed;
     background: transparent;
   }
   .export_menu .export_actions .option-desc { line-height: 1.33; }

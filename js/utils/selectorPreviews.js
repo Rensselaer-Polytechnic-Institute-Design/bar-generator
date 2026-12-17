@@ -26,15 +26,35 @@
     return markup.replace(/id="([^"]+)"/g, (_, id) => 'id="' + prefix + id + '"')
       .replace(/url\(#([^)]+)\)/g, (_, id) => 'url(#' + prefix + id + ')');
   }
-  function renderColorThemeBar(row) {
-    const preview = row.querySelector('[data-color-theme-preview]');
-    if (!preview || !scope.RPI_LOGO_GEOMETRY || !scope.buildCurrentBarPatternSVGFragment) return;
+  function addColorPreview(row, mode) {
+    scope.themeModeUtils.styleColorThemeOption(row, mode);
+    const ink = document.createElement('span');
+    ink.className = 'color_theme-ink';
+    ink.dataset.colorThemePreview = '';
+    ink.setAttribute('aria-hidden', 'true');
+    row.appendChild(ink);
+  }
+  function renderColorSamples(container, style) {
+    if (!scope.RPI_LOGO_GEOMETRY || !scope.buildCurrentBarPatternSVGFragment) return;
+    // Capture one frame per picker opening. All pairs inherit their own ink
+    // from the row and share the same geometry, even for animated patterns.
     const { width, barHeight } = scope.RPI_LOGO_GEOMETRY;
-    const markup = scope.buildCurrentBarPatternSVGFragment({
-      barY: 0, exactBarWidth: width, barHeight, colorMode: row.dataset.colorTheme
-    });
-    const isolated = isolateFragment(markup, row.id + '-');
-    preview.innerHTML = '<svg viewBox="0 0 ' + width + ' ' + barHeight + '" focusable="false">' + isolated + '</svg>';
+    const start = '<svg viewBox="0 0 ' + width + ' ' + barHeight + '" focusable="false">';
+    const sources = new Map();
+    for (const row of container.querySelectorAll('[data-color-theme]:not(.is-hidden)')) {
+      const preview = row.querySelector('[data-color-theme-preview]');
+      const colorMode = row.dataset.colorTheme;
+      // The official Artemis II paths differ for light and dark applications.
+      const light = style === 'lunar' && scope.shouldUseWhiteLunarBarSource(colorMode);
+      if (sources.has(light)) {
+        preview.innerHTML = start + '<use href="#' + sources.get(light) + '"/></svg>';
+        continue;
+      }
+      const markup = scope.buildCurrentBarPatternSVGFragment({ barY: 0, exactBarWidth: width, barHeight, colorMode });
+      const id = row.id + '-sample';
+      preview.innerHTML = start + '<g id="' + id + '">' + isolateFragment(markup, row.id + '-') + '</g></svg>';
+      sources.set(light, id);
+    }
   }
   function decorate(row, select, option, prefix = 'sample-') {
     const isStyle = select.id === 'style-select';
@@ -58,5 +78,5 @@
     row.classList.add('select_visual-option');
     row.appendChild(visual);
   }
-  scope.SelectorPreviews = { decorate, renderColorThemeBar };
+  scope.SelectorPreviews = { decorate, addColorPreview, renderColorSamples };
 })(window);

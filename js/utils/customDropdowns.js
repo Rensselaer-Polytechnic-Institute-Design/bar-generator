@@ -94,7 +94,7 @@ function setupCustomDropdowns() {
     }
     function fitMenu() {
       const gap = 8;
-      const edgeClearance = 12;
+      const edgeClearance = isColorTheme ? 6 : 12;
       const menuChrome = optionsList.offsetHeight - optionsViewport.offsetHeight;
       // The trigger scales under the finger. Its wrapper retains the final edges.
       const bounds = (optionsList.popover ? wrapper : trigger).getBoundingClientRect();
@@ -133,7 +133,7 @@ function setupCustomDropdowns() {
       const offset = `calc(100% + ${gap}px)`;
       optionsList.style.top = flip ? 'auto' : offset;
       optionsList.style.bottom = flip ? offset : 'auto';
-      const preferred = select.id === 'style-select' ? 560 : 256;
+      const preferred = isColorTheme || select.id === 'style-select' ? 560 : 256;
       optionsList.style.setProperty('--dropdown-menu-max-height', `${Math.max(0, Math.min(preferred, flip ? above : below))}px`);
       updateScrollFades();
     }
@@ -149,15 +149,7 @@ function setupCustomDropdowns() {
       if (isColorTheme) {
         customOption.classList.add('color_theme-option');
         addColorLabel(customOption);
-        window.themeModeUtils.styleColorThemeOption(customOption, option.value);
-        const inkMark = document.createElement('span');
-        inkMark.className = 'color_theme-ink';
-        inkMark.dataset.colorThemePreview = '';
-        inkMark.setAttribute('aria-hidden', 'true');
-        customOption.appendChild(inkMark);
-        customOption.addEventListener('pointerenter', event => {
-          if (event.pointerType !== 'touch') window.SelectorPreviews?.renderColorThemeBar?.(customOption);
-        });
+        window.SelectorPreviews.addColorPreview(customOption, option.value);
       }
       if (option.hasAttribute('data-coming-soon')) {
         // Native touch pickers cannot expose hover hints: include availability
@@ -236,7 +228,6 @@ function setupCustomDropdowns() {
       activeOption?.classList.remove('is-active');
       activeOption = option;
       activeOption.classList.add('is-active');
-      if (isColorTheme) window.SelectorPreviews?.renderColorThemeBar?.(activeOption);
       trigger.setAttribute('aria-activedescendant', option.id);
       option.scrollIntoView({ block: 'nearest' });
     }
@@ -250,6 +241,9 @@ function setupCustomDropdowns() {
       optionsList.inert = !open;
       if (open) {
         preparePreviews();
+        if (isColorTheme) {
+          window.SelectorPreviews.renderColorSamples(optionsViewport, document.getElementById('style-select').value);
+        }
         if (sidebarScroll && compact?.matches && optionsList.showPopover) {
           optionsList.popover = 'manual';
           optionsList.style.bottom = 'auto';

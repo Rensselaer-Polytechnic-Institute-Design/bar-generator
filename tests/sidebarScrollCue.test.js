@@ -55,6 +55,7 @@ test('cue initializes with the footer outside the scroller and follows disclosur
   const content = { getBoundingClientRect: () => ({ bottom: 856 - scrollTop }) };
   const footer = { getBoundingClientRect: () => ({ top: boundary }) };
   const scroller = {
+    style: { setProperty: jest.fn() },
     scrollHeight: 800,
     get clientHeight() { return boundary - 56; },
     get scrollTop() { return scrollTop; },
@@ -64,12 +65,14 @@ test('cue initializes with the footer outside the scroller and follows disclosur
     addEventListener: (event, callback) => { handlers[event] = callback; }
   };
   const sidebar = {
+    dataset: {},
     querySelector: selector => selector === '.sidebar-footer' ? footer : cue,
     appendChild: element => { cue = element; },
     getBoundingClientRect: () => ({ top: 56 }),
     addEventListener: (event, callback) => { handlers[event] = callback; }
   };
   const documentRef = {
+    querySelectorAll: () => [],
     getElementById: id => id === 'app-sidebar' ? sidebar : scroller,
     createElement: () => ({ dataset: {}, style: { setProperty: jest.fn() }, setAttribute: jest.fn() })
   };
@@ -101,4 +104,15 @@ test('cue initializes with the footer outside the scroller and follows disclosur
   boundary = 456; scrollTop = 0;
   resize(); flush();
   expect(cue.hidden).toBe(false);
+  // Picker lists have no footer. Their own two edges track remaining rows.
+  sidebar.dataset.panel = 'color';
+  scrollTop = 35;
+  handlers.scroll(); flush();
+  expect(cue.hidden).toBe(true);
+  expect(scroller.style.setProperty).toHaveBeenCalledWith('--picker-above', '35px');
+  expect(scroller.style.setProperty).toHaveBeenCalledWith('--picker-below', '365px');
+  sidebar.dataset.panel = 'style';
+  scrollTop = 400;
+  handlers.scroll(); flush();
+  expect(scroller.style.setProperty).toHaveBeenCalledWith('--picker-below', '0px');
 });

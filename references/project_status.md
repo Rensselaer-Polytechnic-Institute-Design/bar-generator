@@ -1,3 +1,25 @@
+## December 17 editor panels and color pairs
+
+The four compact tools switch directly on activation. A press on Export
+keeps the current panel in place until the click commits. A switch changes
+the panel, focus and preview fit together. Direction follows the dock order
+and reduced motion skips the transition. Export and Done stay outside the
+scroll area. Unavailable exports keep their explanations and dashed edges.
+
+Both layouts use Bar style and Color pair, including on the Artemis II
+route. Opening Color pair takes a single sample of the current design and
+shares its paths across the available pairs, preserving both Artemis II
+source variants. The artwork retains the exact ink. Four backgrounds need
+neutral label text for normal-size contrast. Export names the background
+color directly. The secondary color guide sits beside the heading, with an
+information button on compact screens. Information dialogs keep the title
+and Close action visible when reading longer text.
+
+The early dismissal was observed in Chromium and WebKit. Both completed
+the original synthetic taps, so the missed click on the reported device
+remains a physical-device retest. No change to export eligibility, saved
+values, generated artwork, geometry or available styles.
+
 ## December 16 shared editor controls and About scrolling
 
 Compact panels have straight edges. The zoom menu, switches, sliders and
