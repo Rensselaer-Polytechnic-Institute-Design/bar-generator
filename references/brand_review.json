@@ -77,8 +77,8 @@
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-interface-change",
   "approvalRationale": "Interface and interaction refinements within existing controls and permissions. No new institutional mark or use requested.",
-  "approvalEvidence": "No institutional approval claimed. Owner acceptance of this follow-up is pending.",
-  "publicationScope": "Local review on fix/editor-dock. The review frames and browser screenshots are local test materials.",
+  "approvalEvidence": "The owner accepted the previewed UI at 99d2a390 and requested publication on December 17. No formal institutional approval claimed.",
+  "publicationScope": "Publish the editor update to Rensselaer-Polytechnic-Institute-Design/bar-generator and the existing GitHub Pages site. Preview frames and screenshots remain local.",
   "checks": [
     {
       "name": "brand-policy",
@@ -112,8 +112,8 @@
     },
     {
       "name": "user-acceptance",
-      "result": "pending",
-      "evidence": "The new interaction and presentation changes on fix/editor-dock are available for local owner review. Acceptance remains pending."
+      "result": "passed",
+      "evidence": "After reviewing picker, Export and guidance refinements, the owner accepted the 99d2a390 handoff and requested release. The owner did not specify a test device. The release record alone changed afterwards."
     }
   ]
 }
