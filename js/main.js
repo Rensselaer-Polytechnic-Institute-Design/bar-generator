@@ -1886,7 +1886,7 @@ function scheduleResponsiveCanvasResize(delay = RESPONSIVE_CANVAS_RESIZE_SETTLE_
 
 function syncResponsiveWorkspaceSizing() {
   responsiveWorkspaceSyncFrame = 0;
-  // Only reserve space below the artwork. Compact zoom lives in the header.
+  // Only reserve space below the artwork. Zoom lives in the header on every layout.
   const controls = document.getElementById('zoom-controls');
   const switcher = document.getElementById('studio-switcher');
   if (controls && switcher) {
