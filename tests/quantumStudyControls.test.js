@@ -72,13 +72,13 @@ test.each(['well-modes','rabi'])('%s reset restores authored model, randomize ch
   input.value=editor.parseValue('42.5');editor.editorInput=null;editor.commit();
   expect(h.controls.values()[`${prefix}Phase`]).toBeCloseTo(.425,12);
 });
-test('working studies are routable and enabled only in Under Construction, not promoted Home catalog', () => {
-  const construction=html.match(/<optgroup label="Under Construction">([\s\S]*?)<\/optgroup>/)[1];
+test('unpublished studies keep their compatibility pages but cannot be selected', () => {
+  expect(html).not.toContain('label="Under Construction"');
   const routes=require('../js/utils/generatorRoutes');
   const catalog=fs.readFileSync(require.resolve('../js/utils/marqueeCatalog'),'utf8');
   for(const style of ['well-modes','rabi']) {
-    expect(construction).toContain(`<option value="${style}">`);
-    expect(routes.normalizeStyleValue(style)).toBe(style);
+    expect(html).not.toContain('<option value="' + style + '">');
+    expect(routes.normalizeStyleValue(style)).toBe('solid');
     expect(fs.existsSync(require('node:path').join(__dirname,`../generator/${style}/index.html`))).toBe(true);
     expect(catalog).not.toContain(`'${style}'`);
   }

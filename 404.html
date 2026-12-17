@@ -228,7 +228,7 @@
         return;
       }
 
-      script.src = `${basePath}js/utils/pagesFallback.js?v=20261216-style-availability`;
+      script.src = `${basePath}js/utils/pagesFallback.js?v=20261217-sheet-motion`;
       script.onload = function onFallbackScriptLoad() {
         const redirectUrl = window.PagesFallback && typeof window.PagesFallback.getPagesFallbackRedirectUrl === 'function'
           ? window.PagesFallback.getPagesFallbackRedirectUrl(window.location.pathname, window.location.search, {
@@ -244,7 +244,11 @@
         statusLink.textContent = 'Return home';
       };
 
-      document.head.appendChild(script);
+      const routes = document.createElement('script');
+      routes.src = basePath + 'js/utils/generatorRoutes.js?v=20261217-sheet-motion';
+      routes.onload = () => document.head.appendChild(script);
+      routes.onerror = script.onerror;
+      document.head.appendChild(routes);
     })();
   </script>
 </body>

@@ -1,5 +1,7 @@
 /* Stable, versioned client-only snapshots. UMD matches the generator's unbundled scripts. */
 (function (scope) {
+  const routes = typeof require === 'function' && typeof module !== 'undefined' && module.exports
+    ? require('./generatorRoutes') : scope.GeneratorRoutes;
   const VERSION = 1;
   const MAX_FRAGMENT_LENGTH = 24000;
   const MAX_NAME_LENGTH = 80;
@@ -40,7 +42,8 @@
       : { ...value.controls };
     // Hidden and retired bars recover narrowly to Solid. Unknown styles
     // still fail native-option validation instead of silently losing state.
-    if (['lines', 'point-connect', 'gradient', 'music', 'staff'].includes(sourceControls['style-select'])
+    const requested = sourceControls['style-select'];
+    if ((routes?.UNAVAILABLE_STYLE_VALUES.has(requested) || ['lines', 'point-connect', 'gradient', 'staff'].includes(requested))
       && manifest['style-select']?.options?.includes('solid')) {
       sourceControls['style-select'] = 'solid';
     }
@@ -237,7 +240,7 @@
   function designCode(snapshot) {
     const values = snapshot.controls;
     const index = designs.findIndex(([style]) => style === values['style-select']);
-    if (index < 0) throw new Error('This style cannot be shared.');
+    if (index < 0 || !routes?.ROUTABLE_STYLE_VALUES.has(values['style-select'])) throw new Error('This style cannot be shared.');
     const defaults = designs[index][1];
     const { seed, phase, time } = normalizeRuntime(snapshot.runtime);
     const data = [values['color-mode-select'] === 'black' ? null : values['color-mode-select'],

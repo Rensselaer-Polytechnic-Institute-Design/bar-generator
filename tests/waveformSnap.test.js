@@ -48,7 +48,9 @@ test('Snap to Waveform is an authored, labelled, off-by-default Waveform paramet
   expect(group).toMatch(/id="waveform-type-slider"[^>]*step="0\.01" data-fine-step="0\.01"/);
   expect(html.indexOf('js/utils/waveformShapes.js')).toBeLessThan(html.indexOf('js/utils/generatorInitialState.js'));
   expect(read('js/generatorBootstrap.js')).toContain("'waveformShapes'");
-  for (const name of ['js/utils/generatorRoutes.js', 'js/utils/pagesFallback.js']) expect(read(name)).toContain("'waveformSnap'");
+  for (const routes of [require('../js/utils/generatorRoutes'), require('../js/utils/pagesFallback')]) {
+    expect(routes.hasGeneratorQueryState('?waveformSnap=1')).toBe(true);
+  }
 });
 
 test('share links keep the fine Type step so blended and pure links both restore', () => {

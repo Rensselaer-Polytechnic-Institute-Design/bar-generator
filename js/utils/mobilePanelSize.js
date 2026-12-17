@@ -8,8 +8,8 @@ const MobilePanelSize = (() => {
     // Reserve a band proportional to the other axis. Tall tablets need more
     // preview width than a phone on its side, even at the same screen width.
     const preview = vertical
-      ? Math.min(room * 0.4, Math.max(9 * rem, width * 0.44))
-      : Math.min(width * 0.49, Math.max(16 * rem, width * 0.38, room * 0.8));
+      ? Math.min(room * 0.36, Math.max(8 * rem, width * 0.38))
+      : Math.min(width * 0.48, Math.max(15 * rem, width * 0.34, room * 0.75));
     const min = Math.round(vertical ? Math.min(15 * rem, room * 0.55) : Math.min(18 * rem, width * 0.45));
     const max = Math.round((vertical ? room : width) - preview);
     const standard = vertical ? Math.max(room * 0.59, room - 19 * rem) : Math.min(25 * rem, width * 0.55);
@@ -26,7 +26,18 @@ const MobilePanelSize = (() => {
     return Math.abs(size - nearest) <= radius ? nearest : clamp(size, min, max);
   }
 
-  function create({ grips, viewer, dock, portrait, reduced, resize, stopMotion }) {
+  // Velocity is in CSS pixels/ms. Keep precise placement after a pause and
+  // bound the travel of a flick so a short correction cannot throw a panel away.
+  function release(size, speed, bounds) {
+    const { min } = bounds;
+    const travel = Math.min(min * 0.55, 112);
+    const coast = Math.sign(speed) * Math.min(travel, Math.max(0, Math.abs(speed) - 0.18) * 88);
+    const projected = size + coast;
+    if (size < min * 0.6 || (size < min && projected < min * 0.6)) return 0;
+    return snap(projected, bounds);
+  }
+
+  function create({ grips, viewer, dock, portrait, reduced, resize, stopMotion, dismiss, trackZoom }) {
     const root = document.documentElement;
     const layout = viewer.closest('.app-layout');
     const canvas = viewer.querySelector('#p5-container');
@@ -35,15 +46,23 @@ const MobilePanelSize = (() => {
     const sizes = { height: {}, width: {} };
     let enabled = false;
     let bounds, axis, current, pointer, frame, preview;
+    let referenceScale, switcherHeight;
+    const switcher = document.getElementById('studio-switcher');
 
     function apply(size) {
       current = size;
-      root.style.setProperty('--studio-panel-size', size + 'px');
+      // Below minimum, slide the intact panel behind the dock instead of
+      // squeezing its header and controls. Return space for the style ticker.
+      const pull = Math.max(0, bounds.min - size);
+      const reclaim = pull * Math.max(0, 1 - switcherHeight / Math.max(1, bounds.min));
+      root.style.setProperty('--studio-panel-size', Math.max(bounds.min, size) + 'px');
+      root.style.setProperty('--studio-pull', pull + 'px');
+      root.style.setProperty('--studio-reclaim', reclaim + 'px');
       if (!preview) return;
-      const delta = preview.start - size;
+      const delta = preview.start - Math.max(bounds.min, size) + reclaim;
       const next = fit(preview.width + (axis === 'width' ? delta : 0),
         preview.height + (axis === 'height' ? delta : 0));
-      canvas.style.setProperty('--drag-scale', next.scale / preview.scale);
+      canvas.style.setProperty('--drag-scale', trackZoom(next.scale / referenceScale));
     }
 
     // Let the live canvas draw at its original resolution until the gesture
@@ -54,7 +73,7 @@ const MobilePanelSize = (() => {
       stopMotion();
       const width = viewer.clientWidth;
       const height = viewer.clientHeight;
-      preview = { width, height, start: current, scale: fit(width, height).scale };
+      preview = { width, height, start: current };
       canvas.style.setProperty('--drag-width', width + 'px');
       canvas.style.setProperty('--drag-height', height + 'px');
       viewer.setAttribute('data-resizing', '');
@@ -67,14 +86,20 @@ const MobilePanelSize = (() => {
       preview = null;
       viewer.removeAttribute('data-resizing');
       for (const key of ['width', 'height', 'scale']) canvas.style.removeProperty('--drag-' + key);
+      if (current === 0) {
+        dismiss();
+        apply(clamp(sizes[axis].size ?? bounds.standard, bounds.min, bounds.max));
+      }
       resize();
     }
 
     function sync() {
       if (!enabled) return;
       axis = portrait.matches ? 'height' : 'width';
-      bounds = limits(portrait.matches, layout.clientWidth, Math.max(0, layout.clientHeight - dock.offsetHeight),
-        parseFloat(getComputedStyle(root).fontSize));
+      const room = Math.max(1, layout.clientHeight - dock.offsetHeight);
+      switcherHeight = portrait.matches ? Math.round(parseFloat(getComputedStyle(switcher).height) || 0) : 0;
+      referenceScale = window.viewportZoomUtils.getFitLayout(layout.clientWidth, room, switcherHeight).scale;
+      bounds = limits(portrait.matches, layout.clientWidth, room, parseFloat(getComputedStyle(root).fontSize));
       const preferred = sizes[axis].size ?? bounds.standard;
       apply(clamp(preferred, bounds.min, bounds.max));
       finish();
@@ -85,17 +110,19 @@ const MobilePanelSize = (() => {
       for (const grip of grips) {
         grip.setAttribute('aria-label', current === bounds.max ? 'Restore panel size' : 'Expand panel');
         grip.setAttribute('aria-description', 'Panel ' + axis + ' is ' + current +
-          ' pixels. Drag or use the arrow keys to resize. Home minimizes. End maximizes.');
+          ' pixels. Drag or use the arrow keys to resize. Drag ' + (axis === 'height' ? 'down' : 'right') +
+          ' to close. Home minimizes. End maximizes.');
       }
     }
 
-    function settle(target) {
+    function settle(target, speed = 0) {
       const from = current;
       const preference = sizes[axis];
       if (target === bounds.max && (preference.size ?? bounds.standard) < bounds.max) {
         preference.restore = preference.size;
       }
-      preference.size = target === bounds.standard ? undefined : target;
+      // Dismissing a tool never replaces the last useful size.
+      if (target) preference.size = target === bounds.standard ? undefined : target;
       if (reduced.matches || target === from) {
         apply(target);
         if (preview) finish();
@@ -105,11 +132,16 @@ const MobilePanelSize = (() => {
       }
       begin();
       const start = performance.now();
-      const duration = Math.abs(target - from) <= 18 ? 180 : 320;
+      const distance = target - from;
+      const duration = clamp(175 + Math.abs(distance) * 0.65, 180, 340);
+      // Cubic Hermite easing carries the release velocity into a zero-speed
+      // landing. The slope cap prevents overshoot or a reversal at a magnet.
+      const slope = Math.abs(speed) > 0.18 ? clamp(speed * duration / distance, 0, 3) : 3;
       function move(now) {
         const t = clamp((now - start) / duration, 0, 1);
-        apply(Math.round(target + (from - target) * (1 - t) ** 4));
-        if (t < 1 && current !== target) frame = requestAnimationFrame(move);
+        const progress = t * t * (3 - 2 * t) + slope * t * (1 - t) ** 2;
+        apply(t === 1 ? target : from + distance * progress);
+        if (t < 1) frame = requestAnimationFrame(move);
         else {
           finish();
           updateLabels();
@@ -125,7 +157,8 @@ const MobilePanelSize = (() => {
         if (!enabled || !event.isPrimary || event.button !== 0 || pointer) return;
         moved = false;
         if (preview) finish();
-        pointer = { id: event.pointerId, origin: coordinate(event), size: current };
+        pointer = { id: event.pointerId, origin: coordinate(event), size: current,
+          time: event.timeStamp, last: coordinate(event), speed: 0 };
         grip.focus({ preventScroll: true });
         grip.setPointerCapture(event.pointerId);
       });
@@ -135,17 +168,25 @@ const MobilePanelSize = (() => {
         if (!moved && Math.abs(delta) < 4) return;
         moved = true;
         begin();
-        const size = clamp(Math.round(pointer.size + delta), bounds.min, bounds.max);
+        const dt = event.timeStamp - pointer.time;
+        if (dt > 0) {
+          const velocity = clamp((pointer.last - coordinate(event)) / dt, -2, 2);
+          pointer.speed += (velocity - pointer.speed) * (1 - Math.exp(-dt / 36));
+          pointer.time = event.timeStamp;
+          pointer.last = coordinate(event);
+        }
+        const size = clamp(pointer.size + delta, 0, bounds.max);
         frame = requestAnimationFrame(() => apply(size));
       });
       grip.addEventListener('pointerup', event => {
         if (event.pointerId !== pointer?.id) return;
-        const { size, origin } = pointer;
+        const { size, origin, speed, time } = pointer;
         pointer = null;
         if (!moved) return;
         cancelAnimationFrame(frame);
-        apply(clamp(Math.round(size + origin - coordinate(event)), bounds.min, bounds.max));
-        settle(snap(current, bounds));
+        apply(clamp(size + origin - coordinate(event), 0, bounds.max));
+        const velocity = reduced.matches ? 0 : speed * Math.exp(-Math.max(0, event.timeStamp - time) / 40);
+        settle(Math.round(release(current, velocity, bounds)), velocity);
       });
       const cancel = event => {
         if (event.pointerId === pointer?.id) sync();
@@ -192,12 +233,12 @@ const MobilePanelSize = (() => {
       } else {
         observer.disconnect();
         finish();
-        root.style.removeProperty('--studio-panel-size');
+        for (const key of ['panel-size', 'pull', 'reclaim']) root.style.removeProperty('--studio-' + key);
       }
     }
-    return { setCompact, sync };
+    return { setCompact, sync, get referenceScale() { return referenceScale; } };
   }
 
-  return { create, limits, snap };
+  return { create, limits, snap, release };
 })();
 if (typeof module !== 'undefined') module.exports = MobilePanelSize;

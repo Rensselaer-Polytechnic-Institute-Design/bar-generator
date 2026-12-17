@@ -46,12 +46,15 @@ async function main() {
     async function svg(resizeKey) {
       await page.locator('#save-button').tap();
       if (resizeKey) {
-        const zoom = (await state()).level;
+        const ratio = await page.evaluate(() => inspectionScale);
         const menu = page.locator('#save-menu');
         const before = await menu.evaluate(el => el.offsetHeight);
         await page.locator('#studio-export-grip').press(resizeKey);
         assert.notEqual(await menu.evaluate(el => el.offsetHeight), before);
-        assert.equal((await state()).level, zoom, 'panel resizing preserves the selected zoom');
+        const fit = await page.evaluate(() => fitZoom);
+        const expected = Math.max(0.25, Math.min(4, ratio * fit));
+        assert.equal((await state()).level, expected);
+        assert.equal(await page.locator('#zoom-percent').innerText(), Math.round(expected * 100) + '%');
       }
       const promise = page.waitForEvent('download');
       await page.locator('#save-svg').tap();
@@ -118,6 +121,8 @@ async function main() {
     await pinch(150, 5);
     assert.equal((await state()).level, 0.25);
     assert.deepEqual(await svg('Home'), exportBefore, 'sub-fit zoom must preserve exported artwork');
+
+    assert.equal((await state()).level, 0.25, 'closing restores the requested lower limit');
 
     // Add/remove a finger without a jump, then continue one-finger panning.
     await page.evaluate(() => setZoomLevel(2, { resetPan: true, immediate: true }));

@@ -68,6 +68,16 @@ const site = 'https://generator.example';
     await page.waitForFunction(() => !location.search);
     assert.equal(new URL(frame.url()).pathname, '/');
 
+    // The parent query uses the same frozen IDs as standalone share links.
+    for (const index of [11, 17, 18, 21, 22]) {
+      const old = new URL(parent);
+      old.searchParams.set('b', '2.' + Buffer.from([index, 0, 0]).toString('base64url'));
+      await page.goto(old.href);
+      await page.frames()[1].waitForFunction(() => window.barShareController);
+      assert.equal(await editor.locator('#style-select').inputValue(), 'solid');
+      await page.waitForFunction(() => location.search === '?b=2.AAAA');
+    }
+
     // An old block never acknowledges the protocol. Even if an untrusted parent
     // sends a ready message, the production editor must keep its design private.
     for (const [origin, ready] of [['https://brand.rpi.edu', false], ['http://127.0.0.1:8888', true]]) {
@@ -86,7 +96,7 @@ const site = 'https://generator.example';
       assert.equal(await unpaired.locator('#design-actions').isVisible(), false);
       assert.equal(await page.evaluate(() => Boolean(window.leak)), false);
     }
-    console.log('Branded copy, reload, all routed style codes, launcher reset and unpaired hosts passed.');
+    console.log('Branded copy, reload, all routed codes, unpublished link recovery, launcher reset and unpaired hosts passed.');
   } finally {
     await browser.close();
   }

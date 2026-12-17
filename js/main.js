@@ -468,6 +468,10 @@ const MOTION_ENABLED_BY_STYLE = {
 const DEFAULT_ZOOM_LEVEL = 1;
 const HEADER_ACTION_COLLAPSE_BUFFER = 16;
 
+// The full workspace with tools closed defines 100%. Fit follows the
+// remaining space. A manual zoom inspects a multiple of that fit.
+let fitZoom = 1;
+let inspectionScale = 1;
 let zoomLevel = DEFAULT_ZOOM_LEVEL;
 let zoomTargetLevel = DEFAULT_ZOOM_LEVEL;
 let zoomAnimationFrame = 0;
@@ -519,11 +523,14 @@ const MISSION_CONTROL_GRID_MIN_ROWS = 10;
 const MISSION_CONTROL_GRID_MAX_ROWS = 30;
 
 function getPreviewFitLayout() {
-  return window.viewportZoomUtils.getFitLayout(width, height, previewControlSpace);
+  const layout = window.viewportZoomUtils.getFitLayout(width, height, previewControlSpace);
+  if (mobileStudio?.referenceScale) layout.scale = mobileStudio.referenceScale;
+  return layout;
 }
 
 function getResponsiveLogoScale(viewportWidth = width, viewportHeight = height) {
-  return window.viewportZoomUtils.getFitLayout(viewportWidth, viewportHeight, previewControlSpace).scale;
+  return mobileStudio?.referenceScale ||
+    window.viewportZoomUtils.getFitLayout(viewportWidth, viewportHeight, previewControlSpace).scale;
 }
 
 function getRenderedResponsiveLogoScale() {
@@ -1898,15 +1905,21 @@ function syncResponsiveWorkspaceSizing() {
     const nextWidth = Math.round(container.offsetWidth);
     const nextHeight = Math.round(container.offsetHeight);
 
-    if (
-      nextWidth > 0 &&
-      nextHeight > 0 &&
-      (lastCanvasSize.width !== nextWidth || lastCanvasSize.height !== nextHeight)
-    ) {
+    if (!canvasViewport?.hasAttribute('data-resizing') && nextWidth > 0 && nextHeight > 0) {
+      const reference = mobileStudio?.referenceScale;
+      const ratio = reference ? window.viewportZoomUtils.getFitLayout(nextWidth, nextHeight, 0).scale / reference : 1;
+      const nextFit = Math.min(1, window.viewportZoomUtils.clampZoom(ratio));
+      if (nextFit !== fitZoom) {
+        const next = zoomForFit(nextFit);
+        fitZoom = nextFit;
+        setZoomLevel(next, { immediate: true, resizing: true, resetPan: next <= fitZoom });
+      }
+      // Restore the readout after a cancelled drag, even at the original size.
+      updateZoomControls();
+      if (lastCanvasSize.width === nextWidth && lastCanvasSize.height === nextHeight) return;
       resizeCanvas(nextWidth, nextHeight);
       lastCanvasSize = { width: nextWidth, height: nextHeight };
       clampPanOffset();
-      updateZoomControls();
       if (!isCompactTouchLayoutViewport()) startResponsiveLayoutAnimation(320);
       requestAnimationFrame(() => {
         clampPanOffset();
@@ -2127,7 +2140,7 @@ function setup() {
   zoomResetBtn = document.getElementById('zoom-reset-btn');
   zoomLevelDisplay = document.getElementById('zoom-level');
 
-  // Zoom is an inspection scale relative to the fitted viewport, not export size.
+  // Preview magnification is independent of export dimensions.
   if (zoomInBtn) zoomInBtn.addEventListener('click', () => stepPreviewZoom(1));
   if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => stepPreviewZoom(-1));
   const zoomMenu = document.getElementById('zoom-controls');
@@ -2158,7 +2171,8 @@ function setup() {
   if (zoomLevelDisplay) {
     const applyInput = () => {
       const raw = zoomLevelDisplay.value.trim();
-      const percent = /^fit$/i.test(raw) ? 100 : Number(raw.replace('%', ''));
+      if (/^fit$/i.test(raw)) return fitPreview();
+      const percent = Number(raw.replace('%', ''));
       const message = window.InputLimitFeedback.rangeMessage(percent, 25, 400);
       if (message) window.InputLimitFeedback.signal(zoomLevelDisplay, message);
       if (Number.isFinite(percent) && percent > 0) setZoomLevel(percent / 100);
@@ -3036,7 +3050,14 @@ function setup() {
   mobileStudio = window.MobileStudio.create({
     sidebar: appSidebar, scroller: sidebarScroll, adjust: mobileMenuToggle, styleSelect, colorModeSelect,
     resize: syncResponsiveWorkspaceSizing, setExportVisible,
-    previewLayout: () => zoomLevel === 1 ? window.viewportZoomUtils.getFitLayout(width, height, previewControlSpace) : null
+    trackZoom: ratio => {
+      const next = zoomForFit(Math.min(1, window.viewportZoomUtils.clampZoom(ratio)));
+      const readout = document.getElementById('zoom-percent');
+      const label = Math.round(next * 100) + '%';
+      if (readout.textContent !== label) readout.textContent = label;
+      return next / zoomLevel;
+    },
+    previewLayout: () => zoomLevel === fitZoom ? { ...getPreviewFitLayout(), scale: getResponsiveLogoScale() * zoomLevel } : null
   });
   mobileStudio.setCompact(isCompactLayoutViewport());
   window.randomizeHistory = window.RandomizeHistory?.initialize({
@@ -6617,28 +6638,47 @@ function getPointerZoomAnchor(event) {
   return { x: event.clientX - box.left - layout.centerX, y: event.clientY - box.top - layout.centerY };
 }
 
+function zoomForFit(nextFit) {
+  // Keep the user's multiplier even when a small panel hits the 25% floor.
+  return window.viewportZoomUtils.clampZoom(nextFit * inspectionScale);
+}
+
 function updateZoomControls() {
   const percent = Math.round(zoomTargetLevel * 100);
-  const fitted = percent === 100;
+  const fitPercent = Math.round(fitZoom * 100);
+  const fitted = percent === fitPercent;
+  const separateFit = fitPercent !== 100;
   if (zoomLevelDisplay) {
     if (document.activeElement !== zoomLevelDisplay) zoomLevelDisplay.value = `${percent}%`;
     zoomLevelDisplay.setAttribute('aria-valuenow', String(percent));
-    zoomLevelDisplay.setAttribute('aria-valuetext', fitted ? 'Fit to viewport, 100 percent' : `${percent} percent of fitted view`);
+    zoomLevelDisplay.setAttribute('aria-valuetext', (fitted ? 'Fit to viewport, ' : '') + percent + ' percent');
   }
   const readout = document.getElementById('zoom-percent');
-  if (readout && readout.textContent !== percent + '%') {
-    readout.textContent = percent + '%';
-    readout.parentElement.setAttribute('aria-label', 'Preview zoom, ' + percent + '%');
-    zoomResetBtn?.setAttribute('aria-current', String(fitted));
+  if (readout && zoomResetBtn) {
+    const label = percent + '%';
+    if (readout.textContent !== label) readout.textContent = label;
+    readout.parentElement.setAttribute('aria-label', 'Preview zoom, ' + label);
+    zoomResetBtn.setAttribute('aria-current', String(fitted));
+    zoomResetBtn.setAttribute('aria-label', 'Fit to view, ' + fitPercent + '%');
+    const fitLabel = fitPercent + '% ';
+    if (zoomResetBtn.firstChild.nodeValue !== fitLabel) zoomResetBtn.firstChild.nodeValue = fitLabel;
+    if (zoomResetBtn.hasAttribute('data-separate') !== separateFit) {
+      // Keep the keyboard order aligned with the five presets followed by Fit.
+      const menu = zoomResetBtn.parentElement;
+      menu.insertBefore(zoomResetBtn, separateFit ? null : menu.querySelector('[data-zoom="200"]'));
+      zoomResetBtn.toggleAttribute('data-separate', separateFit);
+    }
     for (const preset of document.querySelectorAll('#zoom-menu [data-zoom]')) {
-      preset.setAttribute('aria-current', String(Number(preset.dataset.zoom) === percent));
+      if (preset.dataset.zoom === '100') preset.hidden = !separateFit;
+      preset.setAttribute('aria-current', String(!fitted && Number(preset.dataset.zoom) === percent));
     }
   }
   if (zoomOutBtn) zoomOutBtn.disabled = percent <= 25;
   if (zoomInBtn) zoomInBtn.disabled = percent >= 400;
   const status = document.getElementById('zoom-status');
-  if (status) status.textContent = percent <= 100 ? 'Whole mark · preview only' : 'Drag to inspect · preview only';
-  isPanningMode = zoomTargetLevel > 1.001 || zoomLevel > 1.001;
+  const hint = percent <= fitPercent ? 'Whole mark · preview only' : 'Drag to inspect · preview only';
+  if (status && status.textContent !== hint) status.textContent = hint;
+  isPanningMode = zoomTargetLevel > fitZoom + 0.001 || zoomLevel > fitZoom + 0.001;
   updatePanTouchAction();
 }
 
@@ -6647,12 +6687,13 @@ function stepPreviewZoom(direction) {
 }
 
 function fitPreview() {
-  setZoomLevel(1, { resetPan: true });
+  setZoomLevel(fitZoom, { resetPan: true });
 }
 
 function setZoomLevel(nextZoomLevel, options = {}) {
   if (!options.immediate && viewerTouchController) viewerTouchController.cancel();
   zoomTargetLevel = window.viewportZoomUtils.clampZoom(nextZoomLevel);
+  if (!options.resizing) inspectionScale = zoomTargetLevel / fitZoom;
   zoomResettingPan = !!options.resetPan;
   zoomAnchor = options.anchor || getBarZoomAnchor();
   zoomAnchorState = { pan: { ...panOffset }, level: zoomLevel };
@@ -6737,6 +6778,7 @@ function bindPanGestureHandlers() {
       endPanDrag();
       if (zoomAnimationFrame) cancelAnimationFrame(zoomAnimationFrame);
       zoomAnimationFrame = 0;
+      if (zoomTargetLevel !== zoomLevel) inspectionScale = zoomLevel / fitZoom;
       zoomTargetLevel = zoomLevel;
       updateZoomControls();
     },
@@ -6772,6 +6814,7 @@ function bindPanGestureHandlers() {
     if (panPointerId != null) { clearPanPointerState(); endPanDrag(); return; }
     if (zoomAnimationFrame) cancelAnimationFrame(zoomAnimationFrame);
     zoomAnimationFrame = 0;
+    if (zoomTargetLevel !== zoomLevel) inspectionScale = zoomLevel / fitZoom;
     zoomTargetLevel = zoomLevel;
     updateZoomControls();
     isPanDragging = true;

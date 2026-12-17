@@ -114,6 +114,8 @@ body.theme-lunar .lunar_counter { margin-inline-end: 8rem; }
   padding-inline: 0.625rem;
   font-size: 0.8125rem;
 }
+.zoom_menu > button[hidden] { display: none; }
+#zoom-reset-btn[data-separate] { grid-column: 1 / -1; }
 .zoom_menu > button:is([data-zoom], #zoom-reset-btn) {
   font: 400 0.8125rem/1.4 'RPIGeistMono', monospace;
 }
@@ -220,6 +222,14 @@ body.theme-lunar .lunar_counter { margin-inline-end: 8rem; }
     --compact-rail-width: min(25rem, 55vw);
   }
 
+  :is(html, body, #sidebar-scroll, #export-scroll, .bar_information-row, .bar_information-content, .custom-select-options-scroll, .zoom_menu) {
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
+  }
+  :is(html, body, #sidebar-scroll, #export-scroll, .bar_information-row, .bar_information-content, .custom-select-options-scroll, .zoom_menu)::-webkit-scrollbar {
+    display: none;
+  }
+  .bar_information-reader[data-meter]::before { display: none; }
   html { background-image: linear-gradient(to bottom, transparent 50%, var(--browser-bottom) 50%); }
   body {
     position: fixed;
@@ -349,7 +359,8 @@ body.theme-lunar .lunar_counter { margin-inline-end: 8rem; }
       grid-template-columns: repeat(5, 1fr);
     }
     .zoom_controls-row { grid-column: 1 / -1; }
-    #zoom-reset-btn span { display: none; }
+    #zoom-reset-btn:not([data-separate]) span { display: none; }
+    #zoom-reset-btn[data-separate] span { margin-right: 0; color: inherit; }
     #zoom-controls .zoom_controls-row { padding-bottom: 0.25rem; margin-bottom: 0.25rem; }
     #zoom-controls .zoom_menu > button { padding: 0; justify-content: center; font-size: 0.875rem; }
     #zoom-controls .zoom_menu > [aria-current="true"] { background: var(--text-primary); color: var(--menu-surface); }
@@ -944,6 +955,13 @@ body.theme-lunar .lunar_counter { margin-inline-end: 8rem; }
 
 @media (max-width: 900px) and (orientation: portrait),
   (pointer: coarse) and (max-width: 1100px) and (orientation: portrait) {
+  #app-sidebar, .header-actions .save-section > .save-menu.export_menu {
+    margin-bottom: calc(0px - var(--studio-pull, 0px));
+  }
+  .app-layout:has(#app-sidebar.active) .app-main,
+  body:has(#save-button[aria-expanded="true"]) .app-main {
+    margin-bottom: calc(var(--mobile-panel-height) + var(--editor-dock-height) - var(--studio-reclaim, 0px));
+  }
   .header-actions .save-section > .save-menu.export_menu { border-inline: 0; }
   #app-sidebar .mobile_controls-header, .export_menu .studio_export-heading { padding-top: 1.0625rem; }
   /* Keep the focused field and Done accessible above the software keyboard. */
@@ -970,9 +988,13 @@ body.theme-lunar .lunar_counter { margin-inline-end: 8rem; }
     --studio-export-out: translateX(100%);
     --compact-rail-width: var(--studio-panel-size, min(25rem, 55vw));
   }
+  #app-sidebar, .header-actions .save-section > .save-menu.export_menu {
+    margin-right: calc(0px - var(--studio-pull, 0px));
+  }
+  .app-layout:has(#app-sidebar.active) .app-main,
   body:has(#save-button[aria-expanded="true"]) .app-main {
     margin-bottom: var(--editor-dock-height);
-    margin-right: var(--compact-rail-width);
+    margin-right: calc(var(--compact-rail-width) - var(--studio-reclaim, 0px));
   }
   .header-actions .save-section > .save-menu.export_menu {
     width: var(--compact-rail-width);

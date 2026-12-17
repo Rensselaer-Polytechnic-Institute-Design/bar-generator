@@ -67,9 +67,8 @@ test('invalid active comparison blocks the entire plot; hidden and empty optiona
   expect(model.resolve({graphData:'1,2',graphData2:'nope',graphMulti:false}).error).toBe('');
   expect(model.resolve({graphData:'1,2',graphMulti:true}).series).toEqual([[1,2]]);
 });
-test('graph remains under construction but is available, static and connected to shared model paths', () => {
-  const html=fs.readFileSync('generator/index.html','utf8');
-  expect(html).toMatch(/<optgroup label="Under Construction">[\s\S]*?<option value="graph">Data Graph<\/option>[\s\S]*?<\/optgroup>/);
+test('graph stays out of the picker but retains the static model paths', () => {
+  expect(fs.readFileSync('generator/index.html','utf8')).not.toContain('<option value="graph">');
   expect(fs.readFileSync('js/main.js','utf8')).toContain('window.DataGraph.draw(window,');
   expect(fs.readFileSync('js/drawing.js','utf8')).toContain('window.DataGraph.draw(pg,');
   expect(fs.readFileSync('js/drawing.js','utf8')).toContain('window.DataGraphControls?.exportBlocker()');

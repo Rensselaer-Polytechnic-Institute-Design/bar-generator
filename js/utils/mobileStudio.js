@@ -6,7 +6,7 @@ window.MobileStudio = (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const portrait = matchMedia('(orientation: portrait)');
 
-  function create({ sidebar, scroller, adjust, styleSelect, colorModeSelect, resize, previewLayout, setExportVisible }) {
+  function create({ sidebar, scroller, adjust, styleSelect, colorModeSelect, resize, previewLayout, trackZoom, setExportVisible }) {
     const tools = { style: byId('studio-style'), color: byId('studio-color'), adjust };
     const choices = byId('studio-choices');
     const title = byId('studio-title');
@@ -190,8 +190,7 @@ window.MobileStudio = (() => {
 
     // Commit one canvas resize, then move its visual center from the previous
     // fit. A uniform transform never alters the model, canvas pixels or zoom.
-    function changeLayout(change) {
-      const before = previewLayout();
+    function changeLayout(before, change) {
       if (before && animations.has(viewer)) {
         const transform = getComputedStyle(viewer).transform;
         const matrix = new DOMMatrixReadOnly(transform === 'none' ? undefined : transform);
@@ -215,7 +214,19 @@ window.MobileStudio = (() => {
 
     const panelSize = MobilePanelSize.create({
       grips: [grip, byId('studio-export-grip')], viewer, dock: byId('studio-dock'),
-      portrait, reduced, resize, stopMotion: cancelMotion
+      portrait, reduced, resize, stopMotion: cancelMotion, trackZoom,
+      dismiss() {
+        const exporting = active === 'export';
+        if (exporting) {
+          exportMenu.setAttribute('data-swap', '');
+          setExportVisible(false);
+        } else {
+          sidebar.classList.remove('active');
+        }
+        const opener = exporting ? exportButton : returnFocus || tools[active];
+        active = null;
+        opener?.focus({ preventScroll: true });
+      }
     });
 
     function toggle(panel, opener) {
@@ -234,6 +245,8 @@ window.MobileStudio = (() => {
       stop(exportMenu);
       cancelDrag();
       more.open = false;
+      // Measure before changing which fit the zoom readout references.
+      const before = previewLayout();
       active = next;
       const direction = portrait.matches ? 'translateY' : 'translateX';
       const outside = direction + '(102%)';
@@ -248,7 +261,7 @@ window.MobileStudio = (() => {
       // Commit the outgoing and incoming surfaces in a single viewport fit.
       // A switch must never visit the closed state or focus the old trigger.
       if (!swapping || changesSheet) {
-        changeLayout(() => {
+        changeLayout(before, () => {
           sidebar.classList.toggle('active', Boolean(next && !toExport));
           if (changesSheet) {
             exportMenu.toggleAttribute('data-swap', swapping);
@@ -368,7 +381,9 @@ window.MobileStudio = (() => {
       cancelDrag();
       cancelMotion();
     });
-    return { toggle, syncTools, setCompact, syncSelection, step };
+    return { toggle, syncTools, setCompact, syncSelection, step,
+      get referenceScale() { return compact && active ? panelSize.referenceScale : null; }
+    };
   }
   return { create };
 })();

@@ -1,3 +1,25 @@
+## December 17 public catalog and mobile panels
+
+The editor now offers 18 styles. Data Graph, Neural Network, Rabi, Truss
+and Well Modes join Music outside the public catalog. Their models and
+tests stay in source. The launcher, editor, switcher and About cards
+omit them. Previous routes, query strings, saved sessions and valid
+[shared designs](share_links.md) for those styles open Solid. Existing
+public codes keep their IDs.
+
+On compact screens, drag the grip down in portrait or right in landscape
+to close a tool. A short flick coasts, then eases to a stop. Pause before
+lifting for precise placement. Reopening restores the last usable size.
+Fit follows the space available, using the closed preview as 100%.
+The panel can expand farther. Content can still scroll inside each tool,
+with fades instead of visible tracks.
+Desktop retains the sidebar and its existing zoom baseline.
+
+See the [layout notes](bar_science_notes.md) and [WebKit examples](review-images/mobile-sheet-refinement/).
+The reported right gutter and white edge on the Brand Hub also require a
+host block update. The owner approved the paired release after the preview
+of 6b7da88d. Physical Safari and installed block checks remain pending.
+
 ## December 17 resizable mobile panels
 
 Bar style, Color pair, Adjust and Export share one panel size while the

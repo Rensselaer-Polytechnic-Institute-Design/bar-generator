@@ -10,7 +10,7 @@ test('launcher membership follows the current editor options and publication gro
   const removed = option('gradient'), disabled = option('grid', 'Static', true);
   expect(getLauncherOptions([ruler, ticker, graph, removed, disabled, option('music')], ROUTABLE_STYLE_VALUES)).toEqual([ruler, ticker]);
   graph.parentElement.label = 'Dynamic';
-  expect(getLauncherOptions([ticker, graph], ROUTABLE_STYLE_VALUES)).toEqual([ticker, graph]);
+  expect(getLauncherOptions([ticker, graph], ROUTABLE_STYLE_VALUES)).toEqual([ticker]);
 });
 
 test('archived samples retain their SVG geometry and unique paths', () => {

@@ -22,6 +22,7 @@ test('every routed entry and Home prefetch use the bootstrap shell version', () 
     expect(html).toContain(dropdownScript);
   }
   expect(shellURL(read('index.html'))).toBe(expected);
+  expect(read('js/utils/marqueeSamples.js')).toContain('launcherSamples=1&colorMode=white&v=' + version);
 });
 
 test('a warm routed page fetches the new shell and loads its current runtime helpers', async () => {
@@ -64,7 +65,7 @@ test('a warm routed page fetches the new shell and loads its current runtime hel
   expect(loaded).toContain(currentShell.match(/js\/utils\/keyboardShortcuts\.js\?v=[\w-]+/)[0]);
 });
 
-test.each(['runway', 'graph'])('routed %s startup loads the graph model before its consumers', async style => {
+test.each(['runway', 'solid'])('routed %s startup loads the graph model before its consumers', async style => {
   const route = read(`generator/${style}/index.html`);
   const shell = read('generator/index.html');
   const loaded = [], initialStates = [], errors = [];

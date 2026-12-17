@@ -33,11 +33,19 @@ test('only current design text is shared, with its theme and animation state', (
 
 test('malformed, oversized and hidden data do not produce misleading links', () => {
   for (const bad of ['2.AA', '2.____', '2.AAAB', '2.' + 'A'.repeat(8000)]) expect(() => decode(bad)).toThrow();
-  const graph = snapshot('graph', { 'graph-multi-toggle': false, 'graph-data-2': '1'.repeat(7000) });
-  expect(designCode(graph)).toBe('2.FgAA');
-  graph.controls['graph-multi-toggle'] = true;
-  expect(() => designCode(graph)).toThrow(/too long/);
+  expect(() => designCode(snapshot('binary', { 'binary-input': '1'.repeat(7000) }))).toThrow(/too long/);
 });
+
+test.each([['neural-network', 11], ['well-modes', 17], ['rabi', 18], ['truss', 21], ['graph', 22]])(
+  'unpublished %s cannot be shared or restored from either wire format', (style, index) => {
+    const saved = { v: 1, ...snapshot(style, { 'color-mode-select': 'white' }) };
+    expect(() => designCode(saved)).toThrow(/cannot be shared/);
+    const compact = '2.' + Buffer.concat([Buffer.from([index, 0, 1]), Buffer.from('["white"]')]).toString('base64url');
+    const legacy = Buffer.from(JSON.stringify(saved)).toString('base64url');
+    for (const code of [compact, legacy]) {
+      expect(decode(code).controls).toMatchObject({ 'style-select': 'solid', 'color-mode-select': 'white' });
+    }
+  });
 
 test('fixed wire fixtures, including the incoming HELLO example, stay compatible', () => {
   expect(designCode(snapshot('binary', { 'binary-input': 'HELLO' }))).toBe('2.AwAQWyJIRUxMTyJd');

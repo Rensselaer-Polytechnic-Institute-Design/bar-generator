@@ -3,11 +3,11 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "OpenAI GPT-6 via Codex, implementation and self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "5a4bed30e3e5811760f71b320f211cabf56b17563edf89a1909daaab9d9fee9e",
+  "changeFingerprint": "f4a467a2d3da6a0b094eae87d53cd5abd6a4054127fd0afdd7c0a7c44e4ba9c9",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "The working bar remains visible while a person adjusts its controls or chooses how to export it. The live editor is the example. No decorative artwork or institutional claims were added.",
+      "rationale": "The editor offers 18 working examples. Five unpublished designs stay in source for further development. Adjusting the tool leaves room to see the actual mark throughout the gesture.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "The native grip buttons describe expanding or restoring the panel and expose the current dimension and keyboard commands. The existing control names, RPI naming conventions and design descriptions are unchanged.",
+      "rationale": "The grip describes its direction, size and keyboard controls. Fit explains the space available and the percentage uses the full workspace as its reference. Kept the existing RPI naming, artwork descriptions and public style names.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Bar style, Color pair, Adjust and Export share a restrained grip, the existing neutral surfaces and the same boundaries. The grip alone captures a drag. The header and dock stay fixed during content scrolling. Release near a limit or the standard size eases to that stop. Reduced motion skips easing. Kept RPIGeist, RPIGeistMono, focus indication and touch targets.",
+      "rationale": "The four compact tools share a grip, fixed heading, restrained momentum and magnetic stops. Pulling past the minimum closes the tool and restores focus. Reduced motion skips the coast and animation. Scroll fades remain without visible tracks. The Fit action separates from the five presets when the available scale changes. Uses existing RPIGeist type, light and dark surfaces, focus and touch controls.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "The layout reserves room for the actual Fit preview. Live feedback uses a uniform ratio of two viewport fits until the canvas is resized at rest. The reference geometry, 500 by 36 bar design area, model parameters, colors, saved links, animation clocks and output dimensions are unchanged. Editor limits are independent of published mark minimums. See references/bar_science_notes.md.",
+      "rationale": "Data Graph, Neural Network, Rabi, Truss and Well Modes are unavailable. Existing links and stored sessions for them recover to Solid. The five code indexes stay reserved. Only the live preview scales with panel size. This preserves the supplied geometry, 500 by 36 design area, colors, animation clock and export dimensions. Layout limits are separate from publication minimums. See references/bar_science_notes.md and references/share_links.md.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -44,17 +44,17 @@
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "Only locally rendered UI screenshots document the gesture and panel sizes. No photography, video, audio, additional marks or email use.",
+      "rationale": "The four review images are local WebKit captures of the existing Nucleotide artwork and editor. No new photography, illustration, audio, video or email content.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "The grip uses CSS and the current interface colors. No change to source assets, third party files, distribution rights or permitted mark uses.",
+      "rationale": "No asset files, third-party code, permissions or use of the institutional mark changed. Unpublished renderers stay in the repository.",
       "sources": []
     },
     "governance": {
       "status": "not-applicable",
-      "rationale": "Updated the review record, preview fit notes and project status. No changes to policy, captured official sources or review procedures.",
+      "rationale": "Recorded current availability, link compatibility, preview behavior, review and tests. The brand policy, its source archive and review procedures remain unchanged.",
       "sources": []
     }
   },
@@ -75,40 +75,40 @@
     "disposition": "B01–B10 remain open where previously recorded. This change uses the existing artwork, geometry, ink pairs, permissions and export restrictions. It requires no new interpretation of those conflicts."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-editor-layout",
-  "approvalRationale": "The interaction changes layout within the existing editor and retains its identity system, artwork and export restrictions. There is no new institutional use.",
-  "approvalEvidence": "Owner requested adjustable mobile panels with a preview limit and magnetic release and approved the preview for release. No formal RPI approval is claimed.",
-  "publicationScope": "Generator shell, cache revisions, mobile controls, preview sizing, test coverage, notes and WebKit screenshots of the existing interface.",
+  "approvalStatus": "not-required-for-editor-behavior",
+  "approvalRationale": "The changes limit public access to unfinished examples and adapt existing controls. They introduce no new identity, lockup, artwork or permitted use.",
+  "approvalEvidence": "The owner approved release after the preview of 6b7da88d. No formal institutional approval is claimed.",
+  "publicationScope": "Generator routes, launcher, editor controls, shared link recovery, preview sizing, browser and unit tests, documentation and local review images.",
   "checks": [
     {
       "name": "brand-policy",
       "result": "passed",
-      "evidence": "Reviewed the dated source pages listed above, brand policy, conflict register, preview fit notes and export composition references. Checked the changed file fingerprint and source coverage with the repository guard."
+      "evidence": "Reviewed the dated pages cited above, the conflict register and project references for layout, science and output geometry. Checked source integrity and the changed file fingerprint with the repository guard."
     },
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "Node 22 Jest passed 1,347 tests across 109 suites. A new test caught a small Fit preview on a 1024 by 768 tablet. Adjusted the upper limit to account for both dimensions and checked the revised bounds, intermediate positions and snap ranges."
+      "evidence": "Node 22 Jest passed 1,353 tests in 109 suites. Coverage includes hidden routes and shared IDs, model regressions, fit limits, fine placement, projected motion and dismissal."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium and WebKit checked free drag, magnetic return, tap restore, arrow keys, Escape, rotation and tool switching. WebKit exposed a pressed target shrink and an Escape dismissal. Both were corrected and retested. Mobile tests include reduced motion, scrolling, fixed headings and dock, keyboard operation and a desktop regression check. Confirmed light and dark grip contrast of at least 7.17 to 1 in WebKit. Review images in references/review-images/mobile-panels include keyboard focus and a narrow landscape rail. After integration, WebKit checked Waveform at 900 and 901 px and at 1100 and 1101 px with touch. Verified the panel grips appear only in compact layouts, including Export. The retired styles check timed out waiting on an archived catalog. Updated it to test the rendered mobile launcher and the archive, then verified it passed in WebKit."
+      "evidence": "Chromium and WebKit verified the 18-entry mobile launcher, desktop picker, direct URLs, saved sessions, standalone and simulated host links, gesture dismissal for all four tools, focus, keyboard commands, rotation, scroll isolation and reduced motion. Chromium dispatched a touch flick and verified travel after release and restoration after closing. WebKit at 440 by 796 showed Nucleotide changing from 100% to 57% and back. Checked compact and desktop controls at 900 and 901 px and at 1100 and 1101 px with touch. Fit label contrast exceeded 6 to 1 on both light and dark surfaces. See references/review-images/mobile-sheet-refinement/."
     },
     {
       "name": "preview-export-parity",
       "result": "passed",
-      "evidence": "Chromium viewer touch checks compared identical downloaded SVG bytes before and after resizing Export at 400% and 25% zoom. Verified pinch, pan, cancellation and rotation. WebKit passed nine Mission Control and standard theme cases including blocked and permitted exports. Sharing tests cover captured SVG and manual copy fallback."
+      "evidence": "Chromium exported SVG for all 18 public styles. The initial canvas-only check could not measure the separate Artemis SVG overlay. Verified its actual vector bounds at Fit and 400%. WebKit and Chromium passed 120 zoom pixel checks each and produced byte-identical Triangle Grid PNG and SVG at 25%, Fit and 400%. Chromium also compared SVG across touch zoom and panel changes."
     },
     {
       "name": "physical-devices",
       "result": "pending",
-      "evidence": "Tests used Playwright viewport and input emulation. Physical phones, installed Brand Hub and assistive technology remain untested."
+      "evidence": "Browser tests used Playwright. The installed Brand Hub block, Safari toolbar on a physical iPhone and assistive technology checks remain pending."
     },
     {
       "name": "user-acceptance",
       "result": "passed",
-      "evidence": "Owner accepted the mobile panel handoff at b07b1b56 and asked to ship it. No separate physical device result was reported. Integration with b20dbd59 retains the same resizing code and refreshes the screenshot with the latest style names."
+      "evidence": "The owner accepted both changes with “ship all of it” after the phone-sized preview of 6b7da88d. This update only records the handoff. No separate device results were reported."
     }
   ]
 }

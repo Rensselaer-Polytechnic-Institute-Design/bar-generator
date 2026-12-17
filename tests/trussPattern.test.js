@@ -97,13 +97,13 @@ test('SVG serializes the exact same coordinates and caps for every family and re
 test.each(['solid', 'truss'])('legacy dormant fields migrate without breaking a %s saved link', style => {
   const state = { v: 1, controls: { 'style-select': style, 'truss-family-select': 'flat', 'truss-segments-slider': '15', 'truss-thickness-slider': '2' } };
   const migrated = normalizeState(state, trussManifest);
-  expect(migrated.controls).toEqual({ 'style-select': style, 'truss-family-select': 'pratt', 'truss-segments-slider': '16', 'truss-thickness-slider': '2' });
+  expect(migrated.controls).toEqual({ 'style-select': 'solid', 'truss-family-select': 'pratt', 'truss-segments-slider': '16', 'truss-thickness-slider': '2' });
   expect(decodeState(encodeState(migrated, trussManifest), trussManifest)).toEqual(migrated);
 });
 
 test('only validated old controls migrate; invalid modern controls still reject', () => {
   const modern = { v: 1, controls: { 'style-select': 'truss', 'truss-family-select': 'howe', 'truss-segments-slider': '18', 'truss-depth-slider': '55', 'truss-thickness-slider': '1.75' } };
-  expect(decodeState(encodeState(modern, trussManifest), trussManifest).controls).toEqual({ 'style-select': 'truss', 'truss-family-select': 'howe', 'truss-segments-slider': '18', 'truss-thickness-slider': '1.75' });
+  expect(decodeState(encodeState(modern, trussManifest), trussManifest).controls).toEqual({ 'style-select': 'solid', 'truss-family-select': 'howe', 'truss-segments-slider': '18', 'truss-thickness-slider': '1.75' });
   for (const change of [{ 'truss-segments-slider': '15' }, { 'truss-family-select': 'flat' }, { 'truss-thickness-slider': '99' }]) {
     expect(() => normalizeState({ ...modern, controls: { ...modern.controls, ...change } }, trussManifest)).toThrow();
   }
@@ -112,10 +112,9 @@ test('only validated old controls migrate; invalid modern controls still reject'
   }
 });
 
-test('Truss stays selectable under Under Construction with all controls keyboard/native and no motion toggle', () => {
+test('unpublished Truss retains its native controls without a picker entry', () => {
   const html = fs.readFileSync(require.resolve('../generator/index.html'), 'utf8');
-  const category = html.match(/<optgroup label="Under Construction">([\s\S]*?)<\/optgroup>/)[1];
-  expect(category).toContain('<option value="truss">Truss</option>');
+  expect(html).not.toContain('<option value="truss">');
   const group = html.slice(html.indexOf('<div id="truss-group"'), html.indexOf('<div id="staff-group"'));
   for (const id of ['family-select', 'segments-slider', 'thickness-slider']) {
     expect(group).toContain(`for="truss-${id}"`);
@@ -134,5 +133,5 @@ test('normalized query values include every new control and are safe to rehydrat
     loopingGifUtils: require('../js/utils/loopingGif'), WaveformNotes: require('../js/utils/waveformNotes'), MusicStyle: require('../js/utils/musicStyle') }, URLSearchParams, ...pattern, normalizeMusicNoteShape: () => 'circle' };
   vm.runInNewContext(fs.readFileSync(require.resolve('../js/utils/generatorParameters'), 'utf8'), context);
   expect(context.window.GeneratorParameters.read()).not.toHaveProperty('trussDepth');
-  expect(context.window.GeneratorParameters.read()).toMatchObject({ style: 'truss', trussFamily: 'howe', trussSegments: 32, trussThickness: 2 });
+  expect(context.window.GeneratorParameters.read()).toMatchObject({ style: 'solid', trussFamily: 'howe', trussSegments: 32, trussThickness: 2 });
 });
