@@ -475,7 +475,7 @@ let zoomAnimationTime = 0;
 let zoomAnchor = null;
 let zoomAnchorState = null;
 let zoomResettingPan = false;
-let previewControlSpace = 88;
+let previewControlSpace = 0;
 let panOffset = { x: 0, y: 0 };
 let panPointerId = null;
 let panPointerPosition = null;
@@ -1886,14 +1886,8 @@ function scheduleResponsiveCanvasResize(delay = RESPONSIVE_CANVAS_RESIZE_SETTLE_
 
 function syncResponsiveWorkspaceSizing() {
   responsiveWorkspaceSyncFrame = 0;
-  // Only reserve space below the artwork. Compact zoom lives in the header.
-  const controls = document.getElementById('preview-tools');
-  const switcher = document.getElementById('studio-switcher');
-  if (controls && switcher) {
-    const position = getComputedStyle(controls);
-    previewControlSpace = position.position === 'fixed' ? switcher.offsetHeight
-      : controls.offsetHeight + (parseFloat(position.bottom) || 0) + 16;
-  }
+  // Only the mobile style switcher occupies space below the artwork.
+  previewControlSpace = document.getElementById('studio-switcher')?.offsetHeight || 0;
   syncViewportHeightVar();
   syncResponsiveLayoutMode();
   syncSidebarToggleState();
@@ -2153,6 +2147,7 @@ function setup() {
     document.addEventListener('keydown', event => {
       if (!zoomMenu.open || event.key !== 'Escape') return;
       event.preventDefault();
+      event.stopPropagation();
       if (document.activeElement === zoomLevelDisplay) {
         zoomLevelDisplay.value = String(Math.round(zoomTargetLevel * 100));
       }
@@ -2526,7 +2521,8 @@ function setup() {
     const btn = document.getElementById('save-button');
     const menu = document.getElementById('save-menu');
 
-    if (btn && menu && !btn.contains(event.target) && !menu.contains(event.target)) {
+    if (btn && menu && !btn.contains(event.target) && !menu.contains(event.target)
+      && !event.target.closest?.('#preview-tools')) {
       if (!menu.classList.contains('hidden')) {
         hideSaveMenu();
       }
@@ -3479,7 +3475,7 @@ function handleClickOutside(event) {
   // Only apply in compact overlay layout where the sidebar covers the workspace.
   if (!isCompactLayoutViewport()) return;
   // Leave the current panel and focus intact until a dock click commits.
-  if (event.target.closest?.('[data-studio-tool], #preview-audio') ||
+  if (event.target.closest?.('[data-studio-tool], #preview-tools') ||
     appSidebar && appSidebar.contains(event.target)) {
     return;
   }

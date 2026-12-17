@@ -48,7 +48,9 @@
       tick.type = 'button';
       tick.className = 'motion_speed-mark';
       tick.style.left = (rate(style, value) - min) / span * 100 + '%';
-      tick.textContent = value + '×';
+      const label = value === 0.25 ? '¼' : value === 0.5 ? '½' : value;
+      tick.textContent = label + '×';
+      tick.setAttribute('aria-label', value + '× default speed');
       tick.addEventListener('click', () => selectSpeed(style, slider, value));
       marks.appendChild(tick);
     }

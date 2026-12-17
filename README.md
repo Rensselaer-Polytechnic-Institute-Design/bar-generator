@@ -168,16 +168,18 @@ These checks use Chromium's isolated headless clipboard for real MIME readback. 
 
 ## Preview zoom
 
-Open the percentage menu at the top right on compact screens or at the lower
-right of the desktop preview. Choose **25%**, **50%**, **100%**, **200%**
+Open the percentage menu at the top right of the preview on phones and
+desktops. Choose **25%**, **50%**, **100%**, **200%**
 or **400%**, or type a percentage within those bounds. **Fit to view** or
 the 0 key returns to 100%. Scroll or pinch over the preview to zoom and drag
 while enlarged. The + and − keys also work outside controls. Pinch outside
 the preview or use browser zoom to enlarge the page.
 
 When audio is available, use the speaker beside zoom to play or pause it.
+Both controls stay available while you edit. Choosing a zoom level closes
+only the percentage menu.
 On animated bars, open **Adjust** on a phone or **Motion** in the desktop
-sidebar. The marks below Speed select **0.25×**, **0.5×**, **1×**, **2×**
+sidebar. The marks below Speed select **¼×**, **½×**, **1×**, **2×**
 or **4×**. Drag the slider or select the number to enter a precise value.
 
 Zoom is relative to the current viewport and does not change downloads. The same 100% setting can be larger on a desktop than on a phone. Check the final placement size separately before using a complex bar pattern.

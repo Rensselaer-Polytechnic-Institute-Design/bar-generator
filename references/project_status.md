@@ -16,10 +16,13 @@ header and dock colors and reports them to a trusted embedding page.
 The host must also size its frame around surrounding controls. Safari
 controls the appearance of its own toolbars.
 
-Speaker controls follow the preview on supported designs. Fit remains 100%
+Preview zoom stays in the header alongside sound on supported designs.
+Changing zoom or toggling sound keeps the current panel open. Fit remains 100%
 with the large-display cap. Zoom and Speed now have five matching stops
 from one quarter to four times the default. Speed keeps the fine slider
-and direct entry. [Motion details](motion_rendering.md) cover saved rates
+and direct entry. The ¼× and ½× buttons share one row with the faster
+presets. Ticks stay on the linear scale and the readout uses decimals.
+[Motion details](motion_rendering.md) cover saved rates
 and the quarter-speed Triangle Grid correction. Physical Safari and
 installed host checks, user acceptance and release remain pending.
 
@@ -162,7 +165,7 @@ fingers zoom. Visible arrows in portrait offer a tap alternative.
 
 A percentage menu replaces the zoom strips. On compact screens it sits next
 to the repository link, leaving the preview centered across the available
-width. On desktop it opens from the lower right of the workspace. Its
+width. On desktop it opens beside the sidebar in the header. Its
 presets, step buttons and percentage entry all use the existing fit scale.
 
 Touch and mouse share the parameter listboxes and native backing values.

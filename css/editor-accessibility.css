@@ -65,18 +65,11 @@ html[data-editor-size="large"] #app-sidebar .select_style-preview { flex-basis: 
 html[data-editor-size="large"] #app-sidebar .select_grouped { --dropdown-group-height: 2.5rem; }
 html[data-editor-size="large"] #app-sidebar .slider_value-group { align-items: center; }
 html[data-editor-size="large"] .sidebar_scroll-cue { height: 1.75rem; }
-html[data-editor-size="large"] #app-sidebar .motion_speed-marks { height: calc(2 * var(--editor-large-target)); }
+html[data-editor-size="large"] #app-sidebar .motion_speed-marks { --speed-row: var(--editor-large-target); }
 html[data-editor-size="large"] #app-sidebar .motion_speed-mark {
-  --label-shift: 0px;
   min-width: 1.5rem;
-  height: var(--editor-large-target);
-}
-html[data-editor-size="large"] #app-sidebar .motion_speed-mark:first-child { top: var(--editor-large-target); }
-html[data-editor-size="large"] #app-sidebar .motion_speed-mark:first-child::before {
-  position: absolute;
-  left: 50%;
-  bottom: 80%;
-  height: var(--editor-large-target);
+  height: var(--speed-row);
+  font-size: var(--editor-large-text);
 }
 html[data-editor-size="large"] { --slider-height: var(--editor-large-target); --slider-thumb-height: 2rem; }
 /* Speed marks hold one tick plus one line of the larger label text. */

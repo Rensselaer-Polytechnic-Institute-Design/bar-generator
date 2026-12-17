@@ -19,7 +19,8 @@ async function checkSidebarEdge(page, compact) {
     const toggle = document.getElementById('mobile-menu-toggle');
     const button = toggle.getBoundingClientRect();
     const workspace = document.querySelector('.app-main').getBoundingClientRect();
-    const zoom = document.getElementById('zoom-controls');
+    const zoom = document.querySelector('#zoom-controls summary');
+    const target = zoom.getBoundingClientRect();
     const stylesheet = getComputedStyle(document.querySelector('.header-actions'));
     const x = sidebarBox.right - 4;
     return {
@@ -28,7 +29,8 @@ async function checkSidebarEdge(page, compact) {
       topSurface: document.elementFromPoint(x, 1)?.closest('#app-sidebar') === sidebar,
       portrait: matchMedia('(orientation: portrait)').matches,
       previewClear: workspace.right <= sidebarBox.left + 1 || workspace.bottom <= sidebarBox.top + 1,
-      zoomHidden: !zoom.getClientRects().length,
+      zoomAvailable: target.height >= 44 && target.bottom <= header.bottom &&
+        zoom.contains(document.elementFromPoint(target.x + target.width / 2, target.y + target.height / 2)),
       dockDivider: stylesheet.borderTopStyle === 'solid' && stylesheet.borderTopColor !== 'rgba(0, 0, 0, 0)',
       dockButtonInset: button.top - actions.top,
       dockButtonHeight: button.height,
@@ -37,10 +39,10 @@ async function checkSidebarEdge(page, compact) {
       toggleReachable: toggle.contains(document.elementFromPoint(button.x + button.width / 2, button.y + button.height / 2))
     };
   });
-  assert.ok(edge.toggleReachable, JSON.stringify(edge));
+  assert.ok(edge.toggleReachable && edge.zoomAvailable, JSON.stringify(edge));
   if (compact) {
     assert.ok(Math.abs(edge.bottom - edge.actionsTop) < 1 && edge.bodyScroll === 0, JSON.stringify(edge));
-    assert.ok(edge.previewClear && edge.zoomHidden && edge.dockDivider && edge.dockButtonInset >= 8 && edge.dockButtonHeight >= 44, JSON.stringify(edge));
+    assert.ok(edge.previewClear && edge.dockDivider && edge.dockButtonInset >= 8 && edge.dockButtonHeight >= 44, JSON.stringify(edge));
     if (!edge.portrait) assert.ok(Math.abs(edge.top) < 1 && edge.topSurface, JSON.stringify(edge));
     assert.ok(edge.footerBottom <= edge.actionsTop + 1, JSON.stringify(edge));
   } else {
@@ -78,7 +80,7 @@ async function measure(page) {
       topSurface: getComputedStyle(document.querySelector('.app-header')).backgroundColor,
       canvasSurface: getComputedStyle(document.querySelector('.logo-container')).backgroundColor,
       workspace: box(document.querySelector('.app-main')),
-      zoom: box(document.getElementById('zoom-controls')),
+      zoom: box(document.getElementById('preview-tools')),
       sidebarExpanded: document.getElementById('mobile-menu-toggle').getAttribute('aria-expanded') === 'true',
       github: box(document.querySelector('.header-actions > a')),
       opacity: getComputedStyle(title).opacity,
@@ -133,15 +135,17 @@ function check(m, compact) {
     assert.ok(m.title.width >= 44 && m.title.height >= 44, JSON.stringify(m));
     assert.ok(Math.abs(m.actions.bottom - m.viewport.height) < 1, JSON.stringify(m));
     assert.ok(m.workspace.bottom <= m.actions.y + 1, JSON.stringify(m));
-    if (m.sidebarExpanded) assert.equal(m.zoom.height, 0);
-    else assert.ok(m.zoom.height > 0 && m.actions.y - m.zoom.bottom >= 6, JSON.stringify(m));
+    if (m.github.width) assert.ok(m.zoom.right <= m.github.x, JSON.stringify(m));
   } else {
     assert.ok(m.brand.right <= m.actions.x - 8, JSON.stringify(m));
     assert.ok(Math.abs(m.toggle.right - m.actions.right) < 0.6, JSON.stringify(m));
   }
+  assert.ok(m.zoom.x >= m.title.right && m.zoom.y >= 0 && m.zoom.height >= 44 &&
+    m.zoom.bottom <= m.header.bottom && m.zoom.right <= m.viewport.width, JSON.stringify(m));
+  if (!compact) assert.ok(m.zoom.right < m.actions.x, JSON.stringify(m));
   if (m.counter) {
     assert.ok(m.brand.right <= m.counter.x - 8, JSON.stringify(m));
-    assert.ok(m.counter.right <= m.actions.x - 8, JSON.stringify(m));
+    assert.ok(m.counter.right <= m.zoom.x, JSON.stringify(m));
   }
   if (!compact) {
     assert.equal(m.icon, false, JSON.stringify(m));
@@ -203,6 +207,12 @@ function check(m, compact) {
         const m = await measure(page);
         check(m, compact);
         if (!compact) await checkSidebarEdge(page, false);
+        if (m.counter) {
+          await page.evaluate(() => { document.documentElement.dataset.editorSize = 'large'; });
+          const large = await measure(page);
+          assert.ok(large.counter.right + 8 <= large.zoom.x && large.zoom.right < large.actions.x, JSON.stringify(large));
+          await page.evaluate(() => { delete document.documentElement.dataset.editorSize; });
+        }
         if (theme === 'lunar') {
           await page.locator('#save-button').focus();
           const note = page.locator('#export-blocked-note');

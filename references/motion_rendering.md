@@ -4,7 +4,8 @@ October 27, 2026. Display motion is illustrative, not a calibrated physical meas
 
 ## December 17 speed controls
 
-The marks select 0.25×, 0.5×, 1×, 2× and 4×. The marks follow the same
+The ¼× and ½× marks select 0.25× and 0.5×. The decimal readout and
+accessible names use the same multipliers. All five ticks follow the same
 linear 0.2–4× scale as the thumb. Arrow and Page keys step between
 marks. Home selects 0.25× and End selects 4×. Dragging snaps within 0.025×
 of a mark. Fine entry and existing links retain the full 0.2–4× range.
