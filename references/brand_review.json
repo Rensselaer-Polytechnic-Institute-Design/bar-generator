@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "OpenAI GPT-6 via Codex, implementation and self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "3132d1fe5355928ff6c5006499518b6d2999f91f7bcd66840ec7883aebb0d992",
+  "changeFingerprint": "f4a467a2d3da6a0b094eae87d53cd5abd6a4054127fd0afdd7c0a7c44e4ba9c9",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -77,7 +77,7 @@
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-editor-behavior",
   "approvalRationale": "The changes limit public access to unfinished examples and adapt existing controls. They introduce no new identity, lockup, artwork or permitted use.",
-  "approvalEvidence": "The owner requested removal of the unfinished entries and changes to mobile scrolling, sizing and dismissal. Preview acceptance is pending. No institutional approval is claimed.",
+  "approvalEvidence": "The owner approved release after the preview of 6b7da88d. No formal institutional approval is claimed.",
   "publicationScope": "Generator routes, launcher, editor controls, shared link recovery, preview sizing, browser and unit tests, documentation and local review images.",
   "checks": [
     {
@@ -107,8 +107,8 @@
     },
     {
       "name": "user-acceptance",
-      "result": "pending",
-      "evidence": "The owner has not yet reviewed this revision of the public catalog or mobile interactions."
+      "result": "passed",
+      "evidence": "The owner accepted both changes with “ship all of it” after the phone-sized preview of 6b7da88d. This update only records the handoff. No separate device results were reported."
     }
   ]
 }

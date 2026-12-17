@@ -1,4 +1,4 @@
-## December 17 public catalog and mobile panels (preview)
+## December 17 public catalog and mobile panels
 
 The editor now offers 18 styles. Data Graph, Neural Network, Rabi, Truss
 and Well Modes join Music outside the public catalog. Their models and
@@ -17,7 +17,8 @@ Desktop retains the sidebar and its existing zoom baseline.
 
 See the [layout notes](bar_science_notes.md) and [WebKit examples](review-images/mobile-sheet-refinement/).
 The reported right gutter and white edge on the Brand Hub also require a
-host block update. Device testing, owner acceptance and release are pending.
+host block update. The owner approved the paired release after the preview
+of 6b7da88d. Physical Safari and installed block checks remain pending.
 
 ## December 17 resizable mobile panels
 
