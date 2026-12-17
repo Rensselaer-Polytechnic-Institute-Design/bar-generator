@@ -3930,6 +3930,8 @@ body:has(.app-header) {
   min-height: 2.75rem;
 }
 html[data-editor-size="large"] :is(.color_guidance-heading, .color_guidance-button) { min-height: var(--editor-large-target); }
+/* Pull the taller row up by half its extra height, so the label still sits one field gap below Bar style. */
+html[data-editor-size="large"] #app-sidebar .color_guidance-heading { margin-top: calc((var(--editor-large-label) * 1.5 - var(--editor-large-target)) / 2); }
 .color_guidance-heading .control-label { margin: 0; }
 .color_guidance-button {
   display: grid;

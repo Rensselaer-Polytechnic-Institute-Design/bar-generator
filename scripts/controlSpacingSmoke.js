@@ -8,9 +8,10 @@ const base = process.env.RPI_SITE_URL || 'http://127.0.0.1:8000';
 const ready = page => page.waitForFunction(() => window.barShareController && document.querySelector('#p5-container canvas'));
 const tolerance = 0.75;
 
+// The compact editor (css/studio.css, below 1100px) sets its own tighter
+// spacing and is checked by its own smoke tests, so it is not covered here.
 const layouts = [
   { name: 'desktop', viewport: { width: 1440, height: 1000 } },
-  { name: 'touch', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
   { name: 'large controls', viewport: { width: 1440, height: 1000 }, large: true }
 ];
 
@@ -19,18 +20,20 @@ function measure() {
   const px = value => {
     const probe = document.createElement('div');
     probe.style.height = value;
-    document.querySelector('#app-sidebar').appendChild(probe);
+    (document.querySelector('#app-sidebar .sidebar-content') || document.querySelector('#app-sidebar')).appendChild(probe);
     const height = probe.getBoundingClientRect().height;
     probe.remove();
     return height;
   };
-  const tokens = { field: px('var(--control-field-gap)'), section: px('var(--control-section-gap)'), thumb: px('var(--slider-thumb-height)') };
+  const tokens = { field: px('var(--control-field-gap)'), section: px('var(--control-section-gap)'), thumb: px('var(--slider-thumb-height)'),
+    // Adjacent switches, such as Loop and Reverse, form one tight group.
+    toggleGroup: px('0.25rem') };
   const painted = el => {
     if (!el.classList.contains('control')) return el.getBoundingClientRect();
     let top = Infinity, bottom = -Infinity;
     const add = rect => { if (rect.height) { top = Math.min(top, rect.top); bottom = Math.max(bottom, rect.bottom); } };
     el.querySelectorAll('*').forEach(node => {
-      if (!visible(node) || node.closest('input[type=range], .u-sr-only')) return;
+      if (!visible(node) || node.closest('input[type=range], .u-sr-only, .custom-select-options')) return;
       const style = getComputedStyle(node);
       const text = [...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim());
       const border = ['Top', 'Bottom'].some(side => parseFloat(style[`border${side}Width`]) > 0 && style[`border${side}Style`] !== 'none');
@@ -53,7 +56,7 @@ function measure() {
     const previous = rows[i - 1], next = rows[i];
     gaps.push({ previous: describe(previous), next: describe(next), gap: painted(next).top - painted(previous).bottom,
       header: next.classList.contains('control-header'),
-      targetRow: [previous, next].some(el => el.matches('.control_row')) });
+      toggleGroup: previous.matches('.control_row-toggle') && next.matches('.control_row-toggle') });
   }
   return { tokens, gaps };
 }
@@ -76,12 +79,8 @@ function measure() {
         const { tokens, gaps } = await page.evaluate(measure);
         for (const item of gaps) {
           checked += 1;
-          const expected = item.header ? tokens.section : tokens.field;
-          // Touch and large layouts keep 3rem toggle rows as tap targets, so their
-          // painted content can sit further apart, never closer.
-          const ok = item.targetRow && layout.name !== 'desktop'
-            ? item.gap >= expected - tolerance
-            : Math.abs(item.gap - expected) <= tolerance;
+          const expected = item.header ? tokens.section : item.toggleGroup ? tokens.toggleGroup : tokens.field;
+          const ok = Math.abs(item.gap - expected) <= tolerance;
           if (!ok) failures.push(`${layout.name} ${style}: ${item.previous} → ${item.next} is ${item.gap.toFixed(1)}px, expected ${expected}px`);
         }
       }

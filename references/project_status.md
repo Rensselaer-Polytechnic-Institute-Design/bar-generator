@@ -20,6 +20,33 @@ the original synthetic taps, so the missed click on the reported device
 remains a physical-device retest. No change to export eligibility, saved
 values, generated artwork, geometry or available styles.
 
+## December 17 desktop sidebar spacing scale
+
+The desktop sidebar's spacing now comes from the `:root` tokens in
+`css/style.css`. Gaps are measured between visible content (text,
+borders, fields and slider thumbs), not layout boxes.
+
+| Token | Desktop | Large controls | Use |
+| --- | --- | --- | --- |
+| `--control-field-gap` | 1rem | 1.5rem | Between controls, and below a section header's rule |
+| `--control-section-gap` | 1.5rem | 1.5rem | From the last control to the next section header |
+| `--control-label-gap` | 0.5rem | 0.625rem | Label to field or slider thumb; header text to its rule |
+| `--control-hint-gap` | 0.375rem | 0.375rem | Field to its hint, or slider thumb to its marks |
+| `--slider-height` / `--slider-thumb-height` | 1.5rem / 1.125rem | 3rem / 2rem | Slider hit area and visible thumb |
+
+Adjacent switches, such as Loop and Reverse, stay a 0.25rem group as
+introduced in #290. Sliders keep their taller hit areas but cancel the
+extra height with negative block margins, so the thumb sits exactly one
+gap from its neighbors; previously a slider added 7px below itself. The
+divider above Parameters now spans one section gap, as Motion does; it
+was 33px. Section headers use the field and label tokens instead of 16px
+and 8px. Speed marks reserve room for their tick. In large-control mode
+the Color pair row no longer sits 10px closer to Bar style.
+
+The compact editor below 1100px keeps its own tighter spacing from
+`css/studio.css` (#290) and is not changed here. `scripts/controlSpacingSmoke.js`
+checks every bar style in the desktop and large-control layouts.
+
 ## December 16 shared editor controls and About scrolling
 
 Compact panels have straight edges. The zoom menu, switches, sliders and
@@ -88,34 +115,6 @@ Rendering, scientific coordinates, playback clocks, filtering, export
 settings and permissions stay on their existing paths. Browser emulation covers touch, simulated
 keyboard height and rotation. Physical devices and owner acceptance remain
 pending.
-
-## December 16 sidebar spacing scale
-
-Sidebar spacing now comes from the `:root` tokens in `css/style.css`. Gaps
-are measured between visible content (text, borders, fields and slider
-thumbs), not layout boxes.
-
-| Token | Desktop | Touch | Large controls | Use |
-| --- | --- | --- | --- | --- |
-| `--control-field-gap` | 1rem | 1.25rem | 1.5rem | Between controls, and below a section header's rule |
-| `--control-section-gap` | 1.5rem | 1.5rem | 1.5rem | From the last control to the next section header |
-| `--control-label-gap` | 0.5rem | 0.5rem | 0.625rem | Label to field or slider thumb; header text to its rule |
-| `--control-hint-gap` | 0.375rem | 0.375rem | 0.375rem | Field to its hint, or slider thumb to its marks |
-| `--slider-height` / `--slider-thumb-height` | 1.5rem / 1.125rem | 2.75rem / 1.75rem | 3rem / 2rem | Slider hit area and visible thumb |
-
-Sliders keep their taller hit areas but cancel the extra height with
-negative block margins, so the thumb sits exactly one gap from its
-neighbors. Previously a slider added 7px below itself. The divider
-above Parameters now spans one section gap, as Motion does; it was 33px.
-Section headers use the field and label tokens instead of 16px and 8px.
-The Motion speed marks reserve room for their tick.
-
-In touch and large-control layouts, toggle rows keep their 3rem height
-as tap targets, so the content next to a toggle sits a little further
-apart than the field gap. Everything else matches the table.
-`scripts/controlSpacingSmoke.js` checks every bar style in all three
-layouts.
-
 
 ## December 16 Waveform Snap to Waveform
 
