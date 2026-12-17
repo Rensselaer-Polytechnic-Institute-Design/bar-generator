@@ -94,6 +94,13 @@ async function main() {
               (marks.indexOf(selected[0]) + 1) + ' of ' + styles.length];
         });
         assert.deepEqual(await activeMark(), [1, true, true, true]);
+        for (const [label, arrow] of [['Previous bar style', '←'], ['Next bar style', '→']]) {
+          const button = page.getByRole('button', { name: label, exact: true });
+          assert.equal(await button.innerText(), arrow);
+          const bounds = await button.boundingBox();
+          assert.ok(bounds.width >= 44 && bounds.height >= 44);
+          assert.equal(await button.evaluate(el => getComputedStyle(el).borderTopWidth), '0px');
+        }
         await page.locator('#studio-previous').tap();
         assert.deepEqual(await activeMark(), [1, true, true, true]);
         assert.notEqual(await page.inputValue('#style-select'), 'ruler');

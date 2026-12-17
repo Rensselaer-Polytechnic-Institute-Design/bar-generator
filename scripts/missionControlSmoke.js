@@ -113,7 +113,7 @@ async function main() {
       else await exportTrigger.press('Enter');
       assert.equal(await exportTrigger.getAttribute('aria-expanded'), 'false');
       assert.equal(await page.locator('#export-blocked-note').isVisible(), true);
-      assert.equal(await page.locator('#artemis-information').count(), 1);
+      assert.equal(await page.locator('#bar-information-description a[href^="https://news.rpi.edu/"]').count(), 3);
       await page.screenshot({ path: path.join(evidence, `${engine}-${caseName}-exports.png`) });
       await exportTrigger.press('Escape');
       await page.screenshot({ path: path.join(evidence, `${engine}-${touch ? 'touch' : 'desktop'}-${reduce ? 'reduced' : 'normal'}-${fallback ? '2d' : 'gpu'}.png`) });

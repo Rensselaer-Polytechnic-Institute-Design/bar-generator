@@ -1,3 +1,10 @@
+## December 17 Artemis II credits and mobile navigation
+
+[About Artemis II](bar_information_cards.md) now links the three alumni and
+BOROMIR in the paragraph itself. The same credit appears in every theme.
+The mobile style switcher uses unboxed ← and → arrows with the existing
+button labels and touch targets. Artwork, motion and export rules are unchanged.
+
 ## December 17 mobile viewport and preview controls
 
 Compact Home uses the alphabetical list through 900 CSS px, or 1100 px

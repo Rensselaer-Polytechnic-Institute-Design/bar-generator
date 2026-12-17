@@ -1,5 +1,19 @@
 # Bar information cards
 
+## December 17, 2026 Artemis II credits
+
+One paragraph now links the three RPI graduates and the source of the lunar
+imagery in every color pair, including Mission Control. This replaces the nested
+disclosure and repeated image credit. The links retain their original destinations.
+
+[NASA’s splashdown record](https://www.nasa.gov/gallery/artemis-ii-splashdown-and-recovery/)
+confirms the date, time and crew. RPI describes
+[Reid Wiseman’s command of Artemis II](https://news.rpi.edu/2026/04/13/engineers-who-reached-moon-how-rpi-became-launchpad-stars)
+and [Paul McKee’s optical navigation work and Maeve Marshall’s support for the docking camera](https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back).
+The [BOROMIR project](https://github.com/the-astronot/boromir/blob/main/README.md)
+documents the open-source lunar renderer Marshall developed for her graduate
+work at RPI. The image credit is separate from the camera’s mission role.
+
 ## November 18, 2026 related issue batch
 
 Issues #212, #213, #216, #219, #222, #223 and #226 revise the About copy

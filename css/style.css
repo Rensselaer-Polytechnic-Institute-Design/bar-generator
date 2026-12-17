@@ -606,12 +606,10 @@ body {
   line-height: 1.5;
 }
 
-.bar_information .bar_information-credit {
-  display: none;
-  margin-top: 0.5rem;
-}
-
+/* Keep names together when they fit, but allow wrapping at high text zoom. */
 .bar_information a {
+  display: inline-block;
+  max-width: 100%;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -621,18 +619,6 @@ body {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
-
-body.theme-lunar .bar_information-credit { display: block; }
-
-.bar_information-details { margin-top: 0.5rem; }
-.bar_information-details[hidden] { display: none; }
-.bar_information-details summary { padding-block: 0.625rem; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
-.bar_information-details summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.bar_information-people { margin: 0; padding: 0; list-style: none; }
-.bar_information-people li + li { margin-top: 0.5rem; }
-.bar_information-people a { display: block; padding-block: 0.25rem; font-size: 0.75rem; line-height: 1.4; }
-.bar_information-people span { display: block; color: var(--text-secondary); font-size: 0.75rem; line-height: 1.4; }
-
 
 /* ─── Selects & Inputs ─── */
 

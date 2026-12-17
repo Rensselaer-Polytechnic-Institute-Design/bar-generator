@@ -288,19 +288,11 @@ body.theme-lunar .lunar_counter { margin-inline-end: 8rem; }
     -webkit-tap-highlight-color: transparent;
   }
   .studio_switcher button:not(#studio-current) {
-    border-radius: var(--control-radius);
-    border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+    padding: 0;
+    font-size: 1.5rem;
+    line-height: 1;
   }
   .studio_switcher button:active { background: color-mix(in srgb, currentColor 10%, transparent); }
-  .studio_switcher svg {
-    width: 1.25rem;
-    height: 1.25rem;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    fill: none;
-  }
   #studio-current { touch-action: pinch-zoom; user-select: none; overflow: hidden; border-radius: var(--control-radius); }
   #studio-position {
     display: flex;

@@ -37,8 +37,7 @@ test.each(Object.keys(descriptions))('%s retains its About content and native st
         replaceChildren(...children) {
           this.textContent = children.map(child => child.textContent ?? child).join('');
         }
-      },
-      '#artemis-information': { hidden: true, open: false } };
+      } };
     sync({ querySelector: selector => nodes[selector] });
     expect(nodes['#bar-information'].open).toBe(open);
     expect(nodes['#bar-information-title'].textContent).toBe(descriptions[style].title);

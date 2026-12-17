@@ -35,7 +35,6 @@ html[data-editor-size="large"] {
 html[data-editor-size="large"] #app-sidebar :is(.control-label, .control-header-label, .control_row-label,
   .custom-option-group-label, .control-hint, .color_guidance-button,
   .neural_model-details, .control_help-tooltip, .control_limit-message, .motion_speed-mark, .bar_information p,
-  .bar_information-details summary, .bar_information-people a, .bar_information-people span,
   .sidebar_scroll-cue) {
   font-size: var(--editor-large-label);
   line-height: 1.5;
@@ -46,7 +45,7 @@ html[data-editor-size="large"] #app-sidebar :is(.control-input, .control-select,
   .editor_size-label, .sidebar_more-option, .sidebar_section-toggle, .bar_information-toggle) { font-size: var(--editor-large-text); line-height: 1.5; }
 html[data-editor-size="large"] #app-sidebar :is(button, .custom-select-trigger,
   .custom-option, .control-input, .control-select, .slider_value-display, .slider_value-input,
-  summary, .bar_information a) {
+  summary) {
   min-height: var(--editor-large-target);
   height: auto;
 }
