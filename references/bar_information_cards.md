@@ -1,5 +1,21 @@
 # Bar information cards
 
+## December 17, 2026 Circles plain-language rewrite
+
+The owner found the Circles About text hard to follow. The card now says what
+the viewer sees and how it is made in everyday words: circles spaced apart,
+larger ones placed first at the most open of several random spots, smaller ones
+filling leftover gaps, and what Density and Variation change. It keeps the
+qualification that the pattern shows a placement process, not data. The earlier
+"best-candidate", "πr²" and "not optimal" wording is dropped from the card; the
+non-optimal caveat stays in [bar science notes](bar_science_notes.md).
+The copy says "spaced apart", not "never touch": a December 17 browser check
+found the smallest rendered circles can overlap by up to about 0.17 px after
+bounds fitting (12 Density/Variation settings, 5,569 circles).
+Sources inspected: `calculatePhaseParameters`, `executePackingPhase`,
+`calculatePlacementScore`, `executeGapFillingPhase` and `hasCollisionFast`
+(spacing multiplier 2.0) in `js/main.js`. The algorithm is unchanged.
+
 ## November 18, 2026 related issue batch
 
 Issues #212, #213, #216, #219, #222, #223 and #226 revise the About copy

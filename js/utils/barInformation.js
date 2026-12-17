@@ -43,7 +43,7 @@
   },
   "circles": {
     "title": "Circles",
-    "text": "A best-candidate packing process tests circle positions and scores the space around them, then fills smaller gaps. Circle area follows πr². Density and size variation control the search; the result is a geometric arrangement, not a mathematically optimal packing."
+    "text": "Circles scatters circles across the bar and keeps them spaced apart. Larger circles go first, each placed at whichever of several random spots has the most open space around it. Smaller circles then fill the leftover gaps. Density sets how much of the bar fills; Variation sets how much sizes differ. It shows a placement process, not data."
   },
   "numeric": {
     "title": "Numeric",
