@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "53ffecb75e9c2770c5e2dc8f91add0a45e4c4374c1e317ebeda27b85c01fdc5b",
+  "changeFingerprint": "2874b06c6f2569cc414f5a4993a5bb5fa0e3dee7ccc1fa8c1e688be56f4a9716",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -17,7 +17,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Rewrites only the Circles About card in curious, humble, relatable language: how circles are placed (largest first at the most open of several random spots, gaps filled after), the named method (Mitchell 1991 best-candidate sampling) and an authentic science connection (Yellott 1983, monkey retina cone spacing turns fine detail into noise, not moiré). Hedged with 'adapts' and 'resembles' because the app's variant differs and the bar models no retina; sources and differences are recorded in bar_information_cards.md. 57 words, within the existing 14-58 word card range.",
+      "rationale": "Renames the style 'Circles - Blue Noise' at the owner's request (menu, Home link names, About title; route and saved links unchanged) and uses the owner's rewritten About text with editorial fixes for accuracy: names Mitchell's 1991 best-candidate sampling, which the placement adapts, and Yellott's 1983 primate retina finding that even but irregular cone spacing turns fine detail into noise rather than false patterns. Curious, humble and specific; 'adapting' and 'resembles' hedge the differences. Sources and differences are in bar_information_cards.md. 56 words, within the existing 14-58 word card range. No naming-convention issue: 'RPI' and 'Rensselaer' are not used.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -25,7 +25,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Text content of one existing About card changes; the card is inserted as textContent as before. Layout, colors, fonts, controls, keyboard access and reduced motion are unchanged.",
+      "rationale": "The style name and one About card change. Chromium 1440x900: the bar style menu shows 'CIRCLES - BLUE NOISE' without overflow and the About heading wraps cleanly. 390x788 phone: the style switcher shows 'Circles - Blue Noise' on one line. Layout, colors, fonts, controls, keyboard access and reduced motion are unchanged.",
       "sources": [
         "design-principles",
         "color",
@@ -96,8 +96,8 @@
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-about-copy-clarification",
   "approvalRationale": "Changes only the wording of one About card to describe existing behavior more clearly. No bar treatment, color, asset, geometry or export change.",
-  "approvalEvidence": "Requested by the project owner in the project thread on December 17, 2026. No formal institutional approval claimed. User acceptance of the new wording is pending.",
-  "publicationScope": "Public generator Circles About card text and its documentation record.",
+  "approvalEvidence": "Text and name requested by the project owner in the project thread on December 17, 2026. No formal institutional approval claimed. User acceptance of the final wording is pending; the owner asked to hold merging until the next description.",
+  "publicationScope": "Public generator Circles style label (menu, Home marquee accessible names, About title), About card text and documentation record.",
   "checks": [
     {
       "name": "brand-policy",
@@ -112,7 +112,7 @@
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Headless Chromium 1440x900 on /generator/circles/ from a local server: the About card shows title 'Circles' and the new 57-word text exactly. In the same page, generateStaticPackedCircles at Density 10/50/95/100 x Variation 0/50/100 (5,569 circles) never overlapped before bounds fitting (min gap 0.03 px); after createBoundedCirclePatternGeometry the smallest overlapped by up to 0.17 px, so the copy makes no 'never touch' claim. Keyboard, contrast and reduced motion unaffected (text content only); not separately re-tested."
+      "evidence": "Headless Chromium on /generator/circles/ at 1440x900 and 390x788 from a local server: the menu, phone switcher and About title show 'Circles - Blue Noise'; the About card shows the new 56-word text exactly; screenshots inspected, no truncation. Home marquee links are named 'Open Circles - Blue Noise in the generator'. Earlier in this PR, 5,569 generated circles showed up to 0.17 px overlap after bounds fitting, so the copy makes no 'never touch' claim. Keyboard, contrast and reduced motion unaffected (text only); not separately re-tested."
     },
     {
       "name": "preview-export-parity",

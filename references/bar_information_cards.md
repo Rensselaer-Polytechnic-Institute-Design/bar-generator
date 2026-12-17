@@ -44,6 +44,28 @@ circles of varying radii in large-to-small phases and adds a gap-filling pass.
 is measured. The Density/Variation sentence and "not data" line were dropped
 for length; the controls stay labeled in the sidebar.
 
+### Owner rewrite and "Circles - Blue Noise" name, same day
+
+The owner supplied a rewrite and renamed the style "Circles - Blue Noise" in
+the style menu, Home marquee and About title. The route, `circles` value, URL
+parameters and saved links are unchanged. Editorial fixes to the owner's
+draft: the opening phrase now modifies "the generator" (not "circles"),
+"largest first" and "whichever of several random spots" are restored so the
+placement and gap-filling steps stay accurate, "effects" became the specific
+effect Yellott reported, and "primate" keeps the claim within the rhesus
+evidence. Final text (56 words):
+
+"Adapting Mitchell's 1991 best-candidate sampling, the generator places each
+circle, largest first, at whichever of several random spots has the most open
+space; smaller ones fill the gaps. The even but irregular spread resembles the
+cone cells outside the center of a primate retina, whose spacing turns fine
+detail into faint noise instead of false patterns."
+
+"Blue noise" names the spectral character of such even-but-irregular point
+sets (energy concentrated at high frequencies). Mitchell's paper describes the
+same goal as Poisson-disk-like, high-frequency sampling; the app's variant is
+not spectrally measured.
+
 ## November 18, 2026 related issue batch
 
 Issues #212, #213, #216, #219, #222, #223 and #226 revise the About copy

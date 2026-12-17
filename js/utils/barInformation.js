@@ -42,8 +42,8 @@
     "text": "Choose a note from C1 to C6. The scope shows whole periods of the synthesized signal with an adaptive time window. Notes use equal temperament at A4 = 440 Hz."
   },
   "circles": {
-    "title": "Circles",
-    "text": "Circles are placed largest first, each at whichever of several random spots has the most open space; smaller ones fill the gaps. This adapts Mitchell’s 1991 best-candidate sampling. Its even but irregular spread resembles the cone cells outside the center of a monkey retina, which Yellott found turn fine detail into faint noise instead of false ripples."
+    "title": "Circles - Blue Noise",
+    "text": "Adapting Mitchell’s 1991 best-candidate sampling, the generator places each circle, largest first, at whichever of several random spots has the most open space; smaller ones fill the gaps. The even but irregular spread resembles the cone cells outside the center of a primate retina, whose spacing turns fine detail into faint noise instead of false patterns."
   },
   "numeric": {
     "title": "Numeric",

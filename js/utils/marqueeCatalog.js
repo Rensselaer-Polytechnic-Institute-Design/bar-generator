@@ -31,7 +31,7 @@
   };
   const entries = [
     ['solid', 'Solid'], ['ruler', 'Ruler'], ['ticker', 'Ticker'],
-    ['binary', 'Binary'], ['waveform', 'Waveform'], ['circles', 'Circles'],
+    ['binary', 'Binary'], ['waveform', 'Waveform'], ['circles', 'Circles - Blue Noise'],
     ['nucleotide', 'Nucleotide'], ['numeric', 'Numeric'], ['morse', 'Morse Code'],
     ['circles-gradient', 'Circles Gradient'],
     ['grid', 'Grid'],
