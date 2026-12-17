@@ -10,7 +10,8 @@ sidebar edge, so it stays put when the design controls open or close.
 Because the control no longer sits below the artwork, desktop Fit no longer
 reserves space at the bottom, and the mark centers in the preview. Compact
 phone and tablet layouts are unchanged. Zoom levels, shortcuts and exports
-are unchanged.
+are unchanged. The route shells, Launcher prefetch, editor page, both
+stylesheets and main.js share one new cache revision.
 
 ## December 17 large-display Fit size
 
