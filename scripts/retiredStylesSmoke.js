@@ -39,7 +39,7 @@ const retired = ['gradient', 'lines', 'point-connect'];
     await page.goto(`${base}/generator/circles-gradient/`);
     await ready();
     assert.equal(await page.inputValue('#style-select'), 'circles-gradient');
-    assert.equal(await page.locator('#bar-information-title').textContent(), 'Circles Gradient');
+    assert.equal(await page.locator('#bar-information-title').textContent(), 'Halftone Gradient');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#mobile-menu-toggle').click();
     await page.locator('#bar-information-toggle').focus();

@@ -42,7 +42,7 @@
     "text": "Choose a note from C1 to C6. The scope shows whole periods of the synthesized signal with an adaptive time window. Notes use equal temperament at A4 = 440 Hz."
   },
   "circles": {
-    "title": "Circles - Blue Noise",
+    "title": "Blue Noise",
     "text": "Adapting Mitchell’s 1991 best-candidate sampling, the generator places each circle, largest first, at whichever of several random spots has the most open space; smaller ones fill the gaps. The even but irregular spread resembles the cone cells outside the center of a primate retina, whose spacing turns fine detail into faint noise instead of false patterns."
   },
   "numeric": {
@@ -54,8 +54,8 @@
     "text": "What changes when a network gets wider or deeper? Three inputs feed an untrained feedforward model with two outputs. Nodes apply tanh or sigmoid to weighted sums; filled centers show activation and dashed links mark negative weights. Changing inputs recomputes each layer."
   },
   "circles-gradient": {
-    "title": "Circles Gradient",
-    "text": "Inspired by ceramic frit on automotive glass, halftone circles create an apparent gradient in one color. Dark ceramic heats faster than clear glass during manufacturing; a gradual dot pattern softens that temperature transition and helps reduce optical distortion, or “lensing.” This pattern illustrates the idea without simulating heat flow."
+    "title": "Halftone Gradient",
+    "text": "Inspired by ceramic frit on automotive glass, halftone circles create an apparent gradient in one color. Dark ceramic heats faster than clear glass during manufacturing; a gradual dot pattern softens that temperature transition and helps reduce optical distortion, or “lensing.”"
   },
   "grid": {
     "title": "Grid",

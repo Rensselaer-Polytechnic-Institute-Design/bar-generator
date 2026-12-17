@@ -66,6 +66,18 @@ sets (energy concentrated at high frequencies). Mitchell's paper describes the
 same goal as Poisson-disk-like, high-frequency sampling; the app's variant is
 not spectrally measured.
 
+### Names "Blue Noise" and "Halftone Gradient", same day
+
+At the owner's request, Circles is now titled "Blue Noise" (replacing the
+interim "Circles - Blue Noise") and Circles Gradient is titled "Halftone
+Gradient" in the style menu, Home marquee link names, About titles and the
+Halftone Gradient control labels. Routes (`circles`, `circles-gradient`), URL
+parameters, element IDs, saved links and supplied asset filenames are
+unchanged. The owner also removed Halftone Gradient's closing sentence, "This
+pattern illustrates the idea without simulating heat flow." The remaining text
+still makes no thermal claim beyond the cited NuVision context ("inspired by",
+"helps reduce"); the tool has no thermal model or material parameters.
+
 ## November 18, 2026 related issue batch
 
 Issues #212, #213, #216, #219, #222, #223 and #226 revise the About copy
