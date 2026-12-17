@@ -3,11 +3,11 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "2cb11153f158e51886dd7b3523e1657720ca92ec1282df32edccbfe269f89187",
+  "changeFingerprint": "53ffecb75e9c2770c5e2dc8f91add0a45e4c4374c1e317ebeda27b85c01fdc5b",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "Explains the real system behind the Circles pattern in plain words so people understand what they are looking at, in line with documenting a pattern's underlying logic.",
+      "rationale": "Explains the real system behind the Circles pattern and ties it to documented science, in line with the Pattern page's call to document the underlying system so patterns teach as well as decorate.",
       "sources": [
         "home",
         "about-our-brand",
@@ -17,7 +17,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Rewrites only the Circles About card in curious, humble, relatable everyday language: what you see, how it is built, what Density and Variation change. Avoids jargon and hyperbole, keeps the 'not data' qualification, and makes no new scientific or optimality claim. 58 words, at the top of the existing 14-58 word card range. Says 'spaced apart' rather than 'never touch' because a browser check found the smallest rendered circles can overlap slightly, an already documented limitation.",
+      "rationale": "Rewrites only the Circles About card in curious, humble, relatable language: how circles are placed (largest first at the most open of several random spots, gaps filled after), the named method (Mitchell 1991 best-candidate sampling) and an authentic science connection (Yellott 1983, monkey retina cone spacing turns fine detail into noise, not moiré). Hedged with 'adapts' and 'resembles' because the app's variant differs and the bar models no retina; sources and differences are recorded in bar_information_cards.md. 57 words, within the existing 14-58 word card range.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -112,7 +112,7 @@
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Headless Chromium 1440x900 on /generator/circles/ from a local server: the About card shows title 'Circles' and the new 58-word text exactly; the card opened and was screenshotted. In the same page, generateStaticPackedCircles at Density 10/50/95/100 x Variation 0/50/100 (5,569 circles) never overlapped before bounds fitting (min gap 0.03 px), but after createBoundedCirclePatternGeometry the smallest circles overlapped by up to 0.17 px, so the copy avoids 'never touch'. Keyboard, contrast and reduced motion are unaffected because only text content changed; not separately re-tested."
+      "evidence": "Headless Chromium 1440x900 on /generator/circles/ from a local server: the About card shows title 'Circles' and the new 57-word text exactly. In the same page, generateStaticPackedCircles at Density 10/50/95/100 x Variation 0/50/100 (5,569 circles) never overlapped before bounds fitting (min gap 0.03 px); after createBoundedCirclePatternGeometry the smallest overlapped by up to 0.17 px, so the copy makes no 'never touch' claim. Keyboard, contrast and reduced motion unaffected (text content only); not separately re-tested."
     },
     {
       "name": "preview-export-parity",

@@ -16,6 +16,34 @@ Sources inspected: `calculatePhaseParameters`, `executePackingPhase`,
 `calculatePlacementScore`, `executeGapFillingPhase` and `hasCollisionFast`
 (spacing multiplier 2.0) in `js/main.js`. The algorithm is unchanged.
 
+### Best-candidate and retina references, same day
+
+On request, the card now names the algorithm and its link to vision science:
+"Circles are placed largest first, each at whichever of several random spots
+has the most open space; smaller ones fill the gaps. This adapts Mitchell's 1991
+best-candidate sampling. Its even but irregular spread resembles the cone cells
+outside the center of a monkey retina, which Yellott found turn fine detail into
+faint noise instead of false ripples." (57 words.)
+
+- Mitchell, D. P. (1991). [Spectrally optimal sampling for distribution ray
+  tracing](https://history.siggraph.org/?p=120583). *Computer Graphics* 25(4),
+  SIGGRAPH '91. Section 4 adds each sample by generating several random
+  candidates and keeping the one farthest from its nearest existing point, and
+  cites Yellott for the same arrangement in monkey photoreceptors.
+- Yellott, J. I. Jr. (1983). Spectral consequences of photoreceptor sampling in
+  the rhesus retina. *Science* 221(4608), 382-385,
+  [doi:10.1126/science.6867716](https://doi.org/10.1126/science.6867716). Extrafoveal
+  cones scatter detail above their Nyquist limit into broadband noise rather
+  than moiré.
+
+"Adapts" is deliberate: the app uses a fixed candidate count per phase
+(25-45, not Mitchell's growing count), scores candidates by weighted nearest
+gap, edge distance and local density rather than nearest distance alone, places
+circles of varying radii in large-to-small phases and adds a gap-filling pass.
+"Resembles" is deliberate: the bar is not a model of a retina and no spectrum
+is measured. The Density/Variation sentence and "not data" line were dropped
+for length; the controls stay labeled in the sidebar.
+
 ## November 18, 2026 related issue batch
 
 Issues #212, #213, #216, #219, #222, #223 and #226 revise the About copy

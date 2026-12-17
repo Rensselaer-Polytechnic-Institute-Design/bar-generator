@@ -43,7 +43,7 @@
   },
   "circles": {
     "title": "Circles",
-    "text": "Circles scatters circles across the bar and keeps them spaced apart. Larger circles go first, each placed at whichever of several random spots has the most open space around it. Smaller circles then fill the leftover gaps. Density sets how much of the bar fills; Variation sets how much sizes differ. It shows a placement process, not data."
+    "text": "Circles are placed largest first, each at whichever of several random spots has the most open space; smaller ones fill the gaps. This adapts Mitchell’s 1991 best-candidate sampling. Its even but irregular spread resembles the cone cells outside the center of a monkey retina, which Yellott found turn fine detail into faint noise instead of false ripples."
   },
   "numeric": {
     "title": "Numeric",
