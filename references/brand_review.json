@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-17",
-  "reviewer": "OpenAI GPT-6 via Codex, self-review",
+  "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "405e9d3f45e83007312a97210374ef04707927faefa1bad4e97385859433be8c",
+  "changeFingerprint": "4517bc93574f3e465de893ad44e700307f05ea9106ffe2a104d491e2be51e9c3",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "Sharing lets a recipient investigate a real pattern and edit their own copy. The actual editor, its controls and its artwork demonstrate the system.",
+      "rationale": "Keeps the generated bar the focus on large displays by giving it calm surrounding space instead of filling the monitor, in line with a technically precise, easy-to-use tool.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Editable design, Copy link and Share distinguish the composition from a downloaded file. The UI explains who can see the inputs, how to copy manually and how to shorten long data. RPI and Rensselaer Union names are unchanged.",
+      "rationale": "No interface text changes. project_status.md and bar_science_notes.md describe the cap in plain, specific language and state it is a viewing choice, not an official size rule.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "A separate link group precedes file settings in Export. It uses the existing grid, RPIGeist labels, RPIGeistMono URL, neutral contrast, square controls and focus states. Manual selection remains inside the scroll area with the heading fixed. The fade follows remaining content and the mobile dock retains its reduced-motion behavior. Unsupported embeds keep the existing file actions alone.",
+      "rationale": "Design Principles describe clean, spacious layouts with ample clear space for supporting contexts. The editor preview now caps the Fit mark at 1200 CSS px wide so wide and high-resolution screens keep space around the logo. Colors, fonts, controls, keyboard access and reduced motion are unchanged. Laptop and phone layouts fit below the cap and render as before.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "Compact links use the existing sanitized controls, permitted color pairs and seeded model. A single restore keeps paused Ticker positions. Well Modes and Rabi no longer replay the manual reset toggle. Motion preferences and Quantum pause apply on receipt. No new geometry, scientific equations, assets, palette, music access or export permissions. The official vectors, fixed 500 × 36 design space, clear space and distinct still and motion export conventions remain in force.",
+      "rationale": "Only the preview's uniform fitted scale changes; letterforms, the 250 x 18 bar domain, spacing and coordinates are unchanged and scaled uniformly. Clear space around the mark grows. Preview zoom never enters header or SVG/PNG/GIF export transforms, so output is unchanged. Zoom remains 100-400% of the Fit baseline.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -44,18 +44,36 @@
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "The three inherited draft review images are standalone editor screenshots with sample data. No photography, video, audio, seal, athletics, mascot or email changes.",
+      "rationale": "No photography, video, seal, spirit mark, email or gallery material changes.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "No new source assets or permission changes. Copy and Share reuse the unmodified pinned Feather SVG geometry under third_party/feather/LICENSE. Licensing questions in references/asset_licensing.md remain open. No private host imagery or implementation is included.",
+      "rationale": "No asset, font or license changes.",
       "sources": []
     },
     "governance": {
-      "status": "not-applicable",
-      "rationale": "No changes to brand policy, source captures, instruction files, tool adapters or enforcement. The checks exercise sharing, restoration, export and existing restrictions.",
-      "sources": []
+      "status": "reviewed",
+      "rationale": "Brand sources, policy and guard are unchanged. Records the cap in project_status.md and bar_science_notes.md (replacing the earlier no-cap note) and refreshes this review.",
+      "sources": [
+        "home",
+        "about-our-brand",
+        "who-we-are",
+        "naming-conventions",
+        "voice-tone",
+        "design-principles",
+        "logo-system",
+        "the-bar",
+        "seal",
+        "color",
+        "typography",
+        "pattern",
+        "video",
+        "photography",
+        "spirit-marks",
+        "inspiration-gallery-1",
+        "email-signature"
+      ]
     }
   },
   "blockingConflicts": [],
@@ -72,53 +90,43 @@
       "B09",
       "B10"
     ],
-    "disposition": "B01–B10 retain existing restrictions. Sharing supplies controls to the same generator. No additional logo or color choices, organization lockups, media usage, or approvals are implied. Interface text uses the existing neutral surfaces under B04."
+    "disposition": "The preview size cap does not rely on any interpretation currently open in B01-B10. It does not change the official geometry (B02) or add edge paint (B03)."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-interface-change",
-  "approvalRationale": "Local integration of existing controls and supported patterns. No proposed exception, third-party distribution or new institutional asset use.",
-  "approvalEvidence": "The owner requested production release and live testing after the local laptop walkthrough of d386cd3d with the paired preview. The subsequent integration retains the already released sidebar spacing from #289. No institutional approval claimed.",
-  "publicationScope": "Release the public generator through PR #291 and its existing GitHub Pages deployment. The companion host release is handled separately. Public content includes the inherited editor screenshots with sample data and no private host materials.",
+  "approvalStatus": "not-required-for-preview-viewing-size",
+  "approvalRationale": "Changes only how large the editor preview draws the unchanged mark at 100%. No bar treatment, color, asset, geometry or export change.",
+  "approvalEvidence": "Requested by the project owner in issue #293. No formal institutional approval claimed. User acceptance of the preview is pending.",
+  "publicationScope": "Public generator preview Fit scale, its unit tests, documentation and before/after review screenshots of the generator preview.",
   "checks": [
     {
       "name": "brand-policy",
       "result": "passed",
-      "evidence": "Self-review against the November 17 captured pages. Checked source coverage and the current tree against origin/main using npm run check:brand."
+      "evidence": "Brand guard passed with the recorded changed-file fingerprint."
     },
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "Node 22 ran 1,325 Jest tests in 108 suites, including fixed compact codes, malformed fields, hidden data, legacy state, cache consistency and palette checks."
+      "evidence": "All 1,330 tests passed across 108 suites on Node 22.23.5 after merging main at a47c0ed."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Inspected phone, landscape and desktop Export layouts. Chromium and WebKit exercised 320, 390, 844, 900, 901 and 1440 pixel widths. Checked the design notice and link action contrast, existing file actions, focus, fixed header and reduced motion."
-    },
-    {
-      "name": "interaction",
-      "result": "passed",
-      "evidence": "designLinkStandaloneSmoke verified keyboard copy, simulated cancellation and denied clipboard selection, closed state, active playback, receiver reduced motion, schema coverage and oversized recovery. designLinkSmoke exercised branded copy, reload, unpaired parent rejection and Launcher reset in Chromium and WebKit. Local paired tests additionally checked invalid codes, clearing large inputs from the address and preserving unrelated navigation."
+      "evidence": "Chromium on the Union route: the fitted mark measured 1675 px wide at 2209x1305 before and 1200 px after; 2560x1440 and 3840x2160 also cap at 1200 px. 1440x900 (953 px), 1280x720 (795 px) and 390x788 (328 px) are unchanged. Zoom to 200% and 400% and back to Fit worked with no page errors. Before/after screenshots reviewed."
     },
     {
       "name": "preview-export-parity",
-      "result": "passed",
-      "evidence": "Compact reopened settings and captured SVG matched for seeded Circles, Ticker, Wave Quantum, Well Modes, Rabi and a multi-series graph. Legacy shareSmoke compared real SVG downloads for all 23 routed styles. exportMenuHierarchySmoke exercised PNG, JPG, SVG and ZIP downloads. No claim of per-pixel comparison across all possible inputs."
+      "result": "not-applicable",
+      "evidence": "Unchanged output: preview zoom and fit do not enter header or export transforms; no renderer or export code changed."
     },
     {
-      "name": "live-host",
+      "name": "webkit-and-physical-devices",
       "result": "pending",
-      "evidence": "Verify query retention and the signed-out authentication route, installed production host and physical devices separately. Use sample data."
-    },
-    {
-      "name": "physical-devices",
-      "result": "pending",
-      "evidence": "Browser checks on macOS used emulated dimensions and scripted share and clipboard outcomes. Physical phones, native system sheets and assistive technology remain unverified."
+      "evidence": "WebKit and real high-resolution displays were not available in this session."
     },
     {
       "name": "user-acceptance",
-      "result": "passed",
-      "evidence": "After the local review on December 17 at d386cd3d the owner requested release and production testing. The paired Binary preview was exercised. No claim of owner testing on other devices or of installed host verification."
+      "result": "pending",
+      "evidence": "Awaiting the owner's preview test."
     }
   ]
 }

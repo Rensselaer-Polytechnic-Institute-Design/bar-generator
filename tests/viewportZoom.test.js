@@ -1,4 +1,4 @@
-const { getFitLayout, getNextZoom, getPanBounds, anchorPan, clampZoom } = require('../js/utils/viewportZoom');
+const { getFitLayout, getNextZoom, getPanBounds, anchorPan, clampZoom, MAX_FIT_MARK_WIDTH } = require('../js/utils/viewportZoom');
 
 for (const [width, height] of [[320, 512], [390, 788], [844, 334], [1140, 844], [3140, 1384]]) {
   test(`Fit preserves the whole mark and control space in ${width}×${height}`, () => {
@@ -13,10 +13,26 @@ for (const [width, height] of [[320, 512], [390, 788], [844, 334], [1140, 844], 
   });
 }
 
-test('a large display gets a larger fitted mark without an arbitrary size cap', () => {
-  const large = getFitLayout(3140, 1384);
-  expect(large.scale).toBeGreaterThan(getFitLayout(1140, 844).scale);
-  expect(150.911 * large.scale).toBeCloseTo(large.usableHeight);
+test('a larger display gets a larger fitted mark up to the content-width cap', () => {
+  const laptop = getFitLayout(1088, 844);
+  expect(laptop.scale).toBeGreaterThan(getFitLayout(928, 664).scale);
+  expect(250 * laptop.scale).toBeLessThan(MAX_FIT_MARK_WIDTH);
+});
+
+for (const [width, height] of [[1857, 1249], [2208, 1384], [3488, 2104], [3140, 1384]]) {
+  test(`Fit caps the mark at ${MAX_FIT_MARK_WIDTH}px wide on a ${width}×${height} canvas`, () => {
+    const layout = getFitLayout(width, height);
+    expect(250 * layout.scale).toBeCloseTo(MAX_FIT_MARK_WIDTH);
+    expect(150.911 * layout.scale).toBeLessThan(layout.usableHeight);
+  });
+}
+
+test('zoom still enlarges from the capped Fit baseline', () => {
+  const layout = getFitLayout(3488, 2104);
+  const bounds = getPanBounds(layout, 4);
+  expect(250 * layout.scale * 4).toBeCloseTo(4 * MAX_FIT_MARK_WIDTH);
+  expect(bounds.maxX).toBeGreaterThan(0);
+  expect(getPanBounds(layout, 1)).toEqual({ minX: -0, maxX: 0, minY: -0, maxY: 0 });
 });
 
 test('button stops remain useful from custom values and at both limits', () => {
