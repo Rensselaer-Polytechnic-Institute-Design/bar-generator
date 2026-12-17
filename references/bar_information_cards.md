@@ -89,6 +89,28 @@ Nucleotide drops "not standard molecular symbols" at the owner's request:
 "Shapes represent A–T/U and C–G pairing." The test that required that phrase now
 checks only the remaining qualifications (30–50 bases, not complete genes).
 
+### Ring Wavefunction for a high school reader, same day
+
+At the owner's request, the card is rewritten for a high school student:
+
+"Picture one quantum particle moving freely around a perfect ring. Quantum
+physics treats it as a wave, and only whole numbers of waves fit around a ring.
+This bar mixes three: 3 and 7 waves going one way, 4 going the other. The three
+ribbons are three views of one wave, not the particle's path or measured data.
+The view scrolls so it loops." (64 words; longer than the 58-word guide because
+it keeps the required scrolling-view disclosure from quantum_model.md.)
+
+Mapping to the model in [quantum_model.md](quantum_model.md): "moving freely"
+is the free particle (no potential); "whole numbers of waves fit" is the
+periodic boundary that allows only integer modes; "3 and 7 ... one way, 4 ...
+the other" are modes 3, 7 and −4 with equal weights; "three views of one wave"
+are the 0°, 60° and 120° phase projections of one complex amplitude; "the view
+scrolls so it loops" is the scrolling coordinate chart. Dropped for readability:
+"normalized", the projection angles, the 4.28 s cycle, "phase-convention-
+dependent", "not probability density" and the ribbon-thickness note. The model
+and drawing are unchanged; those details remain in quantum_model.md. The unit
+test now checks the plain-language qualifications instead.
+
 ## November 18, 2026 related issue batch
 
 Issues #212, #213, #216, #219, #222, #223 and #226 revise the About copy

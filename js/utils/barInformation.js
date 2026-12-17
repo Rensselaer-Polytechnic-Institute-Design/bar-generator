@@ -87,7 +87,7 @@
   },
   "wave-quantum": {
     "title": "Ring Wavefunction",
-    "text": "One normalized free-particle wavefunction on an ideal periodic ring combines equal-weight modes −4, 3 and 7. Three phase projections use 0°, 60° and 120°. A scrolling coordinate view unwraps one circumference and repeats in 4.28 seconds at 1×. These phase-convention-dependent amplitudes are not particle paths, probability density or measured data. Ribbon thickness and display time are drawing choices."
+    "text": "Picture one quantum particle moving freely around a perfect ring. Quantum physics treats it as a wave, and only whole numbers of waves fit around a ring. This bar mixes three: 3 and 7 waves going one way, 4 going the other. The three ribbons are three views of one wave, not the particle’s path or measured data. The view scrolls so it loops."
   },
   "runway": {
     "title": "Runway",

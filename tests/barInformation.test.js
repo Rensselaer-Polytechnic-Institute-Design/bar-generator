@@ -89,7 +89,7 @@ test('concise explanations retain scientific and approval qualifications', () =>
     nucleotide: [/30–50 bases/, /not complete genes/],
     numeric: [/approximation/, /dots per column/, /decimal point/],
     'neural-network': [/untrained/, /weighted sums/, /negative weights/],
-    'wave-quantum': [/normalized/, /ideal periodic ring/, /−4, 3 and 7/, /0°, 60° and 120°/, /scrolling coordinate/, /4.28 seconds at 1×/, /not particle paths, probability density or measured data/],
+    'wave-quantum': [/quantum particle/, /perfect ring/, /whole numbers of waves/, /3 and 7 waves going one way, 4 going the other/, /three views of one wave/, /not the particle’s path or measured data/, /view scrolls/],
     runway: [/painted markings on an airport runway/, /RPI Flying Club identity/],
     lunar: [/April 10, 2026/, /8:07 p.m. EDT/, /BOROMIR/, /Maeve Marshall/]
   };
