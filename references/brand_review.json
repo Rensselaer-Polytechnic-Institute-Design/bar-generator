@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "OpenAI GPT-6 via Codex, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "d6e0a48845d4313ef9dec29f34311cbb930f197a089e4cceffc41a60ec55bed2",
+  "changeFingerprint": "405e9d3f45e83007312a97210374ef04707927faefa1bad4e97385859433be8c",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -77,8 +77,8 @@
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-interface-change",
   "approvalRationale": "Local integration of existing controls and supported patterns. No proposed exception, third-party distribution or new institutional asset use.",
-  "approvalEvidence": "No institutional approval claimed. Approval of the preceding visual release does not cover this sharing integration.",
-  "publicationScope": "Local review only. No publication of the sharing revisions, installation of a host block or distribution of private material.",
+  "approvalEvidence": "The owner requested production release and live testing after the local laptop walkthrough of d386cd3d with the paired preview. The subsequent integration retains the already released sidebar spacing from #289. No institutional approval claimed.",
+  "publicationScope": "Release the public generator through PR #291 and its existing GitHub Pages deployment. The companion host release is handled separately. Public content includes the inherited editor screenshots with sample data and no private host materials.",
   "checks": [
     {
       "name": "brand-policy",
@@ -108,7 +108,7 @@
     {
       "name": "live-host",
       "result": "pending",
-      "evidence": "Signed-out authentication, query retention and installed production host behavior require coordinated verification before rollout. Use sample data."
+      "evidence": "Verify query retention and the signed-out authentication route, installed production host and physical devices separately. Use sample data."
     },
     {
       "name": "physical-devices",
@@ -117,8 +117,8 @@
     },
     {
       "name": "user-acceptance",
-      "result": "pending",
-      "evidence": "The local sharing integration awaits owner review. The drafts remain separate from the released editor changes."
+      "result": "passed",
+      "evidence": "After the local review on December 17 at d386cd3d the owner requested release and production testing. The paired Binary preview was exercised. No claim of owner testing on other devices or of installed host verification."
     }
   ]
 }

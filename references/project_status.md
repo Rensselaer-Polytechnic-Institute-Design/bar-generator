@@ -1,25 +1,26 @@
-## December 17 compact sharing integration under local review
+## December 17 editable design links
 
-PR #292 shipped the editor panels and color pairs at `c0d8e7fd`. The
-separate local integration combines that release with draft #291 at
-`a3917d68`. Sharing has not been released. A single cache revision covers
-the route shells, Launcher prefetch, editor styles and sharing scripts.
+PR #291 integrates compact sharing with the editor from #292 and the
+sidebar spacing from #289. A single cache revision covers the route shells,
+Launcher prefetch, editor styles and sharing scripts. The accessibility
+stylesheet retains its updated spacing revision.
 
 The [link contract](share_links.md) covers editable copies, data handling
 and compatibility. The link controls sit above image settings inside the
 existing Export scroll area. Both layouts show a selected URL when automatic
 copy fails. Embedded sharing requires the direct parent handshake. Older
 embeds retain file actions. Returning to the Launcher clears the host code.
-The draft fixes stale routes after style changes, oversized edits, inactive
+The integration fixes stale routes after style changes, oversized edits, inactive
 Numeric drafts, and phase resets during Ticker, Well Modes and Rabi restore.
 
 Local Chromium and WebKit checks covered the paired address and reload,
 the routed field inventory, seeded and paused artwork, graphs, legacy links,
 keyboard access and a simulated cancellation and clipboard denial. The
-earlier screenshots in draft #291 illustrate its original UI. The local
-integration adds an Editable design group and disclosure. Verify the
+earlier screenshots in #291 illustrate its original UI. The release
+adds an Editable design group and disclosure. Verify the
 deployed sign-in flow, query handling and physical devices separately.
-Owner acceptance and publication of sharing remain pending.
+The owner requested release after reviewing the paired laptop preview.
+Brand Hub installation and production checks are tracked separately.
 
 ## December 17 editor panels and color pairs
 
@@ -42,6 +43,33 @@ The early dismissal was observed in Chromium and WebKit. Both completed
 the original synthetic taps, so the missed click on the reported device
 remains a physical-device retest. No change to export eligibility, saved
 values, generated artwork, geometry or available styles.
+
+## December 17 desktop sidebar spacing scale
+
+The desktop sidebar's spacing now comes from the `:root` tokens in
+`css/style.css`. Gaps are measured between visible content (text,
+borders, fields and slider thumbs), not layout boxes.
+
+| Token | Desktop | Large controls | Use |
+| --- | --- | --- | --- |
+| `--control-field-gap` | 1rem | 1.5rem | Between controls, and below a section header's rule |
+| `--control-section-gap` | 1.5rem | 1.5rem | From the last control to the next section header |
+| `--control-label-gap` | 0.5rem | 0.625rem | Label to field or slider thumb; header text to its rule |
+| `--control-hint-gap` | 0.375rem | 0.375rem | Field to its hint, or slider thumb to its marks |
+| `--slider-height` / `--slider-thumb-height` | 1.5rem / 1.125rem | 3rem / 2rem | Slider hit area and visible thumb |
+
+Adjacent switches, such as Loop and Reverse, stay a 0.25rem group as
+introduced in #290. Sliders keep their taller hit areas but cancel the
+extra height with negative block margins, so the thumb sits exactly one
+gap from its neighbors; previously a slider added 7px below itself. The
+divider above Parameters now spans one section gap, as Motion does; it
+was 33px. Section headers use the field and label tokens instead of 16px
+and 8px. Speed marks reserve room for their tick. In large-control mode
+the Color pair row no longer sits 10px closer to Bar style.
+
+The compact editor below 1100px keeps its own tighter spacing from
+`css/studio.css` (#290) and is not changed here. `scripts/controlSpacingSmoke.js`
+checks every bar style in the desktop and large-control layouts.
 
 ## December 16 shared editor controls and About scrolling
 
