@@ -9,6 +9,24 @@
   --studio-touch: 2.75rem;
 }
 
+/* Both layouts scroll the content inside Export, leaving its controls anchored. */
+.export_scroll { scroll-padding-bottom: var(--studio-fade); }
+#save-menu::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  height: var(--studio-fade);
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--menu-surface))
+    bottom / 100% min(100%, var(--export-remaining, 0px)) no-repeat;
+  opacity: 0;
+}
+#save-menu[data-more]::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  #save-menu::after { transition: opacity 160ms ease; }
+}
+
 .studio_mobile, #studio-grip { display: none; }
 
 /* Preserve the organization’s name in the desktop picker and its selected value. */
@@ -710,21 +728,6 @@
       animation: studioSelect 280ms var(--studio-ease);
     }
   }
-  #save-menu::after {
-    content: '';
-    position: absolute;
-    z-index: 2;
-    inset: auto 0 0;
-    height: var(--studio-fade);
-    pointer-events: none;
-    background: linear-gradient(transparent, var(--menu-surface))
-      bottom / 100% min(100%, var(--export-remaining, 0px)) no-repeat;
-    opacity: 0;
-  }
-  #save-menu[data-more]::after { opacity: 1; }
-  @media (prefers-reduced-motion: no-preference) {
-    #save-menu::after { transition: opacity 160ms ease; }
-  }
   /* Settings and actions share one scrollport, independent of the heading.
      Reserve the same height when a format becomes available or a job begins. */
   .export_scroll {
@@ -732,11 +735,11 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: max-content 1fr;
-    scroll-padding-bottom: var(--studio-fade);
     touch-action: pan-y pinch-zoom;
     scrollbar-width: none;
   }
-  .export_menu :is(.export_actions, .export_settings) {
+  .export_scroll:has(.export_design:not([hidden])) { grid-template-rows: max-content max-content 1fr; }
+  .export_menu :is(.export_actions, .export_settings, .export_design) {
     padding: var(--studio-section) var(--studio-inset);
     min-width: 0;
   }
@@ -820,8 +823,8 @@
     .export_settings .export_choice:has(input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
   }
 
-  .export_menu .export_actions { gap: var(--studio-gap); }
-  .export_actions .save-option {
+  .export_menu :is(.export_actions, .export_design) { gap: var(--studio-gap); }
+  :is(.export_actions, .export_design) .save-option {
     min-height: var(--studio-touch);
     padding-inline: 0.5rem;
     border-color: var(--border-color);
@@ -853,6 +856,13 @@
     .export_scroll:has(.export_settings:not([hidden])) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: 1fr;
+    }
+    .export_scroll:has(.export_design:not([hidden])) { grid-template-rows: max-content 1fr; }
+    .export_menu .export_design {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      column-gap: calc(2 * var(--studio-inset));
     }
     .export_settings:not([hidden]) + .export_actions {
       grid-auto-rows: 1fr;

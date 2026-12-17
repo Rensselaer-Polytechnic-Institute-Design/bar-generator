@@ -8,6 +8,30 @@ unchanged. Zoom still reaches 400% of the Fit baseline, and pan bounds
 still use the real canvas area. Preview zoom never enters exports, so SVG,
 PNG and GIF output, geometry and saved values are unchanged.
 
+## December 17 editable design links
+
+PR #291 integrates compact sharing with the editor from #292 and the
+sidebar spacing from #289. A single cache revision covers the route shells,
+Launcher prefetch, editor styles and sharing scripts. The accessibility
+stylesheet retains its updated spacing revision.
+
+The [link contract](share_links.md) covers editable copies, data handling
+and compatibility. The link controls sit above image settings inside the
+existing Export scroll area. Both layouts show a selected URL when automatic
+copy fails. Embedded sharing requires the direct parent handshake. Older
+embeds retain file actions. Returning to the Launcher clears the host code.
+The integration fixes stale routes after style changes, oversized edits, inactive
+Numeric drafts, and phase resets during Ticker, Well Modes and Rabi restore.
+
+Local Chromium and WebKit checks covered the paired address and reload,
+the routed field inventory, seeded and paused artwork, graphs, legacy links,
+keyboard access and a simulated cancellation and clipboard denial. The
+earlier screenshots in #291 illustrate its original UI. The release
+adds an Editable design group and disclosure. Verify the
+deployed sign-in flow, query handling and physical devices separately.
+The owner requested release after reviewing the paired laptop preview.
+Brand Hub installation and production checks are tracked separately.
+
 ## December 17 editor panels and color pairs
 
 The four compact tools switch directly on activation. A press on Export

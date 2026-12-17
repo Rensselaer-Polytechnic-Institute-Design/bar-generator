@@ -234,7 +234,7 @@ test('same-page shared and legacy restoration refresh action state after the com
     animationTime: 0, DEFAULT_MOTION_ENABLED: false, MOTION_ENABLED_BY_STYLE: { ticker: false, waveform: false },
     styleSupportsMotion: style => ['ticker', 'waveform'].includes(style),
     matchMedia: () => ({ matches: false }), location: { search: '' },
-    resetAnimationClock: jest.fn(), quantumModel: require('../js/utils/quantumModel'),
+    launcherSampling: false, resetAnimationClock: jest.fn(), quantumModel: require('../js/utils/quantumModel'),
     quantumStudyControls: { settingPhase: prefix => Number(h.fields[`${prefix}-phase`].value), restoreSettingPhase: jest.fn(), pause: jest.fn(), sync: jest.fn(), select: jest.fn(), readQuery: jest.fn() },
     quantumControls: { select: () => {}, pause: jest.fn(), sync: jest.fn() },
     applyUrlParameters() {

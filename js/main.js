@@ -3495,6 +3495,7 @@ function handleClickOutside(event) {
 }
 
 function setExportVisible(open) {
+  if (!open) window.barShareController?.resetSharing();
   saveMenu.inert = !open;
   saveMenu.classList.toggle('hidden', !open);
   saveButton.setAttribute('aria-expanded', String(open));
@@ -6885,6 +6886,7 @@ function getSharePatternRandom(...values) {
 function setupShareLinks() {
   if (!window.BarShareState) return;
   window.BarShareState.initialize({
+    sampling: launcherSampling,
     sanitize: sanitizeBarText,
     capture: () => ({ seed: sharePatternSeed, phase: liveMotionPhase, time: window.animationTime,
       notes: currentStaffNotes, duration: currentNoteDuration }),
@@ -6893,6 +6895,8 @@ function setupShareLinks() {
       sharePatternSeed = state.seed;
       currentStaffNotes = window.MusicStyle.normalizeNotes(state.notes);
       currentNoteDuration = state.duration;
+      // Restore the captured position once. Pausing stops advancement, including
+      // for reduced motion, without resetting the restored clock a second time.
       resetAnimationClock(state.time);
       liveMotionPhase = styleSupportsMotion(styleSelect.value) ? state.phase : 0;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6900,7 +6904,6 @@ function setupShareLinks() {
         const toggle = document.getElementById(`${style}-motion-toggle`);
         MOTION_ENABLED_BY_STYLE[style] = !!(toggle && toggle.checked && !reduce);
         if (toggle) toggle.checked = MOTION_ENABLED_BY_STYLE[style];
-        if (styleSelect.value === style && !MOTION_ENABLED_BY_STYLE[style]) resetAnimationClock();
       }
       lastWaveformScopeTimestamp = 0;
       updateWaveformScopeControls();
@@ -6917,7 +6920,7 @@ function setupShareLinks() {
       // Historical share links open Quantum paused. Local Undo preserves transport.
       if (options.local && quantumRunning && !reduce) document.getElementById('quantum-motion-toggle').checked = true;
       window.quantumControls.sync();
-  window.quantumStudyControls.sync();
+      window.quantumStudyControls.sync();
       resetCirclePatternCache();
     },
     refresh: () => {
