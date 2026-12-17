@@ -4,14 +4,14 @@
     'numeric', 'morse', 'nucleotide', 'circles-gradient', 'grid',
     'neural-network', 'triangle-grid', 'triangles',
     'fibonacci-sequence', 'union', 'wave-quantum', 'well-modes', 'rabi',
-    'runway', 'lunar', 'truss', 'music', 'graph'
+    'runway', 'lunar', 'truss', 'graph'
   ]);
 
   // Availability for testing does not promote a bar into the Home catalog.
-  const UNDER_CONSTRUCTION_STYLE_VALUES = new Set(['music', 'graph', 'truss', 'well-modes', 'rabi']);
+  const UNDER_CONSTRUCTION_STYLE_VALUES = new Set(['graph', 'truss', 'well-modes', 'rabi']);
 
-  const UNAVAILABLE_STYLE_VALUES = new Set([
-  ]);
+  // The composer is retained in source, but no public entry may select it.
+  const UNAVAILABLE_STYLE_VALUES = new Set(['music']);
 
   const ROUTABLE_STYLE_VALUES = new Set(
     Array.from(AVAILABLE_STYLE_VALUES).filter(style => !UNAVAILABLE_STYLE_VALUES.has(style))

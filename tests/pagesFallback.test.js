@@ -10,6 +10,13 @@ describe('GitHub Pages fallback routing', () => {
     expect(inferPagesBasePath('/css/style.css', 'tennitech.github.io')).toBe('/');
   });
 
+  test('Music bookmarks and style queries recover to Solid under a Pages prefix', () => {
+    const options = { hostname: 'tennitech.github.io' };
+    const target = '/repo/generator/solid/?colorMode=white';
+    expect(getPagesFallbackRedirectUrl('/repo/generator/music/', '?colorMode=white', options)).toBe(target);
+    expect(getPagesFallbackRedirectUrl('/repo/generator/', '?style=music&colorMode=white', options)).toBe(target);
+  });
+
   test('rewrites legacy generator aliases onto valid style routes', () => {
     expect(
       getPagesFallbackRedirectUrl('/rpi-logo-generator/generator/staff/', '?colorMode=red', {

@@ -15,12 +15,13 @@ const base = process.env.RPI_SITE_URL || 'http://127.0.0.1:8000';
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       await page.goto(`${base}/generator/waveform/`);
       await page.waitForFunction(() => window.SidebarScrollCue && document.querySelector('[data-scroll-cue]'));
-      await page.locator('#p5-container canvas').waitFor();
+      await page.locator('#p5-container canvas[data-preview-ready="true"]').waitFor();
+      await page.locator('#p5-container .entrance_ascii').waitFor({ state: 'hidden' });
       if (width <= 900) await page.locator('#mobile-menu-toggle').click();
       const cue = page.locator('[data-scroll-cue]');
       await cue.waitFor({ state: 'visible' });
       assert.equal(await cue.getAttribute('aria-hidden'), 'true');
-      for (const theme of ['black', 'white', 'red']) {
+      for (const theme of ['black', 'white', 'white-on-red']) {
         await page.selectOption('#color-mode-select', theme, { force: true });
         await page.waitForFunction(() => !document.querySelector('.theme_scan'));
         const fade = await cue.evaluate(el => {
@@ -66,13 +67,20 @@ const base = process.env.RPI_SITE_URL || 'http://127.0.0.1:8000';
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       const themeControl = page.locator('#color-mode-select');
       const customTheme = page.locator('#color-mode-select + button');
-      const activeTheme = await customTheme.isVisible() ? customTheme : themeControl;
+      const activeTheme = width <= 900 ? page.locator('#studio-color')
+        : await customTheme.isVisible() ? customTheme : themeControl;
       await activeTheme.scrollIntoViewIfNeeded();
       assert.ok(await activeTheme.evaluate(el => {
         const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
         return el === hit || el.contains(hit);
       }), 'theme control remains reachable through the fade');
-      await activeTheme.focus(); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Escape');
+      await activeTheme.focus();
+      if (width <= 900) {
+        await page.keyboard.press('Enter');
+        await page.locator('#studio-choices [aria-pressed="true"]').waitFor();
+      }
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('Escape');
       await page.evaluate(() => SidebarScrollCue.init());
       assert.equal(await page.locator('[data-scroll-cue]').count(), 1);
       await page.setViewportSize({ width: 1280, height: 1200 });

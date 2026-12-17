@@ -83,3 +83,22 @@ test('only a stationary single-finger tap invokes dismissal; a pinch or drag doe
   send('pointerup', 1);
   expect(callbacks.onTap).toHaveBeenCalledTimes(1);
 });
+
+test('only deliberate single-finger horizontal swipes step through styles', () => {
+  const { send, callbacks } = setup();
+  callbacks.onSwipe = jest.fn();
+  for (const [x, y] of [[-72, 3], [88, 6], [30, 1], [70, 50]]) {
+    send('pointerdown', 1);
+    send('pointermove', 1, x, y);
+    send('pointerup', 1, x, y);
+  }
+  send('pointerdown', 1);
+  send('pointerdown', 2, 30, 10);
+  send('pointerup', 2);
+  send('pointerup', 1, 90);
+  send('pointerdown', 1);
+  send('pointermove', 1, 90);
+  send('pointercancel', 1);
+  send('pointerup', 1, 90);
+  expect(callbacks.onSwipe.mock.calls).toEqual([[1], [-1]]);
+});

@@ -31,6 +31,7 @@ async function checkSidebarEdge(page, compact) {
       zoomHidden: !zoom.getClientRects().length,
       dockDivider: stylesheet.borderTopStyle === 'solid' && stylesheet.borderTopColor !== 'rgba(0, 0, 0, 0)',
       dockButtonInset: button.top - actions.top,
+      dockButtonHeight: button.height,
       headerBottom: header.bottom, scrollTop: scroller.top,
       actionsTop: actions.top, footerBottom: footer.bottom,
       toggleReachable: toggle.contains(document.elementFromPoint(button.x + button.width / 2, button.y + button.height / 2))
@@ -39,7 +40,7 @@ async function checkSidebarEdge(page, compact) {
   assert.ok(edge.toggleReachable, JSON.stringify(edge));
   if (compact) {
     assert.ok(Math.abs(edge.bottom - edge.actionsTop) < 1 && edge.bodyScroll === 0, JSON.stringify(edge));
-    assert.ok(edge.previewClear && edge.zoomHidden && edge.dockDivider && edge.dockButtonInset >= 12, JSON.stringify(edge));
+    assert.ok(edge.previewClear && edge.zoomHidden && edge.dockDivider && edge.dockButtonInset >= 8 && edge.dockButtonHeight >= 44, JSON.stringify(edge));
     if (!edge.portrait) assert.ok(Math.abs(edge.top) < 1 && edge.topSurface, JSON.stringify(edge));
     assert.ok(edge.footerBottom <= edge.actionsTop + 1, JSON.stringify(edge));
   } else {
@@ -88,7 +89,8 @@ async function measure(page) {
       counter: getComputedStyle(counter).display === 'none' ? null : box(counter),
       button: box(button),
       toggle: box(document.getElementById('mobile-menu-toggle')),
-      actionOrder: [...document.querySelector('.header-actions').children].map(el => el.id || el.className),
+      actionOrder: [...document.querySelector('.header-actions').children]
+        .filter(el => el.getClientRects().length).map(el => el.id || el.className),
       control: {
         x: cr.x + parseFloat(c.paddingLeft),
         right: cr.right - parseFloat(c.paddingRight)
@@ -114,9 +116,18 @@ function check(m, compact) {
   assert.equal(m.ellipsis, 'clip');
   assert.equal(m.overflow, false);
   assert.equal(m.pageOverflow, false);
-  assert.deepEqual(m.actionOrder, ['header_icon-button', 'save-section', 'mobile-menu-toggle']);
-  assert.ok(m.button.right <= m.toggle.x - 7, JSON.stringify(m));
-  assert.ok(m.github.width > 0 && m.github.right < m.button.x, JSON.stringify(m));
+  if (compact) {
+    const repositoryVisible = !(m.sidebarExpanded && m.viewport.width > m.viewport.height);
+    assert.deepEqual(m.actionOrder, [...(repositoryVisible ? ['header_icon-button'] : []),
+      'studio-style', 'studio-color', 'mobile-menu-toggle', 'save-section']);
+    assert.ok(m.toggle.right < m.button.x && m.button.width >= 44 && m.button.height >= 44, JSON.stringify(m));
+    assert.ok(m.actions.x === 0 && m.actions.width === m.viewport.width, JSON.stringify(m));
+    if (repositoryVisible) assert.ok(m.github.width >= 44 && m.github.x > m.title.right, JSON.stringify(m));
+  } else {
+    assert.deepEqual(m.actionOrder, ['header_icon-button', 'save-section', 'mobile-menu-toggle']);
+    assert.ok(m.button.right <= m.toggle.x - 7, JSON.stringify(m));
+    assert.ok(m.github.width > 0 && m.github.right < m.button.x, JSON.stringify(m));
+  }
   assert.ok(m.title.x >= 0 && m.title.right <= m.viewport.width && m.title.y >= 0 && m.title.bottom <= m.header.bottom);
   if (compact) {
     assert.ok(m.title.width >= 44 && m.title.height >= 44, JSON.stringify(m));
@@ -258,7 +269,7 @@ function check(m, compact) {
       await p.evaluate(() => document.fonts.ready);
       const early = await measure(p);
       await nav;
-      await p.locator('#p5-container canvas').waitFor();
+      await p.locator('#p5-container canvas[data-preview-ready="true"]').waitFor();
       await p.waitForTimeout(60);
       const ready = await measure(p);
       for (const key of ['title', 'button', 'toggle', 'brand', 'actions']) for (const axis of ['x', 'y', 'width', 'height']) assert.ok(Math.abs(ready[key][axis] - early[key][axis]) < 0.6, `first-paint ${width} ${theme} ${key}.${axis}: ${early[key][axis]} → ${ready[key][axis]}`);
@@ -287,7 +298,7 @@ function check(m, compact) {
       check(m, compact);
       if (c.embedded) assert.equal(await target.locator('#save-button-label').innerText(), 'Export');
       if (engine === 'chromium') {
-        await target.locator('#save-button').focus();
+        await target.locator(compact ? '#studio-color' : '#save-button').focus();
         await page.keyboard.press('Tab');
         assert.equal(await target.evaluate(() => document.activeElement.id), 'mobile-menu-toggle');
       } else {

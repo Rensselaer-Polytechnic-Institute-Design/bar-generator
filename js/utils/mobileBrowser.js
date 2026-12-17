@@ -19,11 +19,6 @@
     }
   }, true);
 
-  const closeControls = document.getElementById('mobile-controls-close');
-  if (closeControls) closeControls.addEventListener('click', () => {
-    document.getElementById('mobile-menu-toggle')?.click();
-  });
-
   let themeColor = document.querySelector('meta[name="theme-color"]');
   if (!themeColor) {
     themeColor = document.createElement('meta');
@@ -60,7 +55,8 @@
     const introBackground = body.classList.contains('has-logo-animation')
       ? (document.getElementById('logo-animation-overlay')?.style.getPropertyValue('--intro-background') || '#000000')
       : null;
-    const bottomBackground = introBackground || getComputedStyle(visibleSurface).backgroundColor;
+    const dock = touchLayout.matches && document.getElementById('studio-dock');
+    const bottomBackground = introBackground || getComputedStyle(dock || visibleSurface).backgroundColor;
     // Safari's top tint follows the header, not the controls sheet at the
     // bottom. Keep that bottom surface independent for toolbar/overscroll fill.
     const background = introBackground || getComputedStyle(

@@ -52,7 +52,8 @@ const evidence = process.env.RPI_EVIDENCE_DIR || '/tmp/rpi-color-picker';
     await styleTrigger.click();
     assert.equal(await page.locator('#color-guidance').getAttribute('open'), null);
     await page.keyboard.press('End');
-    for (const value of ['music','graph','truss']) {
+    assert.equal(await page.locator('#style-select-options [data-value="music"]').count(), 0);
+    for (const value of ['graph','truss']) {
       const item = page.locator(`#style-select-options [data-value="${value}"]`); await item.hover();
       assert.equal(await item.locator('.select_availability-hint').evaluate(e=>getComputedStyle(e).visibility), 'visible');
       const box=await item.boundingBox(); await page.mouse.click(box.x+10,box.y+box.height/2);

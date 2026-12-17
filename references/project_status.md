@@ -1,3 +1,72 @@
+## December 16 shared editor controls and About scrolling
+
+Compact panels have straight edges. The zoom menu, switches, sliders and
+picker rows use the desktop control radius and borders, with larger touch
+targets on compact screens. Zoom marks the current preset, including Fit.
+Switches indicate state with thumb position and color. A keyboard outline
+replaces the previous focus dot.
+
+About uses the full width below its heading. When the description overflows,
+each edge fades only while text remains in that direction. On systems with
+overlay scrollbars, a narrow indicator tracks reading position. The controls,
+About heading and toolbar stay in place as the description scrolls.
+Opening More options hides the parameter fade. The menu leaves its trigger
+clear, opening beside it on short landscape screens with About expanded.
+The size preference retains its accessible description and switch state.
+
+## December 16 editor scrolling and Export
+
+The launcher and editor use a fixed viewport. The alphabetical list,
+sidebar, popovers and Export options scroll independently when needed.
+Only the grip above a portrait sidebar title resizes or dismisses the sheet
+by dragging. Export and Done sit outside the scroll area. The bottom fade
+tracks remaining content, including changes to progress and available actions.
+
+Compact Export keeps native radio groups for Composition, Background and
+Size. The last two use segmented controls. Wide compact displays place
+settings and actions side by side. The preview fits in the remaining space
+above the sheet and is hidden if that space is too short for the mark.
+The export model, original vectors, filters, dimensions and file policies
+are unchanged. Testing on a physical phone is pending.
+
+## December 16 Music visibility
+
+Music is hidden at the owner's request. The launcher, style pickers and
+style navigation exclude it. Old Music links and saved selections open
+Solid and retain valid theme settings. The composer, renderer, export
+logic and model tests remain in the repository. See [Music](music_bar.md).
+
+## December 16 compact launcher and editor
+
+The compact launcher starts with bar samples. Pause and Browse by name sit
+below the lanes. In the alphabetical view, the moving scene is inert and each
+row is one link, including the sample and arrow. The list retains each
+example's settings and pauses lane movement while open. Reduced motion
+keeps the lanes still and hides playback.
+
+The compact editor groups Styles, Color, Adjust and Export in a persistent
+dock. The portrait sheet expands from its handle. Landscape uses a side
+panel. Both keep the preview visible while choosing a style, changing a
+theme or editing parameters. Styles without editable parameters open their
+explanation in Adjust. Report a Problem is in More options on compact layouts.
+A horizontal swipe at Fit changes style. Above Fit, one finger pans and two
+fingers zoom. Visible arrows in portrait offer a tap alternative.
+
+A percentage menu replaces the zoom strips. On compact screens it sits next
+to the repository link, leaving the preview centered across the available
+width. On desktop it opens from the lower right of the workspace. Its
+presets, step buttons and percentage entry all use the existing fit scale.
+
+Touch and mouse share the parameter listboxes and native backing values.
+Compact lists open over the sheet using the Popover API to escape scroll
+clipping. Older browsers can fall back to system menus. Export fades at
+the lower edge only while there is content below. Layout motion, button
+feedback and desktop hover and disclosure transitions respect reduced motion.
+Rendering, scientific coordinates, playback clocks, filtering, export
+settings and permissions stay on their existing paths. Browser emulation covers touch, simulated
+keyboard height and rotation. Physical devices and owner acceptance remain
+pending.
+
 ## December 16 Waveform Snap to Waveform
 
 Waveform's Type slider still blends neighboring shapes by default. Four

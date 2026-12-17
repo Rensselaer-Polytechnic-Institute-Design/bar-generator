@@ -4,11 +4,79 @@ const { chromium, webkit } = require('playwright');
 const engine = process.env.RPI_BROWSER || 'chromium';
 const base = process.env.RPI_SITE_URL || 'http://127.0.0.1:8765';
 const evidence = `/tmp/rpi-bar-information-${engine}`;
+async function checkReadingAndMenus(browser) {
+  for (const [width, height] of [[320, 568], [390, 844], [844, 390], [1280, 540], [1280, 800]]) {
+    const mobile = width < 900;
+    const page = await browser.newPage({ viewport: { width, height }, hasTouch: mobile, reducedMotion: 'reduce' });
+    page.setDefaultTimeout(8000);
+    await page.goto(base + '/generator/well-modes/?colorMode=gold');
+    await page.locator('#p5-container canvas').waitFor();
+    if (mobile) await page.locator('#mobile-menu-toggle').tap();
+    const cue = page.locator('[data-scroll-cue]');
+    const more = page.locator('#sidebar-more-toggle');
+    const menu = page.locator('.sidebar_more-panel');
+    const preference = page.locator('#editor-size-toggle');
+    const about = page.locator('#bar-information-toggle');
+    const content = page.locator('#bar-information-content');
+    const reader = page.locator('.bar_information-reader');
+    const activate = target => mobile ? target.tap() : target.click();
+    const checkMenu = async () => {
+      const box = await menu.boundingBox();
+      const anchor = await more.boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= width + 1 && box.y >= 0 && box.y + box.height <= height
+        && (box.y + box.height < anchor.y || box.x + box.width < anchor.x),
+        JSON.stringify({ width, height, box, anchor }));
+      assert.ok(await menu.evaluate(el => el.scrollHeight <= el.clientHeight + 1), 'all four actions fit');
+      assert.equal(await cue.isVisible(), false, 'More must hide the control fade');
+    };
+    for (const expanded of [false, true]) {
+      if (expanded) await activate(about);
+      await cue.waitFor({ state: 'visible' });
+      await activate(more);
+      await checkMenu();
+      await activate(preference);
+      assert.equal(await preference.getAttribute('aria-checked'), 'true');
+      await checkMenu();
+      await preference.press('Space');
+      assert.equal(await preference.getAttribute('aria-checked'), 'false');
+      await activate(more);
+      await menu.waitFor({ state: 'hidden' });
+    }
+    if (height === 800) {
+      assert.equal(await reader.getAttribute('data-overflow'), null, 'no cue on fully visible text');
+    } else {
+      await page.locator('.bar_information-reader[data-overflow]').waitFor();
+      const read = () => reader.evaluate(el => ['--read-above', '--read-below'].map(key => parseFloat(el.style.getPropertyValue(key))));
+      const [above, below] = await read();
+      assert.ok(above === 0 && below > 0);
+      const position = () => page.evaluate(() => [scrollY, document.getElementById('sidebar-scroll').scrollTop,
+        document.getElementById('bar-information-toggle').getBoundingClientRect().top]);
+      const start = await position();
+      await content.focus();
+      await page.keyboard.press('End');
+      await page.waitForFunction(() => document.querySelector('.bar_information-reader').style.getPropertyValue('--read-below') === '0px');
+      assert.ok((await read())[0] > 0, 'the top edge indicates hidden text');
+      assert.deepEqual(await position(), start, 'only the paragraph moved');
+    }
+    await activate(about);
+    const reverse = page.locator('#well-reverse-toggle');
+    const initial = await reverse.isChecked();
+    assert.ok((await reverse.boundingBox()).height >= (mobile ? 44 : 32));
+    await activate(page.locator('label[for="well-reverse-toggle"]'));
+    assert.equal(await reverse.isChecked(), !initial);
+    await reverse.press('Space');
+    assert.equal(await reverse.isChecked(), initial);
+    console.log(engine, width, height, 'About, More and switches passed');
+    await page.close();
+  }
+}
+
 (async () => {
   await fs.mkdir(evidence, {recursive:true});
   const browser = await ({chromium, webkit}[engine]).launch();
   const errors = [];
   try {
+    await checkReadingAndMenus(browser);
     const page = await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
     page.on('pageerror' ,error=>{ errors.push(error.message); console.error(error.message); });
     page.on('console',message=>{if(message.type()==='error') console.error(message.text());});

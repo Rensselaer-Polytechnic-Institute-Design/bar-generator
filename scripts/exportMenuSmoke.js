@@ -69,10 +69,10 @@ const evidence = process.env.RPI_EVIDENCE_DIR;
       assert(box.x >= 0 && box.x + box.width <= width + 1);
       assert(box.y >= 0 && box.y + box.height <= height + 1);
       for (const id of ['save-png', 'save-svg', 'save-loop-gif', 'copy-png']) {
-        await page.locator(`#${id}`).evaluate(el => { document.getElementById('save-menu').scrollTop = el.offsetTop; });
+        await page.locator(`#${id}`).evaluate(el => { document.getElementById('export-scroll').scrollTop = el.offsetTop; });
         const target = await page.locator(`#${id}`).boundingBox(); assert(target.height >= 44);
       }
-      await page.locator('#save-menu').evaluate(el => { el.scrollTop = 0; });
+      await page.locator('#export-scroll').evaluate(el => { el.scrollTop = 0; });
       assert.equal(await page.evaluate(() => scrollX), 0, 'the export menu must not pan the page');
       if (evidence) await page.screenshot({ path: `${evidence}/${engine}-${width}.png` });
       await page.keyboard.press('Escape');

@@ -43,7 +43,13 @@ const evidence = process.env.RPI_HEADER_EVIDENCE || '/tmp/bar-header-home-eviden
    assert.equal(await trigger.isVisible(),false);
    assert.equal(await trigger.textContent(),'Why not...');
    await more.scrollIntoViewIfNeeded();
-   await page.locator('#report-problem-btn').focus(); await page.keyboard.press('Tab');
+   const tab=engine==='webkit' && process.platform==='darwin' ? 'Alt+Tab' : 'Tab';
+   if(width<900) {
+    await more.focus();
+    await page.keyboard.press('Shift+'+tab);
+    assert.notEqual(await page.evaluate(()=>document.activeElement.id),'sidebar-more-toggle');
+   } else await page.locator('#report-problem-btn').focus();
+   await page.keyboard.press(tab);
    assert.equal(await page.evaluate(()=>document.activeElement.id),'sidebar-more-toggle');
    assert.ok((await more.boundingBox()).height>=44);
    await more.focus(); await page.keyboard.press('Enter');

@@ -78,10 +78,13 @@ test.each(['square','circle','diamond','triangle'])('SVG uses exactly the canoni
   expect(drawn).toEqual(geometry.notes.map(n=>n.points));
 });
 
-test('Music is selectable only in Under Construction, with labeled native controls and no autoplay animation', () => {
+test('Music has no selectable option or public route but retains its composer', () => {
   const html=fs.readFileSync(require.resolve('../generator/index.html'),'utf8');
-  const group=html.match(/<optgroup label="Under Construction">([\s\S]*?)<\/optgroup>/)[1];
-  expect(group).toContain('<option value="music">Music</option>');
+  const routes = require('../js/utils/generatorRoutes');
+  expect(html).not.toMatch(/<option\b[^>]*value="music"/);
+  expect(routes.ROUTABLE_STYLE_VALUES.has('music')).toBe(false);
+  expect(routes.UNDER_CONSTRUCTION_STYLE_VALUES.has('music')).toBe(false);
+  expect(routes.buildGeneratorPath('music', '/')).toBe('/generator/solid/');
   const panel=html.slice(html.indexOf('<div id="staff-group"'),html.indexOf('<div id="graph-group"'));
   expect((panel.match(/<button [^>]*data-note=/g)||[]).length).toBe(14);
   expect(panel).toContain('aria-live="polite"');

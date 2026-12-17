@@ -36,7 +36,7 @@
     const isolated = isolateFragment(markup, row.id + '-');
     preview.innerHTML = '<svg viewBox="0 0 ' + width + ' ' + barHeight + '" focusable="false">' + isolated + '</svg>';
   }
-  function decorate(row, select, option) {
+  function decorate(row, select, option, prefix = 'sample-') {
     const isStyle = select.id === 'style-select';
     const isDirection = select.id === 'triangles-direction-select';
     if ((!isStyle && !isDirection) || option.disabled) return;
@@ -48,7 +48,7 @@
     } else if (isStyle) {
       const markup = sample(option.value);
       if (!markup) return;
-      const isolated = isolateFragment(markup, 'sample-' + option.value + '-');
+      const isolated = isolateFragment(markup, prefix + option.value + '-');
       visual.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 18" focusable="false">${isolated}</svg>`;
     } else {
       const transforms = { 'down-right': '', 'up-right': 'translate(0 24) scale(1 -1)',

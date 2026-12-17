@@ -111,10 +111,9 @@ second dimension; a sliding pulse-duration scan is not a particle path. Cards
 identify Under Construction status and do not imply RPI experimental results or
 brand-library approval. Model sources and limits: [quantum studies](quantum_studies.md).
 
-## November 11 Music availability
+## December 16 Music availability
 
-Music now has an implemented piano-roll composer and a truthful About entry.
-It stays under Under Construction until owner approval; this supersedes only
-the earlier Music-unavailable statement. The card explains semitone lanes,
+The Music card and composer are retained in the code but unavailable in the
+editor, including Under Construction. The card explains semitone lanes,
 onset/duration, rests, equal temperament and silent static exports. Sources and
 validation limits are recorded in [music_bar.md](music_bar.md).

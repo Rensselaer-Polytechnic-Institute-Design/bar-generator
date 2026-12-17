@@ -8,7 +8,7 @@ test('style dropdown pins Rensselaer Union and keeps the other styles alphabetic
     const options = [...match[2].matchAll(/<option value="([^"]+)"[^>]*>([^<]+)<\/option>/g)];
     const [first, ...rest] = options;
     if (match[1] === 'Organizations') {
-      expect(first.slice(1)).toEqual(['union', 'RENSSELAER UNION']);
+      expect(first.slice(1)).toEqual(['union', 'Rensselaer Union']);
     }
     const alphabetized = match[1] === 'Organizations' ? rest : options;
     const names = alphabetized.map(option => option[2]);
