@@ -117,8 +117,6 @@ let saveMenu;
 let savePngButton;
 let saveSvgButton;
 let saveLoopGifButton;
-let styleSelectLabel;
-let colorModeSelectLabel;
 let reportProblemLabel;
 let reportProblemBtn;
 let bugReportDialog;
@@ -148,16 +146,6 @@ const DEFAULT_SAVE_MENU_COPY = {
     label: 'GIF',
     description: 'Looping animation'
   }
-};
-const DEFAULT_INTERFACE_COPY = {
-  styleLabel: 'BAR STYLE',
-  colorLabel: 'COLOR THEME',
-  reportProblem: 'Report a Problem'
-};
-const MISSION_CONTROL_INTERFACE_COPY = {
-  styleLabel: 'SIGNAL',
-  colorLabel: 'DISPLAY MODE',
-  reportProblem: 'Report Anomaly'
 };
 let lunarCounterRoot = null;
 let lunarCounterToggle = null;
@@ -208,8 +196,7 @@ let oscillatorGains = {
   pulse: null
 };
 let pulseWorkletNode = null;
-let mobileSidebarFocusFrame = 0;
-let lastFocusedElement = null; // For accessibility focus management
+let mobileStudio;
 let bugReportLastFocusedElement = null;
 
 // Color scheme management
@@ -565,25 +552,9 @@ function getWorkspaceDisplaySize() {
   };
 }
 
-const AVAILABLE_STYLE_VALUES = new Set([
-  'solid', 'ruler', 'ticker', 'binary', 'waveform', 'circles',
-  'numeric', 'morse', 'nucleotide', 'circles-gradient', 'grid',
-  'neural-network', 'triangle-grid', 'triangles',
-  'fibonacci-sequence', 'union', 'wave-quantum', 'well-modes', 'rabi',
-  'runway', 'lunar', 'truss', 'music', 'graph'
-]);
-
-const UNAVAILABLE_STYLE_VALUES = new Set([
-]);
-
-const ROUTABLE_STYLE_VALUES = new Set(
-  Array.from(AVAILABLE_STYLE_VALUES).filter(style => !UNAVAILABLE_STYLE_VALUES.has(style))
-);
-
+// First paint, link routing and the live renderer must agree on availability.
 function normalizeStyleValue(style) {
-  if (style === 'staff') return 'solid';
-  if (style === 'matrix') return 'solid';
-  return ROUTABLE_STYLE_VALUES.has(style) ? style : 'solid';
+  return window.GeneratorRoutes.normalizeStyleValue(style);
 }
 
 const RESETTABLE_GROUP_STYLE_MAP = {
@@ -1600,7 +1571,7 @@ function buildGitHubIssueUrl() {
     '',
     '### Context',
     `- Style: ${payload.styleLabel}`,
-    `- Color theme: ${colorThemeLabel}`,
+    `- Color pair: ${colorThemeLabel}`,
     `- Viewport: ${payload.viewport}`,
     `- URL: ${payload.stateUrl}`,
     `- User agent: ${payload.userAgent}`,
@@ -1862,6 +1833,7 @@ function syncResponsiveLayoutMode() {
     appSidebar.classList.toggle('sidebar-collapsed', desktopSidebarWasCollapsed);
   }
 
+  mobileStudio?.setCompact(isCompactLayout);
   lastCompactLayoutState = isCompactLayout;
   return true;
 }
@@ -1914,11 +1886,13 @@ function scheduleResponsiveCanvasResize(delay = RESPONSIVE_CANVAS_RESIZE_SETTLE_
 
 function syncResponsiveWorkspaceSizing() {
   responsiveWorkspaceSyncFrame = 0;
-  const controls = document.querySelector('.workspace-controls');
-  if (controls) {
-    const controlsStyle = getComputedStyle(controls);
-    previewControlSpace = controlsStyle.display === 'none' || controlsStyle.position === 'static'
-      ? 0 : controls.offsetHeight + (parseFloat(controlsStyle.bottom) || 0) + 16;
+  // Only reserve space below the artwork. Compact zoom lives in the header.
+  const controls = document.getElementById('zoom-controls');
+  const switcher = document.getElementById('studio-switcher');
+  if (controls && switcher) {
+    const position = getComputedStyle(controls);
+    previewControlSpace = position.position === 'fixed' ? switcher.offsetHeight
+      : controls.offsetHeight + (parseFloat(position.bottom) || 0) + 16;
   }
   syncViewportHeightVar();
   syncResponsiveLayoutMode();
@@ -2161,7 +2135,30 @@ function setup() {
   // Zoom is an inspection scale relative to the fitted viewport, not export size.
   if (zoomInBtn) zoomInBtn.addEventListener('click', () => stepPreviewZoom(1));
   if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => stepPreviewZoom(-1));
-  if (zoomResetBtn) zoomResetBtn.addEventListener('click', fitPreview);
+  const zoomMenu = document.getElementById('zoom-controls');
+  const closeZoom = () => {
+    zoomMenu.open = false;
+    zoomMenu.querySelector('summary').focus({ preventScroll: true });
+  };
+  if (zoomMenu) {
+    zoomResetBtn.addEventListener('click', () => { fitPreview(); closeZoom(); });
+    zoomMenu.querySelectorAll('[data-zoom]').forEach(button => {
+      button.addEventListener('click', () => { setZoomLevel(Number(button.dataset.zoom) / 100); closeZoom(); });
+    });
+    const dismiss = event => {
+      if (zoomMenu.open && !zoomMenu.contains(event.target)) zoomMenu.open = false;
+    };
+    document.addEventListener('pointerdown', dismiss, true);
+    document.addEventListener('focusin', dismiss);
+    document.addEventListener('keydown', event => {
+      if (!zoomMenu.open || event.key !== 'Escape') return;
+      event.preventDefault();
+      if (document.activeElement === zoomLevelDisplay) {
+        zoomLevelDisplay.value = String(Math.round(zoomTargetLevel * 100));
+      }
+      closeZoom();
+    }, true);
+  }
   if (zoomLevelDisplay) {
     const applyInput = () => {
       const raw = zoomLevelDisplay.value.trim();
@@ -2177,8 +2174,12 @@ function setup() {
     });
     zoomLevelDisplay.addEventListener('blur', updateZoomControls);
     zoomLevelDisplay.addEventListener('keydown', event => {
-      if (event.key === 'Enter') { applyInput(); zoomLevelDisplay.blur(); }
-      if (event.key === 'Escape') { event.preventDefault(); zoomLevelDisplay.blur(); }
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        applyInput();
+        zoomLevelDisplay.blur();
+        closeZoom();
+      }
       if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
         event.preventDefault();
         stepPreviewZoom(event.key === 'ArrowUp' ? 1 : -1);
@@ -2247,8 +2248,6 @@ function setup() {
   sidebarScroll = document.getElementById('sidebar-scroll');
   setupHeaderLogoAnimationTrigger();
   mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-  styleSelectLabel = document.getElementById('style-select-label');
-  colorModeSelectLabel = document.getElementById('color-mode-select-label');
   reportProblemBtn = document.getElementById('report-problem-btn');
   reportProblemLabel = document.getElementById('report-problem-label');
   bugReportDialog = document.getElementById('bug-report-dialog');
@@ -2444,7 +2443,7 @@ function setup() {
   if (mobileMenuToggle) {
     mobileMenuToggle.addEventListener('click', function (e) {
       e.preventDefault();
-      toggleMobileMenu();
+      toggleMobileMenu('adjust');
     });
   }
 
@@ -2499,48 +2498,18 @@ function setup() {
   // Use pointerdown so taps still produce normal click events for the controls themselves.
   document.addEventListener('pointerdown', handleClickOutside, true);
 
-  // Focus trap and Escape key support for sidebar
+  // The editor and dock are siblings. Keep both in the page's tab order.
   appSidebar.addEventListener('keydown', function (e) {
-    // Only trap focus in compact layout when the sidebar is active.
     if (isCompactLayoutViewport() && !appSidebar.classList.contains('active')) return;
 
-    // Handle Escape to close in compact layout only.
-    if (e.key === 'Escape' && isCompactLayoutViewport()) {
+    if (e.key === 'Escape' && !e.defaultPrevented && isCompactLayoutViewport()) {
       e.stopPropagation();
       toggleMobileMenu();
-      return;
-    }
-
-    // Handle Tab to trap focus
-    if (e.key === 'Tab') {
-      const focusableContent = getSidebarFocusableElements();
-
-      if (focusableContent.length === 0) return;
-
-      const first = focusableContent[0];
-      const last = focusableContent[focusableContent.length - 1];
-
-      if (e.shiftKey) { // Shift + Tab
-        if (document.activeElement === first) {
-          last.focus();
-          e.preventDefault();
-        }
-      } else { // Tab
-        if (document.activeElement === last) {
-          first.focus();
-          e.preventDefault();
-        }
-      }
     }
   });
 
-  // Setup save functionality - use delegation for robustness
-  document.addEventListener('click', function (e) {
-    const btn = e.target.closest('#save-button');
-    if (btn) {
-      toggleSaveMenu(e);
-    }
-  });
+  // All dock actions commit on click, including native keyboard activation.
+  saveButton?.addEventListener('click', toggleSaveMenu);
 
   if (savePngButton) {
     savePngButton.addEventListener('click', handleSavePngClick);
@@ -3067,6 +3036,12 @@ function setup() {
   if (!launcherSampling) setupLunarSplashdownCounter();
   setupShareLinks();
   if (launcherSampling) return;
+  mobileStudio = window.MobileStudio.create({
+    sidebar: appSidebar, scroller: sidebarScroll, adjust: mobileMenuToggle, styleSelect, colorModeSelect,
+    resize: syncResponsiveWorkspaceSizing, setExportVisible,
+    previewLayout: () => zoomLevel === 1 ? window.viewportZoomUtils.getFitLayout(width, height, previewControlSpace) : null
+  });
+  mobileStudio.setCompact(isCompactLayoutViewport());
   window.randomizeHistory = window.RandomizeHistory?.initialize({
     snapshots: window.barShareController,
     afterRestore: () => { updateUrlParameters(); window.URLState?.flush(); },
@@ -3092,7 +3067,7 @@ function setup() {
       if (!saveButton || saveButton.disabled) return false;
       saveButton.click();
       if (saveMenu?.classList.contains('hidden')) return false;
-      saveMenu.querySelector('button:not([disabled]):not([hidden]), input:not([disabled])')?.focus();
+      saveMenu.querySelector('button:not([disabled]):not([hidden], #studio-export-close), input:not([disabled])')?.focus();
       return true;
     },
     playback: () => {
@@ -3485,54 +3460,15 @@ function resetCirclePatternCache() {
   if (!launcherSampling) redraw();
 }
 
-function getSidebarFocusableElements() {
-  if (!appSidebar) return [];
-  return Array.from(appSidebar.querySelectorAll('button, summary, [href], input, select, textarea, [tabindex]'))
-    .filter(element => !element.disabled
-      && element.tabIndex >= 0
-      && element.getClientRects().length > 0
-      && getComputedStyle(element).visibility !== 'hidden');
-}
-
-function toggleMobileMenu() {
-  if (mobileSidebarFocusFrame) cancelAnimationFrame(mobileSidebarFocusFrame);
-  mobileSidebarFocusFrame = 0;
-  const isCompactLayout = isCompactLayoutViewport();
-
-  if (isCompactLayout) {
-    const isActive = appSidebar.classList.contains('active');
-    if (!isActive) {
-      // Opening sidebar in compact overlay layout
-      lastFocusedElement = document.activeElement;
-      appSidebar.classList.add('active');
-      if (mobileMenuToggle) mobileMenuToggle.setAttribute('aria-expanded', 'true');
-
-      mobileSidebarFocusFrame = requestAnimationFrame(() => {
-        mobileSidebarFocusFrame = 0;
-        if (!appSidebar.classList.contains('active') || !isCompactLayoutViewport() || appSidebar.contains(document.activeElement)) return;
-        const firstFocusable = getSidebarFocusableElements()[0];
-        if (firstFocusable) firstFocusable.focus({ preventScroll: true });
-      });
-    } else {
-      // Closing sidebar in compact overlay layout
-      appSidebar.classList.remove('active');
-
-      if (lastFocusedElement && document.body.contains(lastFocusedElement)) {
-        lastFocusedElement.focus({ preventScroll: true });
-      } else if (mobileMenuToggle) {
-        mobileMenuToggle.focus({ preventScroll: true });
-      }
-    }
-    if (!isCompactTouchLayoutViewport()) startResponsiveLayoutAnimation(460);
-  } else {
-    // Desktop behavior (collapsible)
-    appSidebar.classList.toggle('sidebar-collapsed');
-    desktopSidebarWasCollapsed = appSidebar.classList.contains('sidebar-collapsed');
-    startWorkspaceResizeTransitionSync(460);
+function toggleMobileMenu(panel) {
+  if (isCompactLayoutViewport()) {
+    mobileStudio?.toggle(panel);
+    return;
   }
-
+  appSidebar.classList.toggle('sidebar-collapsed');
+  desktopSidebarWasCollapsed = appSidebar.classList.contains('sidebar-collapsed');
+  startWorkspaceResizeTransitionSync(460);
   syncSidebarToggleState();
-  if (isCompactTouchLayoutViewport()) syncResponsiveWorkspaceSizing();
 }
 
 function handleClickOutside(event) {
@@ -3542,8 +3478,8 @@ function handleClickOutside(event) {
   if (event.target?.closest?.('dialog[open]')) return;
   // Only apply in compact overlay layout where the sidebar covers the workspace.
   if (!isCompactLayoutViewport()) return;
-  // Don't close if clicking on the toggle button or inside the sidebar
-  if (mobileMenuToggle && mobileMenuToggle.contains(event.target) ||
+  // Leave the current panel and focus intact until a dock click commits.
+  if (event.target.closest?.('[data-studio-tool]') ||
     appSidebar && appSidebar.contains(event.target)) {
     return;
   }
@@ -3558,11 +3494,16 @@ function handleClickOutside(event) {
   }
 }
 
+function setExportVisible(open) {
+  saveMenu.inert = !open;
+  saveMenu.classList.toggle('hidden', !open);
+  saveButton.setAttribute('aria-expanded', String(open));
+}
+
 function hideSaveMenu() {
-  if (saveMenu) {
-    saveMenu.classList.add('hidden');
-  }
-  if (saveButton) saveButton.setAttribute('aria-expanded', 'false');
+  if (!saveMenu || saveMenu.classList.contains('hidden')) return;
+  if (mobileStudio && isCompactLayoutViewport()) mobileStudio.toggle('export');
+  else setExportVisible(false);
 }
 
 function setSaveOptionCopy(optionElement, optionCopy) {
@@ -3578,13 +3519,11 @@ function setSaveOptionCopy(optionElement, optionCopy) {
 
 function syncMissionControlInterfaceCopy() {
   const missionControlActive = isMissionControlThemeActive();
-  const interfaceCopy = missionControlActive ? MISSION_CONTROL_INTERFACE_COPY : DEFAULT_INTERFACE_COPY;
+  const reportLabel = missionControlActive ? 'Report Anomaly' : 'Report a Problem';
 
-  if (styleSelectLabel) styleSelectLabel.textContent = interfaceCopy.styleLabel;
-  if (colorModeSelectLabel) colorModeSelectLabel.textContent = interfaceCopy.colorLabel;
-  if (reportProblemLabel) reportProblemLabel.textContent = interfaceCopy.reportProblem;
+  if (reportProblemLabel) reportProblemLabel.textContent = reportLabel;
   if (reportProblemBtn) {
-    reportProblemBtn.setAttribute('aria-label', `${interfaceCopy.reportProblem} on GitHub`);
+    reportProblemBtn.setAttribute('aria-label', `${reportLabel} on GitHub`);
   }
   if (!missionControlActive) closeLunarCounterDetail();
   syncLunarSplashdownCounter();
@@ -3615,9 +3554,8 @@ function toggleSaveMenu(e) {
       hideSaveMenu();
       return;
     }
-    saveMenu.classList.toggle('hidden');
-    const isExpanded = !saveMenu.classList.contains('hidden');
-    if (saveButton) saveButton.setAttribute('aria-expanded', isExpanded);
+    if (mobileStudio && isCompactLayoutViewport()) mobileStudio.toggle('export');
+    else setExportVisible(saveMenu.classList.contains('hidden'));
   }
 }
 
@@ -3644,6 +3582,10 @@ function syncSidebarToggleState() {
 
   appSidebar.inert = !isExpanded;
   appSidebar.setAttribute('aria-hidden', isExpanded ? 'false' : 'true');
+  if (isCompactLayout && mobileStudio) {
+    mobileStudio.syncTools(isExpanded);
+    return;
+  }
   mobileMenuToggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
   mobileMenuToggle.setAttribute('aria-label', isExpanded ? 'Close design controls' : 'Open design controls');
 }
@@ -3869,6 +3811,7 @@ function handleStyleChange() {
 
   window.quantumControls.sync();
   window.quantumStudyControls.sync();
+  mobileStudio?.syncSelection();
   console.log('Style changed to:', selectedStyle, 'currentShader:', currentShader);
   syncSaveMenuCopy();
   updateSidebarScrollFadeState();
@@ -3919,6 +3862,7 @@ function applyColorMode(colorMode) {
     syncCustomSelectUI(colorModeSelect, customSelectWrapper, currentColorMode, currentColorMode);
   }
 
+  mobileStudio?.syncSelection();
   syncMissionControlInterfaceCopy();
   syncSaveMenuCopy();
   updateAudioControlsUI();
@@ -5880,6 +5824,8 @@ function syncViewportHeightVar() {
   const nextHeight = Math.round(getViewportHeight());
   const currentHeight = parseInt(document.documentElement.style.getPropertyValue('--viewport-height'), 10);
   if (nextHeight > 0) {
+    const keyboard = window.innerHeight - nextHeight > 100;
+    document.documentElement.toggleAttribute('data-keyboard', keyboard);
     document.documentElement.style.setProperty('--viewport-height', `${nextHeight}px`);
   }
   return nextHeight > 0 && currentHeight !== nextHeight;
@@ -5890,6 +5836,14 @@ function handleViewportHeightChange() {
   const layoutModeChanged = syncResponsiveLayoutMode();
   requestSaveButtonResponsiveLayout();
   if (viewportHeightChanged || layoutModeChanged) {
+    // A keyboard resize may expose less of the active field. Only move its
+    // scroller, never the page or a parent frame hosting the editor.
+    if (document.documentElement.hasAttribute('data-keyboard') && sidebarScroll?.contains(document.activeElement)) {
+      const field = document.activeElement.getBoundingClientRect();
+      const area = sidebarScroll.getBoundingClientRect();
+      if (field.top < area.top) sidebarScroll.scrollTop += field.top - area.top;
+      else if (field.bottom > area.bottom) sidebarScroll.scrollTop += field.bottom - area.bottom;
+    }
     scheduleResponsiveCanvasResize();
     startResponsiveLayoutAnimation(layoutModeChanged ? 460 : 220);
   }
@@ -6673,9 +6627,17 @@ function updateZoomControls() {
     zoomLevelDisplay.setAttribute('aria-valuenow', String(percent));
     zoomLevelDisplay.setAttribute('aria-valuetext', fitted ? 'Fit to viewport, 100 percent' : `${percent} percent of fitted view`);
   }
+  const readout = document.getElementById('zoom-percent');
+  if (readout && readout.textContent !== percent + '%') {
+    readout.textContent = percent + '%';
+    readout.parentElement.setAttribute('aria-label', 'Preview zoom, ' + percent + '%');
+    zoomResetBtn?.setAttribute('aria-current', String(fitted));
+    for (const preset of document.querySelectorAll('#zoom-menu [data-zoom]')) {
+      preset.setAttribute('aria-current', String(Number(preset.dataset.zoom) === percent));
+    }
+  }
   if (zoomOutBtn) zoomOutBtn.disabled = fitted;
   if (zoomInBtn) zoomInBtn.disabled = percent >= 400;
-  if (zoomResetBtn) zoomResetBtn.classList.remove('is-active');
   const status = document.getElementById('zoom-status');
   if (status) status.textContent = fitted ? 'Whole mark · preview only' : 'Drag to inspect · preview only';
   isPanningMode = zoomTargetLevel > 1.001 || zoomLevel > 1.001;
@@ -6793,6 +6755,10 @@ function bindPanGestureHandlers() {
       setZoomLevel(zoomLevel * ratio, {
         anchor: getPointerZoomAnchor(anchor), panDelta: delta, immediate: true
       });
+    },
+    onSwipe(direction) {
+      if (!isPanningMode && isCompactLayoutViewport() && !appSidebar.classList.contains('active')
+          && saveMenu.classList.contains('hidden')) mobileStudio?.step(direction);
     },
     onEnd: endPanDrag,
     onTap() {

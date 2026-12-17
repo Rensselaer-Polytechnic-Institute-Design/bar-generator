@@ -38,9 +38,9 @@
     const sourceControls = scope.loopingGifUtils && typeof scope.loopingGifUtils.normalizeMotionSpeedControls === 'function'
       ? scope.loopingGifUtils.normalizeMotionSpeedControls(value.controls)
       : { ...value.controls };
-    // Retired geometric families recover narrowly to Solid. Unknown styles
+    // Hidden and retired bars recover narrowly to Solid. Unknown styles
     // still fail native-option validation instead of silently losing state.
-    if (['lines', 'point-connect', 'gradient'].includes(sourceControls['style-select'])
+    if (['lines', 'point-connect', 'gradient', 'music', 'staff'].includes(sourceControls['style-select'])
       && manifest['style-select']?.options?.includes('solid')) {
       sourceControls['style-select'] = 'solid';
     }

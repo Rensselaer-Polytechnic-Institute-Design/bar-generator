@@ -6,7 +6,7 @@ const browserName = process.env.RPI_BROWSER || 'chromium';
 const base = process.env.RPI_SITE_URL || 'http://127.0.0.1:8000';
 const evidence = process.env.RPI_ZOOM_EVIDENCE;
 const styles = ['solid', 'ruler', 'ticker', 'binary', 'waveform', 'circles', 'numeric', 'morse',
-  'circles-gradient', 'gradient', 'grid', 'lines', 'point-connect', 'neural-network',
+  'circles-gradient', 'nucleotide', 'grid', 'well-modes', 'rabi', 'neural-network',
   'triangle-grid', 'triangles', 'fibonacci-sequence', 'union', 'wave-quantum', 'runway'];
 
 async function inspect(page) {
@@ -54,6 +54,9 @@ async function verifyExportInvariant(browser) {
   try {
     await page.goto(`${base}/generator/triangle-grid/`);
     await page.waitForFunction(() => window.barShareController);
+    await page.locator('#save-button').click();
+    await page.locator('#export-size-standard').check();
+    await page.locator('#save-button').click();
     async function capture(zoom) {
       await page.evaluate(zoom => setZoomLevel(zoom, { immediate: true }), zoom);
       const header = await page.evaluate(() => buildHeaderPreviewSVG());
@@ -110,7 +113,7 @@ async function main() {
     await page.locator('#style-select').evaluate(select => {
       select.value = 'triangle-grid'; select.dispatchEvent(new Event('change', { bubbles: true })); noLoop();
     });
-    for (const theme of ['black', 'white', 'red', 'silver', 'gray', 'blue', 'gold']) {
+    for (const theme of ['black', 'white', 'white-on-red', 'silver', 'gray', 'blue', 'gold']) {
       await page.locator('#color-mode-select').evaluate((select, value) => {
         select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })); noLoop();
       }, theme);
@@ -120,15 +123,20 @@ async function main() {
       }
     }
     // Actual buttons, percent entry, wheel and Fit follow the same renderer path.
+    const zoom = page.locator('#zoom-controls summary');
+    await zoom.click();
     for (let i = 0; i < 6; i++) await page.locator('#zoom-in-btn').click();
     await check();
     await page.locator('#zoom-reset-btn').click();
+    await zoom.click();
     await page.locator('#zoom-level').fill('400'); await page.locator('#zoom-level').press('Enter');
     await check();
+    await zoom.click();
     await page.locator('#zoom-reset-btn').click();
     const bounds = await page.locator('.canvas-viewport').boundingBox();
     await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height * 0.7);
     await page.mouse.wheel(0, -120); await check();
+    await zoom.click();
     await page.locator('#zoom-reset-btn').click();
     await check();
     assert.equal(await page.evaluate(() => zoomLevel), 1);
@@ -155,6 +163,7 @@ async function main() {
     assert.equal(mobileResult.error, 0);
     assert.ok(mobileResult.difference < 0.08 && mobileResult.paint > 20, JSON.stringify(mobileResult));
     results.push(mobileResult);
+    await touchPage.locator('#zoom-controls summary').tap();
     await touchPage.locator('#zoom-reset-btn').tap();
     assert.equal(await touchPage.evaluate(() => zoomLevel), 1);
     await mobile.close();

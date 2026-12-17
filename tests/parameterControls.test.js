@@ -103,11 +103,11 @@ const active = ['graph', 'truss', 'music', 'nucleotide', 'ruler', 'binary', 'mor
 const studies = ['well-modes', 'rabi'];
 const fixed = ['solid', 'fibonacci-sequence', 'union', 'runway', 'lunar'];
 
-test('explicit capabilities cover all selectable styles and reject unavailable names', () => {
+test('capabilities retain Music for internal tests while the picker only exposes public styles', () => {
   const h = fixture();
   expect(Object.keys(h.context.ParameterControls.capabilities).sort()).toEqual([...active, ...studies, ...fixed].sort());
   expect(h.fields['style-select'].options.filter(option => !option.disabled).map(option => option.value).sort())
-    .toEqual([...active, ...studies, ...fixed].sort());
+    .toEqual([...require('../js/utils/generatorRoutes').ROUTABLE_STYLE_VALUES].sort());
   for (const style of [...active, ...studies]) expect(h.context.ParameterControls.supportsActions(style)).toBe(true);
   for (const style of [...fixed, 'constructor', '__proto__']) {
     expect(h.context.ParameterControls.supportsActions(style)).toBe(false);

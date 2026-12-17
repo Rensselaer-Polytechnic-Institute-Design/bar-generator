@@ -35,23 +35,24 @@ async function main() {
     await page.locator('#mobile-controls-close').tap();
 
     for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 664 },
-      { width: 844, height: 290 }, { width: 932, height: 360 }, { width: 1024, height: 768 }]) {
+      { width: 837, height: 785 }, { width: 844, height: 290 }, { width: 932, height: 360 }, { width: 1024, height: 768 }]) {
       await page.setViewportSize(viewport);
       await page.goto(`${baseUrl}/generator/ruler/`);
-      await page.locator('#p5-container canvas').waitFor();
+      await page.locator('#p5-container canvas[data-preview-ready="true"]').waitFor();
       await page.locator('#mobile-menu-toggle').tap();
       await page.waitForFunction(() => {
         const panel = document.getElementById('app-sidebar').getBoundingClientRect();
         const main = document.querySelector('.app-main').getBoundingClientRect();
         return panel.width > 0 && panel.bottom <= innerHeight + 1 && panel.right <= innerWidth + 1
           && (main.right <= panel.left + 1 || main.bottom <= panel.top + 1)
-          && Math.abs(document.querySelector('#p5-container canvas').width / devicePixelRatio - main.width) < 2;
+          && Math.abs(document.querySelector('#p5-container canvas[data-preview-ready="true"]').width / devicePixelRatio - main.width) < 2;
       });
       const layout = await page.evaluate(() => {
         const panel = document.getElementById('app-sidebar');
         const rect = panel.getBoundingClientRect();
         return { right: rect.right, bottom: rect.bottom, hidden: panel.inert,
-          pickerVisible: document.querySelector('#style-select + .custom-select-trigger')?.getBoundingClientRect().width > 0,
+          pickerVisible: document.getElementById('studio-style').getBoundingClientRect().height >= 44,
+          sliderHeight: document.getElementById('ruler-repeats-slider').getBoundingClientRect().height,
           targetHeight: document.getElementById('mobile-controls-close').getBoundingClientRect().height,
           overflow: document.documentElement.scrollWidth > innerWidth,
           motion: getComputedStyle(panel).transitionDuration };
@@ -59,6 +60,7 @@ async function main() {
       assert.equal(layout.hidden, false);
       assert.equal(layout.overflow, false);
       assert.equal(layout.pickerVisible, true);
+      assert.ok(layout.sliderHeight >= 44);
       assert.ok(layout.targetHeight >= 44);
       assert.ok(layout.right <= viewport.width + 1 && layout.bottom <= viewport.height + 1);
       assert.ok(parseFloat(layout.motion) < 0.001, 'reduced motion must apply to the panel');
@@ -80,11 +82,53 @@ async function main() {
       assert.equal(await page.locator('#ruler-repeats-slider').inputValue(), '12',
         'reopening the sheet preserves the edited value');
       await page.locator('#mobile-controls-close').tap();
+      if (viewport.height > viewport.width) {
+        await page.locator('#studio-previous').tap();
+        assert.notEqual(await page.inputValue('#style-select'), 'ruler');
+        await page.locator('#studio-next').tap();
+        assert.equal(await page.inputValue('#style-select'), 'ruler');
+        await page.locator('#studio-current').tap();
+        await page.locator('#studio-grip').tap();
+        assert.ok(await page.locator('#app-sidebar').evaluate(e => e.hasAttribute('data-tall')));
+      } else await page.locator('#studio-style').tap();
+      const current = page.locator('#studio-choices [aria-pressed="true"]');
+      assert.equal(await current.getAttribute('data-choice'), 'ruler');
+      await page.locator('[data-choice="triangles"]').tap();
+      assert.equal(await page.inputValue('#style-select'), 'triangles');
+      await page.locator('[data-choice="ruler"]').tap();
+      await page.keyboard.press('Escape');
+      assert.equal(await page.evaluate(() => document.activeElement.id),
+        viewport.height > viewport.width ? 'studio-current' : 'studio-style');
+      const zoom = page.locator('#zoom-controls summary');
+      await zoom.tap();
+      await page.locator('[data-zoom="200"]').tap();
+      assert.equal(await zoom.innerText(), '200%');
+      assert.equal(await page.locator('#zoom-menu [aria-current="true"]').getAttribute('data-zoom'), '200');
+      assert.equal(await page.locator('#zoom-menu').isVisible(), false);
+      await zoom.tap();
+      await page.locator('#zoom-reset-btn').tap();
+      assert.equal(await zoom.innerText(), '100%');
+      assert.equal(await page.locator('#zoom-menu [aria-current="true"]').getAttribute('id'), 'zoom-reset-btn');
+      await zoom.tap();
       await page.locator('#zoom-level').tap();
       assert.equal(await page.locator('#zoom-level').evaluate(e => getComputedStyle(e).boxShadow), 'none');
       await page.keyboard.press('ArrowRight');
       assert.equal(await page.locator('#zoom-level').evaluate(e => getComputedStyle(e).outlineStyle), 'solid');
       await page.keyboard.press('Escape');
+      assert.equal(await page.locator('#zoom-menu').isVisible(), false);
+      await page.locator('#mobile-menu-toggle').tap();
+      const divisions = page.locator('#ruler-divisions-select + button');
+      await divisions.tap();
+      const option = page.locator('#ruler-divisions-select-options [data-value="4"]');
+      assert.equal(await option.evaluate(e => getComputedStyle(e).textTransform), 'none');
+      assert.ok((await option.boundingBox()).height >= 44);
+      await option.tap();
+      assert.equal(await page.inputValue('#ruler-divisions-select'), '4');
+      await divisions.press('Enter');
+      await divisions.press('Escape');
+      assert.equal(await divisions.getAttribute('aria-expanded'), 'false');
+      assert.equal(await page.locator('#mobile-menu-toggle').getAttribute('aria-expanded'), 'true');
+      await page.locator('#mobile-controls-close').tap();
       console.log(`${browserName} ${viewport.width}x${viewport.height}: separate preview/panel, bar picker, touch editor, keyboard ring`);
     }
 
@@ -116,23 +160,59 @@ async function main() {
       await page.waitForTimeout(150);
       assert.ok(await scroller.evaluate(element => element.scrollTop) > 0,
         'vertical touch swipe scrolls the control sheet');
-      await page.locator('#mobile-controls-close').tap();
+      const title = await page.locator('#studio-title').boundingBox();
+      await swipe({ x: title.x + 10, y: title.y + 8 }, { x: title.x + 10, y: title.y + 100 });
+      assert.equal(await page.locator('#app-sidebar').evaluate(e => e.inert), false, 'dragging a title cannot dismiss its sheet');
+      const grip = page.locator('#studio-grip');
+      const center = async () => {
+        const bounds = await grip.boundingBox();
+        return { x: bounds.x + bounds.width / 2, y: bounds.y + 8 };
+      };
+      const start = await center();
+      await swipe(start, { x: start.x, y: start.y - 70 });
+      const expanded = await center();
+      assert.ok(expanded.y < start.y && expanded.y > 60);
+      await swipe(expanded, { x: expanded.x, y: expanded.y + 90 });
+      assert.equal(await page.locator('#app-sidebar').evaluate(e => e.inert), true);
+      const still = () => page.evaluate(() => [
+        scrollY, document.body.scrollTop, document.getElementById('studio-dock').getBoundingClientRect().top,
+        document.querySelector('.canvas-viewport').getBoundingClientRect().top
+      ]);
+      const editor = await still();
+      await swipe({ x: 100, y: 200 }, { x: 100, y: 400 });
+      assert.deepEqual(await still(), editor);
+      await page.locator('#save-button').tap();
+      const done = page.locator('#studio-export-close');
+      const heading = await done.boundingBox();
+      const list = page.locator('#export-scroll');
+      const top = (await list.boundingBox()).y;
+      await swipe({ x: 45, y: heading.y + 18 }, { x: 45, y: top + 120 });
+      await swipe({ x: 10, y: top + 30 }, { x: 10, y: top + 190 });
+      assert.equal(await list.evaluate(el => el.scrollTop), 0);
+      assert.deepEqual(await done.boundingBox(), heading);
+      await swipe({ x: 10, y: top + 190 }, { x: 10, y: top + 30 });
+      await page.waitForFunction(() => document.getElementById('export-scroll').scrollTop > 0);
+      assert.deepEqual(await done.boundingBox(), heading);
+      assert.deepEqual(await still(), editor);
+      await done.tap();
       await cdp.detach();
       console.log('chromium: dispatched touch swipe scrolls sheet and horizontal drag edits slider');
     }
-    for (const theme of ['white', 'red', 'black', 'blue', 'white', 'black']) {
+    for (const theme of ['white', 'white-on-red', 'black', 'blue', 'white', 'black']) {
       await page.evaluate(theme => applyColorMode(theme), theme);
       await settle(page);
       const surfaces = await page.evaluate(() => ({
         body: getComputedStyle(document.body).backgroundColor,
+        dock: getComputedStyle(document.getElementById('studio-dock')).backgroundColor,
         root: getComputedStyle(document.documentElement).backgroundColor,
         header: getComputedStyle(document.querySelector('.app-header')).backgroundColor,
         hint: document.querySelector('meta[name="theme-color"]').content
       }));
-      assert.equal(surfaces.root, surfaces.body);
-      assert.equal(surfaces.header, surfaces.body);
-      assert.equal(surfaces.hint, surfaces.body);
+      assert.equal(surfaces.root, surfaces.header);
+      assert.equal(surfaces.dock, surfaces.body);
+      assert.equal(surfaces.hint, surfaces.header);
     }
+    await page.locator('#zoom-controls summary').tap();
     await page.locator('#zoom-in-btn').tap();
     await page.waitForFunction(() => zoomLevel > 1);
     const cancelState = await page.evaluate(() => {
@@ -149,14 +229,45 @@ async function main() {
     assert.equal(cancelState.dragging, false);
     assert.equal(cancelState.pointer, null);
     assert.equal(cancelState.touchAction, 'none', 'viewer owns touch pinch; page outside stays zoomable');
+    assert.equal(await page.locator('#zoom-menu').isVisible(), false, 'outside press dismisses zoom');
+    await page.locator('#zoom-controls summary').tap();
     await page.locator('#zoom-reset-btn').tap();
     await page.locator('#save-button').tap();
+    const menu = page.locator('#export-scroll');
+    await page.waitForSelector('#save-menu[data-more]');
+    const fixedPositions = () => page.evaluate(() => [
+      scrollY, document.body.scrollTop, document.documentElement.scrollTop,
+      ...['#studio-dock', '#save-menu', '.studio_export-heading', '#studio-export-close', '.canvas-viewport']
+        .map(selector => document.querySelector(selector).getBoundingClientRect().top)
+    ]);
+    const fixed = await fixedPositions();
+    assert.deepEqual(fixed.slice(0, 3), [0, 0, 0]);
+    await menu.evaluate(element => {
+      window.scrollBy(0, 600);
+      document.getElementById('save-menu').scrollTop = 400;
+      element.scrollTop = element.scrollHeight;
+    });
+    await page.waitForSelector('#save-menu:not([data-more])');
+    assert.ok(await menu.evaluate(element => element.scrollTop > 0));
+    assert.deepEqual(await fixedPositions(), fixed);
+    assert.equal(await page.locator('#save-menu').evaluate(el => el.scrollTop), 0);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForFunction(() => document.getElementById('studio-dock').getBoundingClientRect().bottom === innerHeight);
+    await settle(page);
+    assert.ok(await menu.evaluate(el => el.scrollTop === 0 && el.scrollHeight <= el.clientHeight));
+    assert.ok(await page.locator('#save-all').evaluate(el =>
+      el.getBoundingClientRect().bottom <= document.getElementById('studio-dock').getBoundingClientRect().top));
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.waitForSelector('#save-menu[data-more]');
     const downloadPromise = page.waitForEvent('download');
     await page.locator('#save-svg').tap();
     const download = await downloadPromise;
     const svg = await fs.readFile(await download.path(), 'utf8');
     assert.match(svg, /<svg[^>]*viewBox=/);
     assert.match(svg, /<path/);
+    await page.locator('#studio-export-close').tap();
+    assert.equal(await page.locator('#save-menu').isVisible(), false);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'save-button');
 
     // A visual viewport can shrink during OS keyboard presentation. During a
     // native pinch, however, the app must not re-fit to the magnified viewport.
@@ -176,10 +287,11 @@ async function main() {
 
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await desktop.goto(`${baseUrl}/generator/solid/`);
-    await desktop.locator('#p5-container canvas').waitFor();
+    await desktop.locator('#p5-container canvas[data-preview-ready="true"]').waitFor();
     assert.equal(await desktop.locator('.mobile_controls-header').isVisible(), false);
     assert.equal(await desktop.locator('#style-select').isVisible(), false);
     assert.equal(await desktop.locator('#style-select + .custom-select-trigger').isVisible(), true);
+    await desktop.locator('#zoom-controls summary').click();
     await desktop.locator('#zoom-level').click();
     await desktop.keyboard.press('ArrowRight');
     assert.equal(await desktop.locator('#zoom-level').evaluate(e => getComputedStyle(e).outlineStyle), 'solid');

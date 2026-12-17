@@ -4,7 +4,7 @@
     'numeric', 'morse', 'circles-gradient', 'gradient', 'grid',
     'lines', 'point-connect', 'neural-network', 'triangle-grid', 'triangles',
     'fibonacci-sequence', 'union', 'wave-quantum', 'well-modes', 'rabi',
-    'runway', 'lunar', 'truss', 'music', 'graph'
+    'runway', 'lunar', 'truss', 'graph'
   ]);
 
   const UNAVAILABLE_STYLE_VALUES = new Set([

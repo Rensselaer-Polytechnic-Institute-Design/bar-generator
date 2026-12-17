@@ -68,12 +68,14 @@ describe('Home motion preference', () => {
   });
 });
 
-test.each(['index.html', 'marquee-ui.html'])('%s removes the motion button and retains keyboard guidance', file => {
+test.each(['index.html', 'marquee-ui.html'])('%s shares touch playback, a named list and keyboard guidance', file => {
   const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   expect(html).toMatch(/class="marquee_skip-link" href="generator\/solid\/"/);
   expect(html).not.toContain('hero_generator-link');
   expect(html).not.toContain('Enter generator');
   expect(html).not.toContain('marquee-motion-toggle');
+  expect(html).toMatch(/id="launcher-playback"[^>]+aria-label="Pause scrolling"[^>]+aria-controls="marquee-stage"/);
+  expect(html).toMatch(/id="launcher-view"[^>]+aria-controls="launcher-index"[^>]+aria-expanded="false"/);
   expect(html).not.toContain('hero_controls');
   expect(html).toContain('aria-keyshortcuts="Space"');
   expect(html).toContain('aria-describedby="marquee-motion-description"');

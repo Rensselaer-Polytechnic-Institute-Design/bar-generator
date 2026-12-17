@@ -69,6 +69,11 @@
       const geometry = root.RPI_LOGO_GEOMETRY;
       const themed = includeBackground();
       const scheme = root.themeModeUtils?.COLOR_SCHEMES?.[byId('color-mode-select')?.value];
+      const backgroundName = scheme?.backgroundName || 'Color';
+      // Both the visible label and its bold sizing copy use the actual color.
+      for (const label of byId('export-background-name')?.children ?? []) {
+        if (label.textContent !== backgroundName) label.textContent = backgroundName;
+      }
       for (const value of ['logo', 'bar']) {
         const diagram = byId(`export-composition-preview-${value}`);
         if (!diagram) continue;
@@ -88,7 +93,7 @@
         const label = `Download ${format.toUpperCase()}`;
         let description = format === 'svg' ? 'Scalable vector'
           : format === 'png' ? (themed ? 'Lossless image' : 'Transparent image')
-            : format === 'jpg' ? (themed ? 'Compressed image' : 'Requires theme background') : 'Looping animation';
+            : format === 'jpg' ? (themed ? 'Compressed image' : 'Choose ' + backgroundName + ' under Background') : 'Looping animation';
         if (format === 'gif' && root.transparentGifUtils?.fitsFrameBudget?.(dimensions) === false) {
           gifBlocker = 'Choose Medium or Smaller file for GIF';
         }
@@ -191,7 +196,8 @@
     if (focusWasInMenu) cancel.focus({ preventScroll: true });
     // Scroll only this menu. scrollIntoView can pan the document or embedding
     // viewport on mobile WebKit, moving the artwork and header out of place.
-    if (menu && !menu.classList.contains('hidden')) menu.scrollTop = menu.scrollHeight;
+    const scroller = byId('export-scroll');
+    if (scroller && !menu.classList.contains('hidden')) scroller.scrollTop = scroller.scrollHeight;
     lastProgressAt = -Infinity;
     return active;
   }
@@ -201,7 +207,7 @@
     job.sourceLabel = `${family ? `${family} ` : ''}${downloadLabel(job.format)}`;
     job.dimensions = job.format === 'svg' ? 'Scalable vector' : pixelSize(snapshot.dimensions);
     job.compositionLabel = snapshot.composition && root.logoExportOptions?.compositionLabel(snapshot.composition);
-    text('export-detail', `${job.compositionLabel ? `${job.compositionLabel} · ` : ''}${job.dimensions} · ${snapshot.background ? 'theme background' : 'transparent background'}${snapshot.gifPolicy?.note ? ` · ${snapshot.gifPolicy.note}` : ''}`);
+    text('export-detail', `${job.compositionLabel ? `${job.compositionLabel} · ` : ''}${job.dimensions} · ${snapshot.background ? 'preview background' : 'transparent background'}${snapshot.gifPolicy?.note ? ` · ${snapshot.gifPolicy.note}` : ''}`);
   }
   function report(job, progress) {
     if (active !== job || job.controller.signal.aborted || !Number.isFinite(progress.total) || progress.total <= 0) return;

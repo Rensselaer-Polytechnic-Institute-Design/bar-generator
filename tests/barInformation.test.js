@@ -38,7 +38,7 @@ test.each([false, true])('style changes preserve the native About disclosure sta
     '#artemis-information': { hidden: true, open: false }
   };
   const root = { querySelector: selector => elements[selector] };
-  for (const style of [...Object.keys(descriptions), 'unknown', 'lunar', 'solid']) {
+  for (const style of [...Object.keys(descriptions), 'unknown', 'music', 'lunar', 'solid']) {
     elements['#style-select'].value = style;
     sync(root);
     expect(elements['#bar-information'].open).toBe(open);

@@ -15,23 +15,24 @@
   <link rel="preload" href="assets/fonts/RPIGeist-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/RPIGeist-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/RPIGeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="css/style.css?v=20261216-control-spacing" rel="stylesheet" type="text/css" />
-  <link href="css/editor-accessibility.css?v=20261216-control-spacing" rel="stylesheet" type="text/css">
+  <link href="css/style.css?v=20261217-control-spacing" rel="stylesheet" type="text/css" />
+  <link href="css/editor-accessibility.css?v=20261217-control-spacing" rel="stylesheet" type="text/css">
+  <link href="css/studio.css?v=20261217-editor-dock" rel="stylesheet">
   <script src="js/utils/editorAccessibility.js?v=20261110-larger-controls-release"></script>
   <link href="css/page-entrance.css?v=20261104-letter-resolve" rel="stylesheet" type="text/css">
   <script src="js/utils/asciiEntrance.js?v=20261110-combined-brand-refinement"></script>
   <script src="js/utils/pageEntrance.js?v=20261110-combined-brand-refinement"></script>
-  <script src="js/utils/generatorRoutes.js?v=20261216-snap-waveform"></script>
-  <script src="js/utils/themeMode.js?v=20261110-exact-theme-text"></script>
-  <script src="js/utils/selectorPreviews.js?v=20261209-current-bar-swatches"></script>
+  <script src="js/utils/generatorRoutes.js?v=20261216-style-availability"></script>
+  <script src="js/utils/themeMode.js?v=20261217-editor-dock"></script>
+  <script src="js/utils/selectorPreviews.js?v=20261217-editor-dock"></script>
   <script src="js/utils/secondaryColorGuidance.js?v=20261208-generator-fixes"></script>
-  <script src="js/utils/customDropdowns.js?v=20261209-floating-dropdowns"></script>
+  <script src="js/utils/customDropdowns.js?v=20261217-editor-dock"></script>
   <script src="js/utils/parameterControls.js?v=20261216-snap-waveform"></script>
   <script src="js/utils/rulerScale.js?v=20261103-resting-motion-ruler"></script>
   <script src="js/utils/loopingGif.js?v=20261209-row-offset-controls"></script>
   <script src="js/utils/featherIcons.js?v=20261104-parameter-action-recovery"></script>
   <script src="js/utils/numericControls.js?v=20261103-save-removal"></script>
-  <script src="js/utils/shareState.js?v=20261216-snap-waveform"></script>
+  <script src="js/utils/shareState.js?v=20261216-style-availability"></script>
   <script src="js/utils/randomizeHistory.js?v=20261104-parameter-action-recovery"></script>
   <script src="js/utils/musicStyle.js?v=20261111-music-score-r2"></script>
   <script src="js/utils/nucleotidePattern.js?v=20261209-rpi-nucleotide-studies"></script>
@@ -68,6 +69,7 @@
       <a id="brand-title" class="brand-title header_launcher-link" href="./" aria-label="Back to launcher" data-action-title="Back to launcher">
         <span class="header_launcher-content">
           <span class="header_launcher-arrow" aria-hidden="true">←</span>
+          <span class="studio_mobile">Launcher</span>
           <span class="header_launcher-label">Back to launcher</span>
         </span>
       </a>
@@ -107,120 +109,140 @@
         <span>Earth return clock synchronized.</span>
       </div>
     </section>
-    <div class="header-actions" role="group" aria-label="Generator actions">
+    <div id="studio-dock" class="header-actions" role="group" aria-label="Generator actions">
       <a class="header_icon-button" href="https://github.com/tennitech/the-bar-generator" target="_blank"
         rel="noopener noreferrer" aria-label="View project repository on GitHub" title="View project repository">
         <svg data-feather="github" class="header_icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
       </a>
+      <button id="studio-style" class="studio_mobile studio_tool" data-studio-tool type="button" aria-controls="app-sidebar" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h20v3H2zm0 6.5h8v3H2zm10 0h5v3h-5zm7 0h3v3h-3zM2 17h3v3H2zm5 0h3v3H7zm5 0h10v3H12z"/></svg>
+        Bar style
+      </button>
+      <button id="studio-color" class="studio_mobile studio_tool" data-studio-tool type="button" aria-controls="app-sidebar" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M5.64 18.36A9 9 0 0 0 18.36 5.64Z"/>
+        </svg>
+        Color pair
+      </button>
       <div class="save-section">
-        <button id="save-button" class="save-button primary-button" aria-haspopup="dialog" aria-expanded="false"
+        <button id="save-button" data-studio-tool class="save-button primary-button" aria-haspopup="dialog" aria-expanded="false"
           aria-controls="save-menu">
           <span id="save-button-label">Export</span>
           <svg data-feather="download" class="icon-right icon-download" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </button>
         <p id="export-blocked-note" class="export_blocked-note" role="tooltip" hidden></p>
         <div id="save-menu" class="save-menu export_menu hidden" role="dialog" aria-label="Export asset">
-          <div id="export-settings" class="export_settings">
-            <fieldset class="export_composition">
-              <legend class="export_size-label">Composition</legend>
-              <div class="export_composition-options">
-                <label class="export_composition-option export_choice">
-                  <input id="export-composition-logo" type="radio" name="export-composition" value="logo" checked>
-                  <span class="export_composition-art" aria-hidden="true">
-                    <svg id="export-composition-preview-logo" xmlns="http://www.w3.org/2000/svg" focusable="false"></svg>
-                  </span>
-                  <span class="export_composition-title export_choice-label"><span class="export_choice-text">Bar + RPI</span><span class="export_choice-reserve" aria-hidden="true">Bar + RPI</span></span>
+          <div class="studio_mobile studio_export-heading">
+            <h2>Export</h2>
+            <button id="studio-export-close" type="button">Done</button>
+          </div>
+          <div id="export-scroll" class="export_scroll">
+            <div id="export-settings" class="export_settings">
+              <fieldset class="export_composition">
+                <legend class="export_size-label">Composition</legend>
+                <div class="export_composition-options">
+                  <label class="export_composition-option export_choice">
+                    <input id="export-composition-logo" type="radio" name="export-composition" value="logo" checked>
+                    <span class="export_composition-art" aria-hidden="true">
+                      <svg id="export-composition-preview-logo" xmlns="http://www.w3.org/2000/svg" focusable="false"></svg>
+                    </span>
+                    <span class="export_composition-title export_choice-label"><span class="export_choice-text">Bar + RPI</span><span class="export_choice-reserve" aria-hidden="true">Bar + RPI</span></span>
+                  </label>
+                  <label class="export_composition-option export_choice">
+                    <input id="export-composition-bar" type="radio" name="export-composition" value="bar">
+                    <span class="export_composition-art" aria-hidden="true">
+                      <svg id="export-composition-preview-bar" xmlns="http://www.w3.org/2000/svg" focusable="false"></svg>
+                    </span>
+                    <span class="export_composition-title export_choice-label"><span class="export_choice-text">Bar only</span><span class="export_choice-reserve" aria-hidden="true">Bar only</span></span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset class="export_background">
+                <legend class="export_size-label">Background</legend>
+                <div class="export_pair">
+                  <label class="export_background-option export_choice">
+                    <input id="export-background-transparent" type="radio" name="export-background" checked>
+                    <span class="export_choice-label"><span class="export_choice-text">Transparent</span><span class="export_choice-reserve" aria-hidden="true">Transparent</span></span>
+                  </label>
+                  <label class="export_background-option export_choice">
+                    <input id="export-include-background" type="radio" name="export-background">
+                    <span class="export_choice-label" id="export-background-name"><span class="export_choice-text">Color</span><span class="export_choice-reserve" aria-hidden="true">Color</span></span>
+                  </label>
+                </div>
+              </fieldset>
+              <span id="export-size-label" class="export_size-label">Size</span>
+              <select id="export-size-select" hidden aria-hidden="true" tabindex="-1">
+                <option value="large" selected>High resolution</option>
+                <option value="medium">Medium</option>
+                <option value="standard">Smaller file</option>
+              </select>
+              <div class="export_size-options" role="radiogroup" aria-labelledby="export-size-label" aria-describedby="export-dimensions">
+                <label class="export_size-option export_choice">
+                  <input id="export-size-large" type="radio" name="export-size" value="large" checked>
+                  <span class="export_size-copy"><span class="export_choice-label"><span class="export_choice-text">High resolution</span><span class="export_choice-reserve" aria-hidden="true">High resolution</span></span></span>
                 </label>
-                <label class="export_composition-option export_choice">
-                  <input id="export-composition-bar" type="radio" name="export-composition" value="bar">
-                  <span class="export_composition-art" aria-hidden="true">
-                    <svg id="export-composition-preview-bar" xmlns="http://www.w3.org/2000/svg" focusable="false"></svg>
-                  </span>
-                  <span class="export_composition-title export_choice-label"><span class="export_choice-text">Bar only</span><span class="export_choice-reserve" aria-hidden="true">Bar only</span></span>
+                <label class="export_size-option export_choice">
+                  <input id="export-size-medium" type="radio" name="export-size" value="medium">
+                  <span class="export_size-copy"><span class="export_choice-label"><span class="export_choice-text">Medium</span><span class="export_choice-reserve" aria-hidden="true">Medium</span></span></span>
+                </label>
+                <label class="export_size-option export_choice">
+                  <input id="export-size-standard" type="radio" name="export-size" value="standard">
+                  <span class="export_size-copy"><span class="export_choice-label"><span class="export_choice-text">Smaller file</span><span class="export_choice-reserve" aria-hidden="true">Smaller file</span></span></span>
                 </label>
               </div>
-            </fieldset>
-            <fieldset class="export_background">
-              <legend class="export_size-label">Background</legend>
+              <p id="export-dimensions" class="export_dimensions">PNG · 4752 × 3121 px</p>
+            </div>
+            <div class="export_actions" role="group" aria-label="Download or copy">
               <div class="export_pair">
-                <label class="export_background-option export_choice">
-                  <input id="export-background-transparent" type="radio" name="export-background" checked>
-                  <span class="export_choice-label"><span class="export_choice-text">Transparent</span><span class="export_choice-reserve" aria-hidden="true">Transparent</span></span>
-                </label>
-                <label class="export_background-option export_choice">
-                  <input id="export-include-background" type="radio" name="export-background">
-                  <span class="export_choice-label"><span class="export_choice-text">Theme color</span><span class="export_choice-reserve" aria-hidden="true">Theme color</span></span>
-                </label>
+                <button id="save-png" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span class="option-label">Download PNG</span>
+                  <span class="option-desc">Transparent image</span>
+                </button>
+                <button id="copy-png" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="option-label">Copy PNG</span><span class="option-desc">Transparent image</span></button>
               </div>
-            </fieldset>
-            <span id="export-size-label" class="export_size-label">Size</span>
-            <select id="export-size-select" hidden aria-hidden="true" tabindex="-1">
-              <option value="large" selected>High resolution</option>
-              <option value="medium">Medium</option>
-              <option value="standard">Smaller file</option>
-            </select>
-            <div class="export_size-options" role="radiogroup" aria-labelledby="export-size-label" aria-describedby="export-dimensions">
-              <label class="export_size-option export_choice">
-                <input id="export-size-large" type="radio" name="export-size" value="large" checked>
-                <span class="export_size-copy"><span class="export_choice-label"><span class="export_choice-text">High resolution</span><span class="export_choice-reserve" aria-hidden="true">High resolution</span></span></span>
-              </label>
-              <label class="export_size-option export_choice">
-                <input id="export-size-medium" type="radio" name="export-size" value="medium">
-                <span class="export_size-copy"><span class="export_choice-label"><span class="export_choice-text">Medium</span><span class="export_choice-reserve" aria-hidden="true">Medium</span></span></span>
-              </label>
-              <label class="export_size-option export_choice">
-                <input id="export-size-standard" type="radio" name="export-size" value="standard">
-                <span class="export_size-copy"><span class="export_choice-label"><span class="export_choice-text">Smaller file</span><span class="export_choice-reserve" aria-hidden="true">Smaller file</span></span></span>
-              </label>
-            </div>
-            <p id="export-dimensions" class="export_dimensions">PNG · 4752 × 3121 px</p>
-          </div>
-          <div class="export_actions" role="group" aria-label="Download or copy">
-            <div class="export_pair">
-              <button id="save-png" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span class="option-label">Download PNG</span>
-                <span class="option-desc">Transparent image</span>
-              </button>
-              <button id="copy-png" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="option-label">Copy PNG</span><span class="option-desc">Transparent image</span></button>
-            </div>
-            <div class="export_pair">
-              <button id="save-svg" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span class="option-label">Download SVG</span>
-                <span class="option-desc">Scalable vector</span>
-              </button>
-              <button id="copy-svg" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="option-label">Copy SVG</span><span class="option-desc">Scalable vector</span></button>
-            </div>
-            <div class="export_pair">
-              <button id="save-jpg" class="save-option" type="button" disabled><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span class="option-label">Download JPG</span>
-                <span class="option-desc">Requires theme background</span>
-              </button>
-              <button id="save-loop-gif" class="save-option" type="button" hidden><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span class="option-label">Download GIF</span>
-                <span class="option-desc">Looping animation</span>
+              <div class="export_pair">
+                <button id="save-svg" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span class="option-label">Download SVG</span>
+                  <span class="option-desc">Scalable vector</span>
+                </button>
+                <button id="copy-svg" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="option-label">Copy SVG</span><span class="option-desc">Scalable vector</span></button>
+              </div>
+              <div class="export_pair">
+                <button id="save-jpg" class="save-option" type="button" disabled><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span class="option-label">Download JPG</span>
+                  <span class="option-desc">Choose a background color</span>
+                </button>
+                <button id="save-loop-gif" class="save-option" type="button" hidden><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span class="option-label">Download GIF</span>
+                  <span class="option-desc">Looping animation</span>
+                </button>
+              </div>
+              <button id="save-all" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span class="option-label">Download all (ZIP)</span>
               </button>
             </div>
-            <button id="save-all" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span class="option-label">Download all (ZIP)</span>
-            </button>
-          </div>
-          <p id="export-input-note" class="export_host-note" role="status" hidden></p>
-          <div id="export-progress" class="export_progress" hidden>
-            <div class="export_status-heading">
-              <p id="export-message" class="export_message" role="status" aria-live="polite" aria-atomic="true"></p>
-              <span id="export-percent" class="export_percent" aria-hidden="true"></span>
+            <p id="export-input-note" class="export_host-note" role="status" hidden></p>
+            <div id="export-progress" class="export_progress" hidden>
+              <div class="export_status-heading">
+                <p id="export-message" class="export_message" role="status" aria-live="polite" aria-atomic="true"></p>
+                <span id="export-percent" class="export_percent" aria-hidden="true"></span>
+              </div>
+              <div id="export-track" class="export_track" data-indeterminate="true">
+                <progress id="export-meter" class="u-sr-only" max="1" aria-label="File preparation"></progress>
+                <span id="export-fill" class="export_fill" aria-hidden="true"></span>
+              </div>
+              <p id="export-detail" class="export_detail"></p>
+              <button id="export-cancel" class="export_cancel" type="button">Cancel</button>
             </div>
-            <div id="export-track" class="export_track" data-indeterminate="true">
-              <progress id="export-meter" class="u-sr-only" max="1" aria-label="File preparation"></progress>
-              <span id="export-fill" class="export_fill" aria-hidden="true"></span>
-            </div>
-            <p id="export-detail" class="export_detail"></p>
-            <button id="export-cancel" class="export_cancel" type="button">Cancel</button>
           </div>
         </div>
       </div>
-      <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Open design controls" aria-expanded="false"
+      <button id="mobile-menu-toggle" data-studio-tool class="mobile-menu-toggle" aria-label="Open design controls" aria-expanded="false"
         aria-controls="app-sidebar">
+        <svg class="studio_mobile" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>
+        </svg>
+        <span class="studio_mobile">Adjust</span>
         <svg data-feather="menu" class="menu-toggle_icon menu-toggle_icon-menu" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         <svg data-feather="x" class="menu-toggle_icon menu-toggle_icon-close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -230,13 +252,15 @@
   <div class="app-layout">
     <!-- Sidebar Controls -->
     <aside id="app-sidebar" class="app-sidebar" data-page-entrance role="region" aria-label="Design Controls">
-      <div class="mobile_controls-header">
-        <h2>Design controls</h2>
+      <div id="studio-heading" class="mobile_controls-header">
+        <h2 id="studio-title">Adjust</h2>
+        <button id="studio-grip" type="button" aria-label="Expand controls" aria-controls="sidebar-scroll"></button>
         <button id="mobile-controls-close" type="button">Done</button>
       </div>
       <div id="sidebar-scroll" class="sidebar-scroll">
         <div class="sidebar-content">
-          <div class="control-group">
+          <div class="studio_mobile studio_picker" id="studio-choices" role="group" aria-labelledby="studio-title"></div>
+          <div class="control-group" id="studio-selects">
           <div class="control">
             <label id="style-select-label" for="style-select" class="control-label">BAR STYLE</label>
             <div class="select-wrapper">
@@ -263,7 +287,7 @@
                 </optgroup>
                 <optgroup label="Organizations">
                   <!-- Keep Rensselaer Union first, then list other organizations alphabetically. -->
-                  <option value="union">RENSSELAER UNION</option>
+                  <option value="union">Rensselaer Union</option>
                   <option value="runway">Runway — RPI Flying Club</option>
                 </optgroup>
                 <optgroup label="Special">
@@ -272,7 +296,6 @@
                 <optgroup label="Under Construction">
                 <option value="well-modes">Well Modes</option>
                 <option value="rabi">Rabi</option>
-                  <option value="music">Music</option>
                   <option value="graph">Data Graph</option>
                   <option value="truss">Truss</option>
                 </optgroup>
@@ -281,7 +304,13 @@
           </div>
 
           <div class="control">
-            <label id="color-mode-select-label" for="color-mode-select" class="control-label">COLOR THEME</label>
+            <div class="color_guidance-heading">
+              <label id="color-mode-select-label" for="color-mode-select" class="control-label">COLOR PAIR</label>
+              <button type="button" id="secondary-color-help" class="color_guidance-button" hidden
+                aria-label="Usage guide for secondary colors" aria-haspopup="dialog" aria-controls="secondary-color-dialog">
+                <span class="color_guidance-label"><svg data-feather="info" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Usage guide</span></span>
+              </button>
+            </div>
             <div class="select-wrapper">
               <select id="color-mode-select" data-url-parameter="colorMode" class="control-select">
                 <optgroup label="Primary">
@@ -300,8 +329,6 @@
                 <option value="lunar">Mission Control</option>
               </select>
             </div>
-            <button type="button" id="secondary-color-help" class="color_guidance-button"
-              aria-haspopup="dialog" aria-controls="secondary-color-dialog" hidden><span class="color_guidance-label">How to use secondary colors</span></button>
           </div>
         </div>
 
@@ -423,14 +450,14 @@
               <label for="ticker-motion-toggle" class="control-label control_row-label">LOOP</label>
               <label class="switch">
                 <input type="checkbox" id="ticker-motion-toggle" checked>
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control control_row control_row-toggle">
               <label for="ticker-reverse-toggle" class="control-label control_row-label">REVERSE</label>
               <label class="switch">
                 <input type="checkbox" id="ticker-reverse-toggle" data-url-parameter="tickerReverse">
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control slider-control runtime_speed-control">
@@ -450,14 +477,14 @@
               <label for="quantum-motion-toggle" class="control-label control_row-label">LOOP</label>
               <label class="switch">
                 <input type="checkbox" id="quantum-motion-toggle" checked aria-label="Loop Ring Wavefunction animation">
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control control_row control_row-toggle">
               <label for="quantum-reverse-toggle" class="control-label control_row-label">REVERSE</label>
               <label class="switch">
                 <input type="checkbox" id="quantum-reverse-toggle" aria-label="Reverse Ring Wavefunction animation">
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control slider-control runtime_speed-control">
@@ -484,8 +511,8 @@
 <p id="well-description" class="control-hint">Two distinct infinite-well modes. Thickness is probability density at a fixed scale, mirrored for drawing. Endpoints and true nodes stay empty. Equal mode selections move the other mode.</p>
 <p id="well-notice" class="u-sr-only" aria-live="polite"></p>
 <div class="runtime_section motion_section"><div class="control-header">MOTION</div>
-<div class="control control_row control_row-toggle"><label for="well-motion-toggle" class="control-label control_row-label">LOOP</label><label class="switch"><input type="checkbox" id="well-motion-toggle" checked aria-label="Loop Well Modes animation"><span class="slider round"></span></label></div>
-<div class="control control_row control_row-toggle"><label for="well-reverse-toggle" class="control-label control_row-label">REVERSE</label><label class="switch"><input type="checkbox" id="well-reverse-toggle" data-url-parameter="wellReverse" aria-label="Reverse Well Modes playback"><span class="slider round"></span></label></div>
+<div class="control control_row control_row-toggle"><label for="well-motion-toggle" class="control-label control_row-label">LOOP</label><label class="switch"><input type="checkbox" id="well-motion-toggle" checked aria-label="Loop Well Modes animation"><span class="slider"></span></label></div>
+<div class="control control_row control_row-toggle"><label for="well-reverse-toggle" class="control-label control_row-label">REVERSE</label><label class="switch"><input type="checkbox" id="well-reverse-toggle" data-url-parameter="wellReverse" aria-label="Reverse Well Modes playback"><span class="slider"></span></label></div>
 <div class="control slider-control"><label for="well-speed-slider" class="control-label">SPEED <span id="well-speed-slider-display" data-slider-value>1</span></label>
 <input id="well-speed-slider" data-url-parameter="wellSpeed" type="range" min="0.2" max="4" step="0.001" value="1" class="control-slider" aria-describedby="well-description"></div>
 <div class="control slider-control"><label for="well-phase" class="control-label">CYCLE <span id="well-phase-display" data-slider-value>0.15</span></label>
@@ -501,8 +528,8 @@
 <p id="rabi-description" class="control-hint">Solid height is excited-state probability; the hatched complement is ground-state probability. Left to right means pulse duration, not position. Motion scans repeated pulse settings.</p>
 <p id="rabi-notice" class="u-sr-only" aria-live="polite"></p>
 <div class="runtime_section motion_section"><div class="control-header">MOTION</div>
-<div class="control control_row control_row-toggle"><label for="rabi-motion-toggle" class="control-label control_row-label">LOOP</label><label class="switch"><input type="checkbox" id="rabi-motion-toggle" checked aria-label="Loop Rabi animation"><span class="slider round"></span></label></div>
-<div class="control control_row control_row-toggle"><label for="rabi-reverse-toggle" class="control-label control_row-label">REVERSE</label><label class="switch"><input type="checkbox" id="rabi-reverse-toggle" data-url-parameter="rabiReverse" aria-label="Reverse Rabi playback"><span class="slider round"></span></label></div>
+<div class="control control_row control_row-toggle"><label for="rabi-motion-toggle" class="control-label control_row-label">LOOP</label><label class="switch"><input type="checkbox" id="rabi-motion-toggle" checked aria-label="Loop Rabi animation"><span class="slider"></span></label></div>
+<div class="control control_row control_row-toggle"><label for="rabi-reverse-toggle" class="control-label control_row-label">REVERSE</label><label class="switch"><input type="checkbox" id="rabi-reverse-toggle" data-url-parameter="rabiReverse" aria-label="Reverse Rabi playback"><span class="slider"></span></label></div>
 <div class="control slider-control"><label for="rabi-speed-slider" class="control-label">SPEED <span id="rabi-speed-slider-display" data-slider-value>1</span></label>
 <input id="rabi-speed-slider" data-url-parameter="rabiSpeed" type="range" min="0.2" max="4" step="0.001" value="1" class="control-slider" aria-describedby="rabi-description"></div>
 <div class="control slider-control"><label for="rabi-phase" class="control-label">CYCLE <span id="rabi-phase-display" data-slider-value>0.12</span></label>
@@ -525,7 +552,7 @@
           </div>
           <div class="control control_row control_row-toggle">
             <label for="waveform-snap-toggle" class="control-label control_row-label">SNAP TO WAVEFORM</label>
-            <label class="switch"><input type="checkbox" id="waveform-snap-toggle" data-url-parameter="waveformSnap"><span class="slider round"></span></label>
+            <label class="switch"><input type="checkbox" id="waveform-snap-toggle" data-url-parameter="waveformSnap"><span class="slider"></span></label>
           </div>
 
           <div class="control slider-control">
@@ -542,14 +569,14 @@
               <label for="waveform-motion-toggle" class="control-label control_row-label">LOOP</label>
               <label class="switch">
                 <input type="checkbox" id="waveform-motion-toggle" checked>
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control control_row control_row-toggle">
               <label for="waveform-reverse-toggle" class="control-label control_row-label">REVERSE</label>
               <label class="switch">
                 <input type="checkbox" id="waveform-reverse-toggle" data-url-parameter="waveformReverse">
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control slider-control runtime_speed-control">
@@ -716,14 +743,14 @@
             <label for="staff-reverb-toggle" class="control-label control_row-label">REVERB</label>
             <label class="switch">
               <input type="checkbox" id="staff-reverb-toggle" data-url-parameter="staffReverb">
-              <span class="slider round"></span>
+              <span class="slider"></span>
             </label>
           </div>
           <div class="control control_row control_row-toggle">
             <label for="staff-tremolo-toggle" class="control-label control_row-label">TREMOLO</label>
             <label class="switch">
               <input type="checkbox" id="staff-tremolo-toggle" data-url-parameter="staffTremolo">
-              <span class="slider round"></span>
+              <span class="slider"></span>
             </label>
           </div>
           <div class="control slider-control">
@@ -753,7 +780,7 @@
           </div>
           <div class="control control_row control_row-toggle">
             <label for="graph-multi-toggle" class="control-label control_row-label">COMPARE SERIES</label>
-            <label class="switch"><input type="checkbox" id="graph-multi-toggle" data-url-parameter="graphMulti"><span class="slider round"></span></label>
+            <label class="switch"><input type="checkbox" id="graph-multi-toggle" data-url-parameter="graphMulti"><span class="slider"></span></label>
           </div>
           <div id="graph-multi-inputs" class="control_subgroup" hidden>
             <div class="control">
@@ -827,7 +854,7 @@
           </div>
           <div class="control control_row control_row-toggle">
             <label for="circles-gradient-reverse" class="control-label control_row-label">REVERSE</label>
-            <label class="switch"><input type="checkbox" id="circles-gradient-reverse" data-url-parameter="circlesGradientReverse"><span class="slider round"></span></label>
+            <label class="switch"><input type="checkbox" id="circles-gradient-reverse" data-url-parameter="circlesGradientReverse"><span class="slider"></span></label>
           </div>
         </div>
 
@@ -927,7 +954,7 @@
               <label for="triangle-grid-motion-toggle" class="control-label control_row-label">LOOP</label>
               <label class="switch">
                 <input type="checkbox" id="triangle-grid-motion-toggle" data-url-parameter="triangleGridLoop">
-                <span class="slider round"></span>
+                <span class="slider"></span>
               </label>
             </div>
             <div class="control slider-control runtime_speed-control">
@@ -960,27 +987,29 @@
 
         </div>
       </div>
-      <div class="sidebar-footer">
+      <div class="sidebar-footer" id="sidebar-footer">
           <div class="bar_information-row">
             <details id="bar-information" class="bar_information">
               <summary id="bar-information-toggle" class="bar_information-toggle">
                 <span>About <span id="bar-information-title">Solid</span></span>
                 <span class="sidebar_section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="9 6 15 12 9 18"/></svg></span>
               </summary>
-              <div id="bar-information-content" class="bar_information-content" tabindex="0" role="region" aria-labelledby="bar-information-toggle">
-                <p id="bar-information-description"></p>
-                <details id="artemis-information" class="bar_information-details" hidden>
-                  <summary>Learn about RPI × Artemis II</summary>
-                  <ul class="bar_information-people">
-                    <li><a href="https://news.rpi.edu/2026/04/13/engineers-who-reached-moon-how-rpi-became-launchpad-stars" target="_blank" rel="noopener noreferrer">Reid Wiseman '97</a><span>Commander</span></li>
-                    <li><a href="https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back" target="_blank" rel="noopener noreferrer">Maeve Marshall '23, M.Eng. '24</a><span>GNC Engineer</span></li>
-                    <li><a href="https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back" target="_blank" rel="noopener noreferrer">Paul McKee '17, MS '18, Ph.D. '23</a><span>Orion Optical Navigation Engineer</span></li>
-                  </ul>
-                </details>
-                <p class="bar_information-credit">Mission Control surface: thesis imagery by Maeve Marshall.
-                  <a href="https://github.com/the-astronot/boromir/blob/main/README.md" target="_blank"
-                    rel="noopener noreferrer">View BOROMIR source code</a>
-                </p>
+              <div class="bar_information-reader">
+                <div id="bar-information-content" class="bar_information-content" tabindex="0" role="region" aria-labelledby="bar-information-toggle">
+                  <p id="bar-information-description"></p>
+                  <details id="artemis-information" class="bar_information-details" hidden>
+                    <summary>Learn about RPI × Artemis II</summary>
+                    <ul class="bar_information-people">
+                      <li><a href="https://news.rpi.edu/2026/04/13/engineers-who-reached-moon-how-rpi-became-launchpad-stars" target="_blank" rel="noopener noreferrer">Reid Wiseman '97</a><span>Commander</span></li>
+                      <li><a href="https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back" target="_blank" rel="noopener noreferrer">Maeve Marshall '23, M.Eng. '24</a><span>GNC Engineer</span></li>
+                      <li><a href="https://news.rpi.edu/2026/03/31/meet-rpi-engineers-guiding-artemis-ii-moon-and-back" target="_blank" rel="noopener noreferrer">Paul McKee '17, MS '18, Ph.D. '23</a><span>Orion Optical Navigation Engineer</span></li>
+                    </ul>
+                  </details>
+                  <p class="bar_information-credit">Mission Control surface: thesis imagery by Maeve Marshall.
+                    <a href="https://github.com/the-astronot/boromir/blob/main/README.md" target="_blank"
+                      rel="noopener noreferrer">View BOROMIR source code</a>
+                  </p>
+                </div>
               </div>
             </details>
             <div id="bar-information-audio" class="bar_information-audio" hidden>
@@ -1005,9 +1034,9 @@
                 role="switch" aria-checked="false" aria-labelledby="editor-size-label" aria-describedby="editor-size-description">
                 <span class="editor_size-copy">
                   <span id="editor-size-label" class="editor_size-label">Larger controls and text</span>
-                  <span id="editor-size-description" class="editor_size-description">Larger controls and labels.</span>
+                  <span id="editor-size-description" class="u-sr-only">Applies to the editor on this device.</span>
                 </span>
-                <span class="editor_size-indicator" aria-hidden="true"><span class="editor_size-track"></span><span id="editor-size-state">Off</span></span>
+                <span class="editor_size-indicator" aria-hidden="true"><span class="editor_size-track"></span><span id="editor-size-state" class="u-sr-only">Off</span></span>
               </button>
               <button id="ascii-intro-trigger" class="sidebar_more-option" type="button"
                 aria-haspopup="dialog" aria-expanded="false" aria-controls="logo-animation-overlay">Why not...</button>
@@ -1027,31 +1056,52 @@
         </div>
       </div>
 
-      <!-- Visual Workspace Actions -->
-      <div class="workspace-controls zoom_controls" data-page-entrance role="group" aria-label="Preview zoom">
-        <div class="zoom_controls-row">
-        <button id="zoom-out-btn" class="workspace-btn" aria-label="Zoom out (-)" aria-keyshortcuts="-" data-tooltip="Zoom out (-)">
-          <svg data-feather="minus" class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <div id="studio-switcher" class="studio_mobile studio_switcher" role="group" aria-label="Browse bar styles">
+        <button type="button" id="studio-previous" aria-label="Previous bar style">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
         </button>
-        <input type="text" id="zoom-level" class="zoom-level-input" value="100%" maxlength="32" aria-label="Preview zoom" role="spinbutton" inputmode="decimal" aria-valuemin="100" aria-valuemax="400" aria-valuenow="100" aria-describedby="zoom-help"
-          title="100% fits this viewport. Preview zoom does not change exports.">
-        <button id="zoom-in-btn" class="workspace-btn" aria-label="Zoom in (+)" aria-keyshortcuts="= Shift+= Plus" data-tooltip="Zoom in (+)">
-          <svg data-feather="plus" class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <button type="button" id="studio-current" aria-controls="app-sidebar">
+          <span id="studio-position"></span>
+          <span id="studio-name" aria-live="polite"></span>
         </button>
-        <div class="workspace-divider"></div>
-        <button id="zoom-reset-btn" class="workspace-btn zoom_controls-fit" aria-label="Fit logo to viewport (0)" aria-keyshortcuts="0" data-tooltip="Fit whole mark (0)">Fit</button>
+        <button type="button" id="studio-next" aria-label="Next bar style">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <details id="zoom-controls" class="workspace-controls zoom_controls" data-page-entrance>
+        <summary aria-label="Preview zoom, 100%" aria-controls="zoom-menu">
+          <span id="zoom-percent">100%</span>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="zoom_menu" id="zoom-menu" role="group" aria-label="Preview zoom">
+          <div class="zoom_controls-row">
+            <button id="zoom-out-btn" class="workspace-btn" aria-label="Zoom out (-)" aria-keyshortcuts="-" data-tooltip="Zoom out (-)">
+              <svg data-feather="minus" class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <input type="text" id="zoom-level" class="zoom-level-input" value="100%" maxlength="32" aria-label="Preview zoom" role="spinbutton" inputmode="decimal" aria-valuemin="100" aria-valuemax="400" aria-valuenow="100" aria-describedby="zoom-help"
+              title="100% fits this viewport. Preview zoom does not change exports.">
+            <button id="zoom-in-btn" class="workspace-btn" aria-label="Zoom in (+)" aria-keyshortcuts="= Shift+= Plus" data-tooltip="Zoom in (+)">
+              <svg data-feather="plus" class="" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+          <button type="button" id="zoom-reset-btn" aria-current="true" aria-keyshortcuts="0">Fit to view <span>100%</span></button>
+          <button type="button" data-zoom="150">150%</button>
+          <button type="button" data-zoom="200">200%</button>
+          <button type="button" data-zoom="300">300%</button>
+          <button type="button" data-zoom="400">400%</button>
         </div>
         <p id="zoom-status" class="u-sr-only" aria-live="polite">Whole mark · preview only</p>
         <span id="zoom-help" class="u-sr-only">100 percent fits the full mark to this viewport. Enlarge to inspect the bar. Scroll or pinch over the preview to zoom. Drag while enlarged. Pinch outside the preview to zoom the page. Press 0 to fit. Export dimensions do not change.</span>
-      </div>
+      </details>
     </main>
   </div>
 
   <dialog id="secondary-color-dialog" class="report_dialog color_guidance-dialog"
     aria-labelledby="secondary-color-title">
-    <div class="report_dialog-panel">
+    <div class="report_dialog-panel is-guide" data-guide-panel>
       <div class="report_dialog-header">
-        <h2 id="secondary-color-title" class="report_dialog-title" tabindex="-1" autofocus>Secondary Color Usage</h2>
+        <h2 id="secondary-color-title" class="report_dialog-title" tabindex="-1" autofocus>Secondary colors</h2>
         <button type="button" id="secondary-color-close" class="report_dialog-secondary">Close</button>
       </div>
       <ul class="color_guidance-list">
@@ -1066,7 +1116,7 @@
   </dialog>
 
   <dialog id="keyboard-shortcuts-dialog" class="report_dialog shortcuts_dialog" aria-labelledby="keyboard-shortcuts-title" aria-describedby="keyboard-shortcuts-description">
-    <div class="report_dialog-panel">
+    <div class="report_dialog-panel is-guide" data-guide-panel>
       <div class="report_dialog-header">
         <h2 id="keyboard-shortcuts-title" class="report_dialog-title" tabindex="-1" autofocus>Keyboard shortcuts</h2>
         <button id="keyboard-shortcuts-close" class="report_dialog-secondary" type="button" aria-label="Close keyboard shortcuts">Close</button>
@@ -1082,7 +1132,7 @@
           <div class="shortcuts_row"><dt>Open export menu</dt><dd><kbd>E</kbd></dd></div>
           <div class="shortcuts_row"><dt>Show this guide</dt><dd><kbd>?</kbd></dd></div>
           <div class="shortcuts_row"><dt>Next quick style</dt><dd><kbd>Shift + Space</kbd></dd></div>
-          <div class="shortcuts_row"><dt>Previous / next color theme</dt><dd><kbd>Shift + ↑ / ↓</kbd></dd></div>
+          <div class="shortcuts_row"><dt>Previous / next color pair</dt><dd><kbd>Shift + ↑ / ↓</kbd></dd></div>
       </dl>
       <label class="shortcuts_preference" for="keyboard-shortcuts-enabled">
         <input id="keyboard-shortcuts-enabled" type="checkbox" checked aria-describedby="keyboard-shortcuts-note">
@@ -1144,23 +1194,24 @@
   <script src="js/utils/quantumControls.js?v=20261117-loop-controls"></script>
   <script src="js/utils/previewControls.js?v=20261103-save-removal"></script>
   <script src="js/utils/viewportZoom.js?v=20261103-save-removal"></script>
-  <script src="js/utils/viewerTouch.js"></script>
+  <script src="js/utils/viewerTouch.js?v=20261216-studio-menus"></script>
   <script src="js/utils/themeMotion.js"></script>
-  <script src="js/utils/sidebarScrollCue.js?v=20261110-compact-sidebar-footer"></script>
+  <script src="js/utils/sidebarScrollCue.js?v=20261217-editor-dock"></script>
   <script src="js/ui.js?v=20261110-quiet-undo-r3"></script>
   <script src="js/utils/logoGeometry.js?v=20261103-save-removal"></script>
   <script src="js/utils/urlState.js?v=20261103-save-removal"></script>
-  <script src="js/utils/exportOptions.js?v=20261209-current-bar-swatches"></script>
+  <script src="js/utils/exportOptions.js?v=20261217-editor-dock"></script>
   <script src="js/utils/transparentGif.js?v=20261208-shared-export-size"></script>
   <script src="js/utils/embedSupport.js?v=20261103-save-removal"></script>
-  <script src="js/utils/exportUi.js?v=20261209-download-all"></script>
-  <script src="js/utils/barInformation.js?v=20261209-union-organization"></script>
+  <script src="js/utils/exportUi.js?v=20261217-editor-dock"></script>
+  <script src="js/utils/barInformation.js?v=20261216-style-availability"></script>
   <script>BarInformation.sync();</script>
   <script src="js/utils/animationPalette.js?v=20261103-save-removal"></script>
   <script src="js/utils/secretIntro.js?v=20261103-intro-dropdown"></script>
   <script src="js/utils/keyboardShortcuts.js?v=20261111-menu-consistency"></script>
   <script src="js/utils/inputLimitFeedback.js?v=20261110-input-limit-feedback"></script>
-  <script src="js/main.js?v=20261216-snap-waveform"></script>
+  <script src="js/utils/mobileStudio.js?v=20261217-editor-dock"></script>
+  <script src="js/main.js?v=20261217-editor-dock"></script>
   <script src="js/utils/logoClipboard.js?v=20261209-current-bar-swatches"></script>
   <script src="js/drawing.js?v=20261209-download-all"></script>
   <script>
@@ -1174,7 +1225,7 @@
       }
     });
   </script>
-  <script src="js/utils/mobileBrowser.js?v=20261209-generator-navigation"></script>
+  <script src="js/utils/mobileBrowser.js?v=20261216-studio-menus"></script>
 </body>
 
 </html>

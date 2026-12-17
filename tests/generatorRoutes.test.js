@@ -10,7 +10,7 @@ const {
 describe('generator route utils', () => {
   test('normalizes legacy and unknown style values safely', () => {
     expect(normalizeStyleValue('staff')).toBe('solid');
-    expect(normalizeStyleValue('music')).toBe('music');
+    expect(normalizeStyleValue('music')).toBe('solid');
     expect(normalizeStyleValue('graph')).toBe('graph');
     expect(normalizeStyleValue('truss')).toBe('truss');
     expect(normalizeStyleValue('matrix')).toBe('solid');
@@ -50,7 +50,7 @@ describe('generator route utils', () => {
     expect(getLegacyGeneratorRedirectUrl('/repo/generator/index.html', '?style=staff')).toBe('/repo/generator/solid/');
     expect(getLegacyGeneratorRedirectUrl('/repo/generator/index.html', '?style=unknown&colorMode=white')).toBe('/repo/generator/solid/?colorMode=white');
     expect(getLegacyGeneratorRedirectUrl('/repo/generator/ticker/index.html', '?style=waveform&colorMode=red')).toBe('/repo/generator/ticker/?colorMode=red');
-    expect(getLegacyGeneratorRedirectUrl('/repo/generator/music/', '?style=staff')).toBe('/repo/generator/music/');
+    expect(getLegacyGeneratorRedirectUrl('/repo/generator/music/', '?style=staff')).toBe('/repo/generator/solid/');
     expect(getLegacyGeneratorRedirectUrl('/repo/generator/graph/', '?graphText=RPI')).toBe(null);
   });
   test('retains imported motion speed and direction through legacy routes', () => {
@@ -62,7 +62,7 @@ describe('generator route utils', () => {
 
 });
 
-test.each(['lines', 'point-connect', 'gradient'])('retired %s links recover to Solid and keep theme state', style => {
+test.each(['lines', 'point-connect', 'gradient', 'music', 'staff'])('unavailable %s links recover to Solid and keep theme state', style => {
   expect(normalizeStyleValue(style)).toBe('solid');
   expect(getLegacyGeneratorRedirectUrl(`/repo/generator/${style}/`, '?colorMode=gray-on-black'))
     .toBe('/repo/generator/solid/?colorMode=gray-on-black');

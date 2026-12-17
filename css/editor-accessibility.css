@@ -18,14 +18,13 @@
 .sidebar_more-panel .sidebar_more-option:focus-visible { outline-offset: -2px; }
 .editor_size-toggle { display: flex; align-items: center; gap: 0.75rem; }
 .editor_size-copy { flex: 1; min-width: 0; }
-.editor_size-label { display: block; font-size: 0.875rem; font-weight: 500; }
-.editor_size-description { display: block; margin-top: 0.25rem; color: var(--text-secondary); font-size: 0.75rem; line-height: 1.5; }
-.editor_size-indicator { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; flex: 0 0 auto; font-size: 0.75rem; }
-.editor_size-track { display: block; width: 2.25rem; height: 1.375rem; padding: 0.1875rem; border: 1px solid currentColor; border-radius: 2rem; }
-.editor_size-track::before { content: ''; display: block; width: 0.875rem; height: 0.875rem; border-radius: 50%; background: currentColor; }
-.editor_size-toggle[aria-checked="true"] .editor_size-track::before { transform: translateX(0.875rem); }
+.editor_size-label { display: block; }
+.editor_size-indicator { display: block; flex: none; }
 
 html[data-editor-size="large"] {
+  --switch-width: 3.25rem;
+  --switch-height: 1.75rem;
+  --switch-target: var(--editor-large-target);
   --sidebar-width: min(25rem, calc(100vw - 0.75rem));
   --header-height: 4rem;
   --header-control-size: var(--editor-large-target);
@@ -37,7 +36,7 @@ html[data-editor-size="large"] #app-sidebar :is(.control-label, .control-header-
   .custom-option-group-label, .control-hint, .color_guidance-button,
   .neural_model-details, .control_help-tooltip, .control_limit-message, .motion_speed-mark, .bar_information p,
   .bar_information-details summary, .bar_information-people a, .bar_information-people span,
-  .sidebar_scroll-cue, .editor_size-description, .editor_size-indicator) {
+  .sidebar_scroll-cue) {
   font-size: var(--editor-large-label);
   line-height: 1.5;
   letter-spacing: 0.02em;
@@ -75,19 +74,15 @@ html[data-editor-size="large"] #app-sidebar .control-slider {
   background: transparent;
 }
 html[data-editor-size="large"] #app-sidebar .control-slider::-webkit-slider-runnable-track { height: 2px; background: var(--slider-track); }
-html[data-editor-size="large"] #app-sidebar .control-slider::-webkit-slider-thumb { width: 1.5rem; height: 2rem; margin-top: calc(1px - 1rem); border-radius: 0.25rem; }
+html[data-editor-size="large"] #app-sidebar .control-slider::-webkit-slider-thumb { width: 1.5rem; height: 2rem; margin-top: calc(1px - 1rem); border-radius: var(--control-radius); }
 html[data-editor-size="large"] #app-sidebar .control-slider::-moz-range-track { height: 2px; background: var(--slider-track); }
-html[data-editor-size="large"] #app-sidebar .control-slider::-moz-range-thumb { width: 1.5rem; height: 2rem; border-radius: 0.25rem; }
-html[data-editor-size="large"] #app-sidebar .switch { flex-shrink: 0; width: 3.25rem; height: var(--editor-large-target); }
-html[data-editor-size="large"] #app-sidebar .switch .slider { top: 0.625rem; bottom: 0.625rem; border-radius: 2rem; }
-html[data-editor-size="large"] #app-sidebar .switch .slider::before { width: 1.375rem; height: 1.375rem; left: 0.1875rem; bottom: 0.1875rem; }
-html[data-editor-size="large"] #app-sidebar .switch input:checked + .slider::before { transform: translateX(1.5rem); }
+html[data-editor-size="large"] #app-sidebar .control-slider::-moz-range-thumb { width: 1.5rem; height: 2rem; border-radius: var(--control-radius); }
 /* Preserve the current pinned footer and its independently scrollable About region. */
 html[data-editor-size="large"] .sidebar_more { flex-basis: var(--editor-large-target); }
 html[data-editor-size="large"] .sidebar_more-toggle { width: var(--editor-large-target); }
-html[data-editor-size="large"] :is(.zoom_controls .zoom-level-input, .zoom_controls-fit) { font-size: var(--editor-large-text); }
-html[data-editor-size="large"] .zoom_controls .zoom-level-input { width: 4.5rem; }
-html[data-editor-size="large"] .zoom_controls-row { flex-wrap: wrap; justify-content: center; }
+html[data-editor-size="large"] #zoom-controls :is(summary, .zoom-level-input, .zoom_menu > button) {
+  font-size: var(--editor-large-text);
+}
 html[data-editor-size="large"] :is(.save-button.primary-button, .header_icon-button, .mobile-menu-toggle) { min-height: var(--editor-large-target); }
 html[data-editor-size="large"] .save-button.primary-button.is-icon-only { width: var(--editor-large-target); }
 html[data-editor-size="large"] :is(.export_menu, .report_dialog) :is(button, select, input:not([type="radio"]), textarea) { min-height: var(--editor-large-target); }
@@ -115,9 +110,6 @@ html[data-editor-size="large"] #app-sidebar .color_guidance-button:focus-visible
   html[data-editor-size="large"] .app-header { height: auto; min-height: var(--header-safe-height); flex-wrap: wrap; gap: 0.5rem; padding-top: calc(0.5rem + env(safe-area-inset-top, 0px)); padding-bottom: 0.5rem; }
   html[data-editor-size="large"] .header-actions { margin-left: auto; }
   html[data-editor-size="large"] .app-layout { flex: 1; height: auto; }
-}
-@media (forced-colors: active) {
-  .editor_size-track { forced-color-adjust: auto; }
 }
 
 html[data-editor-size="large"] .shortcuts_row kbd { font-size: var(--editor-large-label); }

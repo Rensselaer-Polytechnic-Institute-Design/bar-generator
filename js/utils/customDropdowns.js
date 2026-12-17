@@ -3,10 +3,13 @@
 function setupCustomDropdowns() {
   const selects = document.querySelectorAll('.control-select');
   const dismissals = new Map();
+  const compact = window.matchMedia?.('(max-width: 900px), (pointer: coarse) and (max-width: 1100px)');
   let pointerInPicker = false;
   const dismissOthers = target => dismissals.forEach((dismiss, wrapper) => {
     if (!target || !wrapper.contains(target)) dismiss();
   });
+
+  compact?.addEventListener('change', () => dismissOthers());
 
   selects.forEach(select => {
     // Check if already initialized to avoid duplicates
@@ -91,13 +94,37 @@ function setupCustomDropdowns() {
     }
     function fitMenu() {
       const gap = 8;
-      const edgeClearance = 12;
+      const edgeClearance = isColorTheme ? 6 : 12;
       const menuChrome = optionsList.offsetHeight - optionsViewport.offsetHeight;
-      const bounds = trigger.getBoundingClientRect();
+      // The trigger scales under the finger. Its wrapper retains the final edges.
+      const bounds = (optionsList.popover ? wrapper : trigger).getBoundingClientRect();
       const scrollBounds = sidebarScroll?.getBoundingClientRect();
       const viewport = window.visualViewport;
       const viewportTop = viewport?.offsetTop ?? 0;
       const viewportBottom = viewportTop + (viewport?.height ?? window.innerHeight);
+      // The sheet can be shorter than a single menu. Float its existing listbox
+      // above the scroll clip and keep the field's width, label and tab order.
+      if (optionsList.popover) {
+        const panel = sidebarScroll.parentElement.getBoundingClientRect();
+        const top = Math.max(viewportTop, panel.top) + edgeClearance;
+        const bottom = Math.min(viewportBottom, panel.bottom) - edgeClearance;
+        // Extend the menu by its inner inset so each label lines up with the field.
+        const inset = Math.min(optionsViewport.offsetLeft + optionsList.clientLeft, bounds.left,
+          window.innerWidth - bounds.right);
+        optionsList.style.left = (bounds.left - inset) + 'px';
+        optionsList.style.width = (bounds.width + inset * 2) + 'px';
+        optionsList.style.setProperty('--dropdown-menu-max-height',
+          Math.max(0, Math.min(288, bottom - top - menuChrome)) + 'px');
+        const height = optionsList.offsetHeight;
+        const below = bounds.bottom + gap;
+        const above = bounds.top - gap - height;
+        // Prefer a free side, otherwise open over the field like a touch picker.
+        const y = below + height <= bottom ? below : above >= top ? above
+          : Math.max(top, Math.min(bottom - height, bounds.top + (bounds.height - height) / 2));
+        optionsList.style.top = y + 'px';
+        updateScrollFades();
+        return;
+      }
       const bottom = Math.min(window.innerHeight, viewportBottom, scrollBounds?.bottom ?? Infinity) - edgeClearance;
       const top = Math.max(viewportTop, scrollBounds?.top ?? 0) + edgeClearance;
       const below = bottom - bounds.bottom - gap - menuChrome;
@@ -106,7 +133,7 @@ function setupCustomDropdowns() {
       const offset = `calc(100% + ${gap}px)`;
       optionsList.style.top = flip ? 'auto' : offset;
       optionsList.style.bottom = flip ? offset : 'auto';
-      const preferred = select.id === 'style-select' ? 560 : 256;
+      const preferred = isColorTheme || select.id === 'style-select' ? 560 : 256;
       optionsList.style.setProperty('--dropdown-menu-max-height', `${Math.max(0, Math.min(preferred, flip ? above : below))}px`);
       updateScrollFades();
     }
@@ -122,15 +149,7 @@ function setupCustomDropdowns() {
       if (isColorTheme) {
         customOption.classList.add('color_theme-option');
         addColorLabel(customOption);
-        window.themeModeUtils.styleColorThemeOption(customOption, option.value);
-        const inkMark = document.createElement('span');
-        inkMark.className = 'color_theme-ink';
-        inkMark.dataset.colorThemePreview = '';
-        inkMark.setAttribute('aria-hidden', 'true');
-        customOption.appendChild(inkMark);
-        customOption.addEventListener('pointerenter', event => {
-          if (event.pointerType !== 'touch') window.SelectorPreviews?.renderColorThemeBar?.(customOption);
-        });
+        window.SelectorPreviews.addColorPreview(customOption, option.value);
       }
       if (option.hasAttribute('data-coming-soon')) {
         // Native touch pickers cannot expose hover hints: include availability
@@ -209,7 +228,6 @@ function setupCustomDropdowns() {
       activeOption?.classList.remove('is-active');
       activeOption = option;
       activeOption.classList.add('is-active');
-      if (isColorTheme) window.SelectorPreviews?.renderColorThemeBar?.(activeOption);
       trigger.setAttribute('aria-activedescendant', option.id);
       option.scrollIntoView({ block: 'nearest' });
     }
@@ -223,11 +241,27 @@ function setupCustomDropdowns() {
       optionsList.inert = !open;
       if (open) {
         preparePreviews();
+        if (isColorTheme) {
+          window.SelectorPreviews.renderColorSamples(optionsViewport, document.getElementById('style-select').value);
+        }
+        if (sidebarScroll && compact?.matches && optionsList.showPopover) {
+          optionsList.popover = 'manual';
+          optionsList.style.bottom = 'auto';
+          optionsList.showPopover();
+        }
         fitMenu();
         const options = getNavigableOptions();
         setActiveOption(options.find(option => option.dataset.value === select.value) || options[0]);
         requestAnimationFrame(updateScrollFades);
       } else {
+        if (optionsList.popover) {
+          optionsList.hidePopover();
+          optionsList.removeAttribute('popover');
+          optionsList.style.removeProperty('top');
+          optionsList.style.removeProperty('bottom');
+          optionsList.style.removeProperty('left');
+          optionsList.style.removeProperty('width');
+        }
         trigger.removeAttribute('aria-activedescendant');
         activeOption?.classList.remove('is-active');
         if (isColorTheme && activeOption) {

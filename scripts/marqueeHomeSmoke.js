@@ -5,13 +5,15 @@ const { chromium, webkit, devices } = require('playwright');
 const base = (process.env.RPI_SITE_URL || 'http://127.0.0.1:8779').replace(/\/$/, '');
 const engine = process.env.RPI_BROWSER || 'chromium';
 const evidence = process.env.RPI_MARQUEE_EVIDENCE || '/tmp/marquee-home-evidence';
-const palette = { black:'#000000', white:'#ffffff', red:'#d6001c', blue:'#0081ce',
-  gold:'#cdac38', silver:'#e1edf5', gray:'#b9ccd8', lunar:'#f4f7fb' };
+const palette = { black:'#000000', white:'#ffffff', 'white-on-red':'#ffffff', 'gray-on-red':'#b9ccd8',
+  blue:'#e1edf5', gold:'#000000', silver:'#0081ce', gray:'#d6001c', 'gray-on-black':'#b9ccd8', lunar:'#f4f7fb' };
 const rgb = hex => `rgb(${hex.slice(1).match(/../g).map(n => parseInt(n,16)).join(', ')})`;
 async function revealIntro(page) {
   const more=page.locator('#sidebar-more-toggle'); await more.scrollIntoViewIfNeeded();
   if(!await page.locator('#sidebar-more').evaluate(element=>element.open)) await more.click();
-  return page.getByRole('button',{name:'Why not...',exact:true});
+  // The trigger is inert under its own modal and hidden after closing More.
+  await page.getByRole('button',{name:'Why not...',exact:true}).waitFor();
+  return page.locator('#ascii-intro-trigger');
 }
 async function close(page) {
   await page.keyboard.press('Escape');
@@ -45,18 +47,64 @@ async function main() {
         return MarqueeSamples.getLauncherOptions(shell.querySelector('#style-select').options,
           GeneratorRoutes.ROUTABLE_STYLE_VALUES).map(option => option.value);
       });
+      // The bounded track can straddle two independently shuffled blocks.
+      // Sample another eight slots if the first visible window misses a family.
+      if (inventory.styles.length < styles.length) {
+        const more = await page.evaluate(() => {
+          const seen = new Set();
+          for (const row of document.querySelectorAll('.marquee_row')) {
+            const track = row.querySelector('.marquee_track');
+            const slot = track.getBoundingClientRect().width / track.children.length;
+            for (let step = 0; step < 2; step++) {
+              row.dispatchEvent(new WheelEvent('wheel', { deltaX: 4 * slot, cancelable: true }));
+              for (const tile of track.querySelectorAll('[data-bar-style]')) seen.add(tile.dataset.barStyle);
+            }
+          }
+          return [...seen];
+        });
+        inventory.styles = [...new Set([...inventory.styles, ...more])];
+      }
       assert.deepEqual(inventory.styles.sort(),styles.sort());
       assert.equal(inventory.background,rgb('#000000')); assert.equal(inventory.image,'none');
-      assert.equal(inventory.sourceCount,styles.length); assert.equal(inventory.overflow,false); assert.ok(inventory.count<300);
+      // A single style can appear with several independently rendered settings.
+      assert.ok(inventory.sourceCount >= styles.length && inventory.sourceCount <= inventory.count);
+      assert.equal(inventory.overflow,false); assert.ok(inventory.count<300);
+      const view = page.locator('#launcher-view');
+      assert.equal(await view.isVisible(), touch);
+      if (touch) {
+        assert.equal(await page.locator('#launcher-playback').isVisible(), false, 'reduced motion');
+        await view.tap();
+        const links = page.locator('#launcher-index a');
+        assert.equal(await links.count(), styles.length);
+        assert.equal(await page.locator('#marquee-stage').evaluate(stage => stage.inert), true);
+        assert.ok((await page.locator('h1').boundingBox()).height <= 1);
+        // Check the whole native link, including the still and the trailing arrow.
+        assert.deepEqual(await links.evaluateAll(rows => rows.filter(link => {
+          link.scrollIntoView({ block: 'center' });
+          const rect = link.getBoundingClientRect();
+          return [0.08, 0.75, 0.98].some(x => !link.contains(
+            document.elementFromPoint(rect.left + rect.width * x, rect.top + rect.height / 2)
+          ));
+        }).map(link => link.textContent)), []);
+        const named = await links.evaluateAll(links => links.map(link => ({
+          name: link.textContent.trim(), route: new URL(link.href).pathname, src: link.querySelector('img').src
+        })));
+        assert.deepEqual(named.map(link => link.name), named.map(link => link.name).sort((a,b) => a.localeCompare(b)));
+        assert.equal(named.find(link => link.route.endsWith('/generator/union/'))?.name, 'Rensselaer Union');
+        assert.equal(new Set(named.map(link => link.route)).size, styles.length);
+        assert.equal(new Set(named.map(link => link.src)).size, styles.length);
+        await view.tap();
+        assert.equal(await page.locator('#marquee-stage').evaluate(stage => stage.inert), false);
+      }
       await page.screenshot({ path:path.join(evidence,`${engine}-${touch?'touch':'desktop'}-home.png`) });
       checks.push({ touch,inventory });
       await page.goto(`${base}/generator/solid/?colorMode=black`);
-      await page.locator('#p5-container canvas').waitFor(); await page.waitForLoadState('networkidle');
+      await page.locator('#p5-container canvas[data-preview-ready="true"]').waitFor(); await page.waitForLoadState('networkidle');
       const home = page.getByRole('link',{ name:'Back to launcher' });
       assert.equal(await home.getAttribute('href'),'./'); assert.equal(await home.getAttribute('role'),null);
       assert.equal(await home.evaluate(element => element.href),`${base}/`);
       assert.equal(await home.getAttribute('aria-haspopup'),null);
-      assert.equal(await home.evaluate(element => getComputedStyle(element).color),rgb('#111111'));
+      assert.equal(await home.evaluate(element => getComputedStyle(element).color),rgb('#000000'));
       if (!touch && !process.argv.includes('--skip-native-popup')) {
         const popupWait = context.waitForEvent('page');
         await home.click({ modifiers:[process.platform==='darwin'?'Meta':'Control'] });
@@ -67,21 +115,21 @@ async function main() {
         await popup.waitForFunction(expected => {
           const stage=document.querySelector('[data-marquee-stage]');
           const rect=stage?.getBoundingClientRect();
-          return location.href===expected && document.readyState==='complete'
+          return location.href===expected.href && document.readyState==='complete'
             && document.title.includes('The Bar Generator') && rect?.width>0 && rect.height>0
             && getComputedStyle(stage).visibility==='visible' && getComputedStyle(stage).display!=='none'
-            && document.images.length>100 && [...document.images].every(image=>image.complete&&image.naturalWidth>0);
-        },`${base}/`);
+            && document.images.length===expected.count && [...document.images].every(image=>image.complete&&image.naturalWidth>0);
+        },{ href: `${base}/`, count: inventory.count });
         assert.equal(new URL(await popup.evaluate(() => location.href)).pathname,'/'); await popup.close();
         assert.match(page.url(),/generator\/solid/);
       } else if (!touch) {
         checks.push({ nativePopup:'Not run here; separate native-anchor diagnostic required.' });
       }
       if (touch) await home.tap(); else { await home.focus(); await page.keyboard.press('Enter'); }
-      await page.waitForURL(`${base}/`); await page.goBack(); await page.locator('#p5-container canvas').waitFor();
+      await page.waitForURL(`${base}/`); await page.goBack(); await page.locator('#p5-container canvas[data-preview-ready="true"]').waitFor();
       assert.equal(await page.evaluate(() => currentColorMode),'black');
       await page.goForward(); await page.waitForURL(`${base}/`);
-      await page.goBack(); await page.locator('#p5-container canvas').waitFor();
+      await page.goBack(); await page.locator('#p5-container canvas[data-preview-ready="true"]').waitFor();
       if (touch) await page.locator('#mobile-menu-toggle').click();
       const target = await revealIntro(page);
       await target.scrollIntoViewIfNeeded();
@@ -137,11 +185,12 @@ async function main() {
     for (const [mode,ink] of Object.entries(palette)) {
       if (process.env.RPI_ASCII_MODE && mode!==process.env.RPI_ASCII_MODE) continue;
       await page.goto(`${base}/generator/${mode==='lunar'?'lunar':'solid'}/?colorMode=${mode}`);
-      await page.locator('#p5-container canvas').waitFor();
+      await page.locator('#p5-container canvas[data-preview-ready="true"]').waitFor();
+      let result;
       if (mode === 'lunar') {
         assert.equal(await page.locator('#save-button').getAttribute('aria-disabled'), 'true');
       } else {
-        const result = await page.evaluate(async () => {
+        result = await page.evaluate(async () => {
           const snapshot=captureLogoExportSnapshot();
           const blob=await createRasterExportBlob(snapshot,new AbortController().signal);
           const image=new Image(); image.src=URL.createObjectURL(blob); await image.decode();
@@ -157,9 +206,9 @@ async function main() {
       }
       await page.evaluate(() => document.activeElement.blur()); await page.keyboard.type('rpi1824');
       await page.locator('.logo_animation_static-artwork > svg').waitFor();
-      const background=mode==='black'?'#ffffff':'#000000';
+      const background=ink==='#000000'?'#ffffff':'#000000';
       await page.waitForFunction(expected => getComputedStyle(document.querySelector('#logo-animation-overlay')).backgroundColor===expected,rgb(background));
-      assert.equal(await page.evaluate(() => document.documentElement.style.colorScheme),mode==='black'?'light':'dark');
+      assert.equal(await page.evaluate(() => document.documentElement.style.colorScheme),ink==='#000000'?'light':'dark');
       assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),background);
       assert.equal(await page.locator('.logo_animation_static-artwork').evaluate(element => getComputedStyle(element).color),rgb(ink));
       await page.getByRole('button',{ name:'Play animation once' }).click();
@@ -180,10 +229,10 @@ async function main() {
       await close(page);
       // A later selection must not reuse the lazy controller's previous ink.
       if (mode==='black') {
-        await page.selectOption('#color-mode-select','red',{ force:true });
+        await page.selectOption('#color-mode-select','gray',{ force:true });
         await page.evaluate(() => document.activeElement.blur()); await page.keyboard.type('rpi1824');
         await page.locator('.logo_animation_static-artwork > svg').waitFor();
-        assert.equal(await page.locator('.logo_animation_static-artwork').evaluate(element => getComputedStyle(element).color),rgb(palette.red));
+        assert.equal(await page.locator('.logo_animation_static-artwork').evaluate(element => getComputedStyle(element).color),rgb(palette.gray));
         await close(page);
       }
       checks.push({ mode,...result,ascii:true,background });
@@ -202,7 +251,7 @@ async function main() {
     let loads=0;
     await recovery.route('**/js/utils/logoAnimationOverlay.js*',route => ++loads===1 ? route.abort() : route.continue());
     await recovery.goto(`${base}/generator/solid/?colorMode=black`);
-    await recovery.locator('#p5-container canvas').waitFor(); await recovery.evaluate(() => document.activeElement.blur());
+    await recovery.locator('#p5-container canvas[data-preview-ready="true"]').waitFor(); await recovery.evaluate(() => document.activeElement.blur());
     const failed=recovery.waitForEvent('console',{ predicate:message => message.text().includes('Unable to launch the header logo animation.') });
     await recovery.keyboard.type('rpi1824'); await failed;
     assert.equal(await recovery.locator('#logo-animation-overlay').count(),0);
@@ -217,8 +266,24 @@ async function main() {
     // A normal-motion click enters the actual ASCII sequence, then returns to
     // the same editable design and trigger after the visible close action.
     const normal = await browser.newPage({ reducedMotion:'no-preference',viewport:{width:390,height:844},hasTouch:true,isMobile:true });
+    await normal.goto(base);
+    const playback = normal.locator('#launcher-playback');
+    await playback.tap();
+    assert.equal(await playback.getAttribute('aria-label'), 'Resume scrolling');
+    await normal.locator('#launcher-view').tap();
+    assert.equal(await playback.isVisible(), false);
+    await normal.locator('#launcher-view').tap();
+    assert.equal(await playback.getAttribute('aria-label'), 'Resume scrolling');
+    await playback.tap();
+    assert.equal(await playback.getAttribute('aria-label'), 'Pause scrolling');
+    await normal.locator('#launcher-view').tap();
+    const example = normal.locator('#launcher-index a').filter({ hasText:'Triangle Grid' });
+    const destination = await example.evaluate(link => link.href);
+    await Promise.all([normal.waitForURL(destination, { waitUntil:'commit' }), example.tap()]);
+    await normal.locator('#p5-container canvas[data-preview-ready="true"]').waitFor();
+    assert.equal(await normal.inputValue('#style-select'), 'triangle-grid');
     await normal.goto(`${base}/generator/ruler/?colorMode=black&rulerRepeats=7`);
-    await normal.locator('#p5-container canvas').waitFor();
+    await normal.locator('#p5-container canvas[data-preview-ready="true"]').waitFor();
     const designUrl = normal.url();
     const headerBounds = await normal.locator('.header-actions').boundingBox();
     assert.ok(headerBounds.x>=0 && headerBounds.x+headerBounds.width<=390,JSON.stringify(headerBounds));

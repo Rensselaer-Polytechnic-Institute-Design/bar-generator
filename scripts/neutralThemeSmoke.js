@@ -21,7 +21,9 @@ async function checkCurrentBarThumbnail(row, mode) {
   const result = await row.locator('[data-color-theme-preview] > svg').evaluate((svg, mode) => {
     const expected = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     expected.innerHTML = buildCurrentBarPatternSVGFragment({ barY: 0, colorMode: mode });
-    const actual = svg.innerHTML.replace(/(id="|url\(#)color-mode-select-option-\d+-/g, '$1');
+    const link = svg.querySelector(':scope > use');
+    const source = link ? document.getElementById(link.getAttribute('href').slice(1)) : svg.firstElementChild;
+    const actual = source.innerHTML.replace(/(id="|url\(#)color-mode-select-option-\d+-/g, '$1');
     return { width: svg.getBoundingClientRect().width, viewBox: svg.getAttribute('viewBox'),
       matches: actual === expected.innerHTML };
   }, mode);
@@ -38,6 +40,7 @@ async function themeRowCheck(page, mode, scheme) {
   const read = element => {
     const css = getComputedStyle(element), mark = element.querySelector('.color_theme-ink');
     return { bg: css.backgroundColor, ink: css.color, focusInk: css.getPropertyValue('--theme-option-focus-foreground').trim(),
+      labelInk: mark ? getComputedStyle(element.querySelector('.color_theme-label')).color : null,
       markInk: mark ? getComputedStyle(mark).color : null, markVisibility: mark ? getComputedStyle(mark).visibility : null, font: parseFloat(css.fontSize),
       family: css.fontFamily, height: element.getBoundingClientRect().height,
       shadow: css.boxShadow, outline: css.outlineStyle, outlineColor: css.outlineColor,
@@ -48,6 +51,8 @@ async function themeRowCheck(page, mode, scheme) {
   assert.equal(selected.bg, rgb(expectedBackground));
   assert.equal(selected.ink, rgb(scheme.fg));
   assert.equal(selected.markInk, rgb(scheme.fg));
+  const channels = rgb => rgb.match(/\d+/g).map(Number);
+  assert.ok(contrast(channels(selected.labelInk), channels(selected.bg)) >= 4.5);
   assert.equal(selected.markVisibility, 'visible');
   await checkCurrentBarThumbnail(row, mode);
   assert.equal(await row.locator('.color_theme-ink').getAttribute('aria-hidden'), 'true');
@@ -68,7 +73,9 @@ async function themeRowCheck(page, mode, scheme) {
   const neutral = await idle.evaluate(read);
   assert.equal(neutral.bg, menu.bg); assert.equal(neutral.ink, menu.ink);
   assert.equal(neutral.shadow, 'none'); assert.equal(neutral.outline, 'none');
-  assert.equal(neutral.markVisibility, 'hidden');
+  assert.equal(neutral.markVisibility, 'visible');
+  assert.equal(neutral.markInk, rgb(idleScheme.fg));
+  await checkCurrentBarThumbnail(idle, idleValue);
   await idle.hover();
   const hover = await idle.evaluate(read);
   assert.equal(hover.bg, rgb(idleValue === 'lunar' ? '#0b1422' : idleScheme.bg));
@@ -153,59 +160,52 @@ async function themeScrollCheck(page) {
 async function guidanceCheck(page) {
   const help = page.locator('#secondary-color-help');
   const dialog = page.locator('#secondary-color-dialog');
-  assert.equal(await help.textContent(), 'How to use secondary colors');
-  const helpStyle = await help.evaluate(el => {
-    const css = getComputedStyle(el), label = getComputedStyle(el.querySelector('.color_guidance-label'));
-    return { color: css.color, background: css.backgroundColor,
-      underline: label.textDecorationLine, transform: css.textTransform, icons: el.querySelectorAll('svg,img').length };
-  });
-  assert.deepEqual(helpStyle, { color: 'rgb(214, 0, 28)', background: 'rgba(0, 0, 0, 0)',
-    underline: 'underline', transform: 'none', icons: 0 });
-  await help.focus();
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Shift+Tab');
-  const focus = await help.evaluate(el => {
-    const label = el.querySelector('.color_guidance-label');
-    return { focused: el === document.activeElement, targetHeight: el.getBoundingClientRect().height,
-      labelHeight: label.getBoundingClientRect().height, buttonOutline: getComputedStyle(el).outlineStyle,
-      labelOutline: getComputedStyle(label).outlineColor, labelOutlineWidth: getComputedStyle(label).outlineWidth };
-  });
-  assert.equal(focus.focused, true);
-  assert.ok(focus.targetHeight >= 44 && focus.labelHeight < focus.targetHeight);
-  assert.equal(focus.buttonOutline, 'none');
-  assert.equal(focus.labelOutline, 'rgb(214, 0, 28)');
-  assert.equal(focus.labelOutlineWidth, '2px');
+  assert.equal(await help.getAttribute('aria-label'), 'Usage guide for secondary colors');
+  assert.equal(await help.locator('svg[aria-hidden=true]').count(), 1);
   const originalSize = await page.evaluate(() => document.documentElement.dataset.editorSize || 'standard');
+  const tab = engine === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
   for (const size of ['standard', 'large']) {
     await page.evaluate(value => { document.documentElement.dataset.editorSize = value; }, size);
     await help.scrollIntoViewIfNeeded();
-    await help.focus(); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
+    await help.focus();
+    await page.keyboard.press(tab);
+    await page.keyboard.press('Shift+' + tab);
     const layout = await help.evaluate(el => {
-      const target = el.getBoundingClientRect(), label = el.querySelector('.color_guidance-label');
-      const text = label.getBoundingClientRect();
-      const select = document.getElementById('color-mode-select').closest('.select-wrapper').getBoundingClientRect();
-      const hit = document.elementFromPoint(target.left + Math.min(target.width / 2, 12), target.top + 1);
-      return { targetGap: target.top - select.bottom, textGap: text.top - select.bottom,
-        height: target.height, buttonOutline: getComputedStyle(el).outlineStyle,
-        labelOutline: getComputedStyle(label).outlineWidth,
-        hitIsHelp: hit?.closest('#secondary-color-help') === el };
+      const mobile = el.parentElement.id === 'studio-heading';
+      const title = document.getElementById(mobile ? 'studio-title' : 'color-mode-select-label');
+      const heading = title.getBoundingClientRect(), target = el.getBoundingClientRect();
+      const label = el.querySelector('.color_guidance-label'), css = getComputedStyle(el);
+      const hit = document.elementFromPoint(target.left + target.width / 2, target.top + target.height / 2);
+      const center = box => box.top + box.height / 2;
+      return { aligned: heading.right <= target.left && Math.abs(center(heading) - center(target)) < 1,
+        mobile, textVisible: !!label.querySelector('span').offsetWidth, labelHeight: label.offsetHeight,
+        hit: hit?.closest('button') === el, width: target.width, height: target.height,
+        color: css.color, surface: getComputedStyle(document.getElementById('app-sidebar')).backgroundColor,
+        size: parseFloat(css.fontSize), focus: document.activeElement === el, outline: getComputedStyle(label).outlineWidth };
     });
-    assert.ok(layout.targetGap >= -0.5 && layout.targetGap <= 0.5);
-    assert.ok(layout.textGap >= 5.5 && layout.textGap <= 8);
-    assert.ok(layout.height >= (size === 'large' ? 48 : 44));
-    assert.equal(layout.buttonOutline, 'none'); assert.equal(layout.labelOutline, '2px');
-    assert.equal(layout.hitIsHelp, true);
+    assert.ok(layout.focus && layout.hit && layout.aligned, JSON.stringify(layout));
+    assert.ok(layout.height >= (size === 'large' ? 48 : 44) && layout.width >= 44);
+    assert.equal(layout.textVisible, !layout.mobile);
+    assert.equal(await help.evaluate(el => getComputedStyle(el).borderStyle), 'none');
+    assert.ok(layout.labelHeight < layout.height);
+    assert.equal(layout.outline, '2px');
+    const channels = color => color.match(/\d+/g).slice(0, 3).map(Number);
+    assert.ok(contrast(channels(layout.color), channels(layout.surface)) >= 4.5);
+    if (!layout.mobile) assert.equal(layout.size, size === 'large' ? 14 : 12);
   }
   await page.evaluate(value => { document.documentElement.dataset.editorSize = value; }, originalSize);
   await help.click();
   assert.equal(await dialog.evaluate(el => el.matches(':modal')), true);
   const corners = await dialog.evaluate(el => ({
     popup: getComputedStyle(el).borderRadius,
+    otherDialog: getComputedStyle(document.getElementById('keyboard-shortcuts-dialog')).borderRadius,
+    docked: !!document.getElementById('studio-color').offsetWidth,
     export: getComputedStyle(document.getElementById('save-menu')).borderRadius,
     clipping: getComputedStyle(el).overflow,
     innerBorder: getComputedStyle(el.querySelector('.report_dialog-panel')).borderTopWidth
   }));
-  assert.equal(corners.popup, corners.export);
+  assert.equal(corners.popup, corners.otherDialog);
+  assert.equal(corners.export, corners.docked ? '0px' : corners.popup);
   assert.equal(corners.clipping, 'hidden');
   assert.equal(corners.innerBorder, '0px');
   await page.locator('#secondary-color-title').waitFor({ state: 'visible' });
@@ -215,10 +215,10 @@ async function guidanceCheck(page) {
     'https://brand.rpi.edu/d/pfJS6BKVKBeq/brand-guidelines#/-/color/secondary-colors');
   // Native Tab containment, including wrap in both directions.
   for (let i = 0; i < 5; i++) {
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(tab);
     assert.equal(await dialog.evaluate(el => el.contains(document.activeElement)), true);
   }
-  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Shift+' + tab);
   assert.equal(await dialog.evaluate(el => el.contains(document.activeElement)), true);
   await page.keyboard.press('Escape');
   assert.equal(await dialog.isVisible(), false);
@@ -232,8 +232,10 @@ async function guidanceCheck(page) {
   await help.click();
   const fits = await dialog.evaluate(el => {
     const bounds = el.getBoundingClientRect(), panel = el.querySelector('.report_dialog-panel');
+    const close = el.querySelector('#secondary-color-close');
+    const top = close.getBoundingClientRect().top;
     panel.scrollTop = panel.scrollHeight;
-    return bounds.left >= 0 && bounds.right <= innerWidth && bounds.top >= 0
+    return Math.abs(top - close.getBoundingClientRect().top) < 1 && bounds.left >= 0 && bounds.right <= innerWidth && bounds.top >= 0
       && bounds.bottom <= innerHeight && panel.scrollTop > 0 === (panel.scrollHeight > panel.clientHeight);
   });
   assert.equal(fits, true);
@@ -283,7 +285,7 @@ async function guidanceCheck(page) {
       if (mode !== 'lunar') {
         assert.equal(data.stage, rgb(scheme.bg));
         assert.equal(data.header, data.stage);
-        assert.equal(data.label, 'COLOR THEME');
+        assert.equal(data.label, 'COLOR PAIR');
         assert.equal(data.selectedLabel, scheme.label);
         assert.ok(contrast(data.launcherText, data.headerRGB) >= 4.5);
         assert.ok(contrast(data.controlText, data.controlBg) >= 4.5);
@@ -320,6 +322,8 @@ async function guidanceCheck(page) {
     await page.selectOption('#color-mode-select', 'gold', { force: true });
     await guidanceCheck(page);
     await page.selectOption('#color-mode-select', 'black', { force: true });
+    // The whole color list fits at 900px. Exercise the overflow state on a short desktop.
+    await page.setViewportSize({ width: 1440, height: 620 });
     await themeScrollCheck(page);
     const mobile = await browser.newPage({
       viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce'
@@ -327,23 +331,22 @@ async function guidanceCheck(page) {
     mobile.on('pageerror', error => errors.push(error.message));
     await mobile.goto(base + '/generator/ruler/?colorMode=blue');
     await mobile.locator('#p5-container canvas[data-preview-ready="true"]').waitFor();
-    await mobile.locator('#mobile-menu-toggle').click();
+    await mobile.locator('#studio-color').tap();
+    assert.equal(await mobile.locator('#studio-title').textContent(), 'Color pair');
     assert.equal(await mobile.locator('.app-header').evaluate(el => getComputedStyle(el).backgroundColor),
       await mobile.locator('.logo-container').evaluate(el => getComputedStyle(el).backgroundColor));
-    const trigger = mobile.locator('#color-mode-select').locator('..').locator('.custom-select-trigger');
-    await trigger.tap();
-    const rows = mobile.locator('#color-mode-select').locator('..').locator('.custom-option:not(.is-hidden)');
-    assert.equal(await rows.locator('.color_theme-label').count(), await rows.count());
-    assert.equal(await rows.locator('.color_theme-indicator').count(), 0);
-    assert.equal(await rows.locator('[data-color-theme-swatch]').count(), 0);
-    await mobile.locator('.custom-option[data-value="gold"]').tap();
+    const rows = mobile.locator('#studio-choices [data-color-theme]');
+    assert.equal(await rows.locator('[data-color-theme-preview] > svg').count(), await rows.count());
+    const gold = mobile.locator('[data-choice="gold"]');
+    await gold.tap();
     await mobile.waitForFunction(() => document.getElementById('color-mode-select').value === 'gold');
-    await trigger.tap();
-    await mobile.keyboard.press('End');
+    await gold.focus();
+    await mobile.keyboard.press(engine === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
     await mobile.keyboard.press('Enter');
-    await trigger.click();
+    assert.equal(await mobile.locator('#color-mode-select').inputValue(), 'gray');
     await mobile.keyboard.press('Escape');
-    await mobile.locator('#color-mode-select').selectOption('blue', { force: true });
+    await mobile.locator('#studio-color').tap();
+    await mobile.locator('[data-choice="blue"]').tap();
     await guidanceCheck(mobile);
     assert.equal(await mobile.locator('#app-sidebar').evaluate(el => el.classList.contains('active')), true);
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);

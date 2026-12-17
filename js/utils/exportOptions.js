@@ -7,7 +7,7 @@
   const SIZES = Object.freeze({ standard: 1000, medium: 1600, large: 4096 });
   const DEFAULT_SIZE = 'large';
   function colorThemeBlocker(colorMode) {
-    return colorMode === 'lunar' ? 'Mission Control is preview only. Choose another color theme to download or copy.' : '';
+    return colorMode === 'lunar' ? 'Mission Control is preview only. Choose another color pair to download or copy.' : '';
   }
   function normalizeSize(value) { return Object.hasOwn(SIZES, value) ? value : DEFAULT_SIZE; }
   // Cropping changes the viewport, never the scientific or official coordinates.

@@ -1,6 +1,41 @@
 # Export choice-state consistency
 
-November 11, 2026. Scope: export composition cards, image-size choices and adjacent
+## December 17, 2026
+
+The dock commits a single switch to or from Export. To check by hand, open
+each of Bar style, Color pair and Adjust, tap Export once, then tap the
+original tool. Check that the selected row stays visible. With Black on
+Gold, Background offers Transparent and Gold. JPG identifies Gold as its
+requirement. Choose Gold to enable it. In Mission Control the dashed Export
+button explains how to switch color pairs while the current panel stays open.
+
+In Chromium and WebKit, editorDockSmoke.js checks state during pointerdown
+and after click, slide direction, rapid changes, focus return, disabled
+actions and recovery at 390 × 844, 844 × 390 and 320 × 568 with reduced
+motion at the smallest size. The export choice checks also exercise both
+control sizes at 320, 390 and 1440 pixels wide. Grid SVG downloads on Gold
+and Silver matched the captured SVG source in both engines. Physical-device
+acceptance is pending.
+
+## December 16, 2026
+
+Compact Export keeps its heading separate from a single scroll area. The
+composition cards retain their diagrams. Background and size use grouped
+segments with a bold selected label and a contrasting surface. Keyboard
+focus draws inside the segment to avoid clipping. Larger controls and
+native radio keyboard behavior remain available. The menu height stays
+stable across changes to the chosen format, background and progress state.
+In Chromium and WebKit at 320, 390 and 1440 pixels wide, checked both
+editor sizes for stable label positions, keyboard navigation, focus after
+arrow keys, disabled states and cancellation. On macOS, Option-Tab includes
+native controls in WebKit. Preview-frame checks covered all six available
+sizes. Physical devices and screen readers remain unverified.
+
+The earlier notes describe the previous layout.
+
+## November 11, 2026
+
+Scope: export composition cards, image-size choices and adjacent
 export action surfaces. The separate three-dot menu/dialog work in #184 is not
 included.
 

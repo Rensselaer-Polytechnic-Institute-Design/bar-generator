@@ -8,7 +8,7 @@ test('launcher membership follows the current editor options and publication gro
   const option = (value, label = 'Dynamic', disabled = false) => ({ value, disabled, parentElement: { label } });
   const ruler = option('ruler'), ticker = option('ticker'), graph = option('graph', 'Under Construction');
   const removed = option('gradient'), disabled = option('grid', 'Static', true);
-  expect(getLauncherOptions([ruler, ticker, graph, removed, disabled], ROUTABLE_STYLE_VALUES)).toEqual([ruler, ticker]);
+  expect(getLauncherOptions([ruler, ticker, graph, removed, disabled, option('music')], ROUTABLE_STYLE_VALUES)).toEqual([ruler, ticker]);
   graph.parentElement.label = 'Dynamic';
   expect(getLauncherOptions([ticker, graph], ROUTABLE_STYLE_VALUES)).toEqual([ticker, graph]);
 });
