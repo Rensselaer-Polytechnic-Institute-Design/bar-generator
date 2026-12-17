@@ -1,20 +1,69 @@
 # Client-side share links
 
-The public Share trigger, Copy link action, name editor and popover were removed
-on November 3, 2026 for the Frontify workflow. Existing snapshot URLs still
-restore their validated settings, document name, seed and phase. The codec remains for historical compatibility; no new public sharing service
-or new-tab export workflow is exposed. See [embedded export compatibility](frontify_exports.md).
+## Compact links in the integration draft
 
-Names remain plain document context and export metadata, not part of the RPI mark.
-The profanity filter applies to names and encoded text. Audio does not start
-automatically; reduced motion takes priority, and Quantum snapshots restore paused.
-No account, upload, database, URL shortener or storage service is used. State lives
-in the URL fragment and is not encrypted. Anyone receiving a snapshot URL can
-decode its settings and text. The historical UI descriptions below are retained
-only as implementation history and do not describe current available controls.
+**Export → Copy link** opens an editable copy of the selected bar. **Share**
+uses the system share sheet when available. Canceling it is silent. If
+clipboard or sharing access fails, the editor selects the URL for manual
+copying. Closing Export or changing the design clears that fallback. Image
+composition, background inclusion, file size, audio, zoom and pan are local
+choices. The link retains the color pair.
 
-As of December 16, 2026, snapshots selecting Music or its older staff alias
-open Solid. Other settings still pass through the usual validation.
+Standalone links use the current site prefix and style path, with
+`#bar=2.<code>` in place of query settings. An edit updates the existing
+compact address. Changing styles updates both the route and the fragment.
+An oversized edit removes the old code while keeping the inputs in the
+editor. Shorten them before reloading, or export an image. Existing query
+and version 1 addresses are still readable. Music stays unavailable.
+
+An embedded editor waits for a compatible direct parent at the Brand Hub
+origin. During development a loopback parent can pair with a loopback
+editor. Other embeds retain the file actions alone. The parent owns its
+address, including its hash route. It receives changes coalesced over
+180 ms, while an explicit copy reads current controls immediately. Arriving
+at the Launcher clears the previous design. Navigating to a malformed code
+reports the error without replacing it with a different bar on startup.
+
+### Data handling
+
+Codes are reversible. Anyone who gets one can reconstruct the inputs using
+the public editor. Use sample data. The standalone fragment stays out of the
+HTTP request. On the Brand Hub, the code is a query parameter. The address
+updates as you edit, even before you press Copy link. History, logs and
+sign-in redirects may carry it. Check handling of these URLs and verify
+a full signed-out round trip before deploying the branded integration.
+No shortener, account service or design database was added to the generator.
+
+### Version 2 contract
+
+The full code begins with `2.` and is limited to 8,000 characters, including
+that prefix. Base64url encodes one byte of style index, a big-endian 16-bit
+presence mask and, for a nonzero mask, a UTF-8 JSON array in bit order.
+Bits 0–3 select color, seed, phase and elapsed time. Up to 12 subsequent
+bits select the style's fields. An unset bit uses the corresponding frozen
+default in `js/utils/shareState.js`. Keep style order, field order and
+defaults stable. Use a new version for incompatible changes.
+
+Only the selected style's controls are included. Hidden graph series and
+the inactive Numeric source are omitted. Labels from older named documents
+do not enter the code. Restored controls still pass through validation,
+text filtering and the existing motion preferences. The explicit code
+limit cannot guarantee a successful redirect through every intermediary.
+
+Run `scripts/designLinkSmoke.js` for the synthetic cross-origin parent and
+`scripts/designLinkStandaloneSmoke.js` for schema coverage, restored
+artwork, oversized data and keyboard and mobile interactions. Use the
+[RPI_SITE_URL examples](../README.md) and set `RPI_BROWSER` to `chromium`
+or `webkit`. The native share and clipboard calls in these tests are
+simulated. See [embedded export compatibility](frontify_exports.md).
+
+## Historical snapshots
+
+The original toolbar, document name editor and popover were retired on
+November 3, 2026. Historical links can still carry a document name, which
+renders as plain text separate from the logo. The inventory and test notes
+below record earlier versions. Use the current editor manifest for field
+availability. Music and its staff alias now recover to Solid.
 
 ## Version 1 contract
 

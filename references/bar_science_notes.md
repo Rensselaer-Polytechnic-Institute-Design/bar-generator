@@ -30,6 +30,15 @@ that describe a separate animated header mark are historical. The main
 preview, export chooser, intro and export paths retain their shared vector
 geometry and existing motion rules.
 
+## Restoring a shared animation position — December 17, 2026
+
+Restoration sets the loop clock and phase once. A receiver who prefers
+reduced motion sees a stationary design at the captured position. Well
+Modes and Rabi restore the saved cycle without dispatching the manual Loop
+change that resets the cycle. Quantum studies still open paused. Deliberate
+Loop changes, simulation equations, coordinate systems, and the existing
+still and GIF export conventions are unchanged.
+
 ## Waveform motion and paused edits — November 17, 2026
 
 Loop returns the visual sweep to phase zero on either transition. Note and

@@ -3851,6 +3851,19 @@ body:has(.app-header) {
 .export_dimensions { margin-top: 0.75rem; font: 0.75rem/1.5 'RPIGeistMono', monospace; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .export_note, .export_host-note { margin-top: 0.25rem; font-size: 0.75rem; line-height: 1.5; color: var(--text-secondary); }
 .export_host-note { margin: 0; padding: 0.75rem 1rem; border-top: 1px solid var(--border-color); }
+.export_design {
+  display: grid;
+  gap: 0.625rem;
+  padding: 1rem;
+  min-width: 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.export_menu .export_design .export_size-label { margin: 0; }
+.export_design .export_note { margin: 0.125rem 0 0; }
+.export_design [role="status"]:empty { margin: 0; height: 0; position: absolute; }
+.export_design :is([role="status"], input) { grid-column: 1 / -1; }
+.export_design .control-input { font-size: 1rem; min-width: 0; min-height: 2.75rem; }
+.export_menu .export_design .save-option { grid-template-columns: 1rem auto; justify-content: center; }
 .export_actions { display: grid; gap: 0.5rem; padding: 1rem; border-top: 1px solid var(--border-color); }
 .export_pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
 .export_pair:has(> [hidden]) { grid-template-columns: minmax(0, 1fr); }

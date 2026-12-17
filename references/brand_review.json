@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-17",
-  "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
+  "reviewer": "OpenAI GPT-6 via Codex, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "270a386be6bc31834325fe1f40b2d445b0b509d98449da4a7f93eb227e68c448",
+  "changeFingerprint": "405e9d3f45e83007312a97210374ef04707927faefa1bad4e97385859433be8c",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "A consistent, documented spacing system makes the controls calmer and easier to scan, so the generated bar stays the focus.",
+      "rationale": "Sharing lets a recipient investigate a real pattern and edit their own copy. The actual editor, its controls and its artwork demonstrate the system.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "No interface text changes. The README command and project_status spacing table use plain, specific language.",
+      "rationale": "Editable design, Copy link and Share distinguish the composition from a downloaded file. The UI explains who can see the inputs, how to copy manually and how to shorten long data. RPI and Rensselaer Union names are unchanged.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Applies the existing :root spacing tokens to desktop and large-control sidebar sliders, section headers, the divider and the large-mode Color pair row, as AGENTS.md section 11 requires. Keeps #290's grouped switches and leaves the compact studio.css layout unchanged. No colors, fonts or weights change; sliders keep their full hit area. Checked desktop and large-control layouts for every style after merging current main; keyboard focus is unchanged.",
+      "rationale": "A separate link group precedes file settings in Export. It uses the existing grid, RPIGeist labels, RPIGeistMono URL, neutral contrast, square controls and focus states. Manual selection remains inside the scroll area with the heading fixed. The fade follows remaining content and the mobile dock retains its reduced-motion behavior. Unsupported embeds keep the existing file actions alone.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "No change to logo vectors, bar geometry, preview canvas, header artwork or export paths. Only sidebar CSS spacing changes. Shared JS is not touched.",
+      "rationale": "Compact links use the existing sanitized controls, permitted color pairs and seeded model. A single restore keeps paused Ticker positions. Well Modes and Rabi no longer replay the manual reset toggle. Motion preferences and Quantum pause apply on receipt. No new geometry, scientific equations, assets, palette, music access or export permissions. The official vectors, fixed 500 × 36 design space, clear space and distinct still and motion export conventions remain in force.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -44,36 +44,18 @@
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "No photography, video, seal, spirit mark, email or gallery material changes.",
+      "rationale": "The three inherited draft review images are standalone editor screenshots with sample data. No photography, video, audio, seal, athletics, mascot or email changes.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "No asset, font or license changes.",
+      "rationale": "No new source assets or permission changes. Copy and Share reuse the unmodified pinned Feather SVG geometry under third_party/feather/LICENSE. Licensing questions in references/asset_licensing.md remain open. No private host imagery or implementation is included.",
       "sources": []
     },
     "governance": {
-      "status": "reviewed",
-      "rationale": "Brand sources, policy and guard are unchanged. Records the spacing scale in project_status.md, adds an optional browser check to README and refreshes this review.",
-      "sources": [
-        "home",
-        "about-our-brand",
-        "who-we-are",
-        "naming-conventions",
-        "voice-tone",
-        "design-principles",
-        "logo-system",
-        "the-bar",
-        "seal",
-        "color",
-        "typography",
-        "pattern",
-        "video",
-        "photography",
-        "spirit-marks",
-        "inspiration-gallery-1",
-        "email-signature"
-      ]
+      "status": "not-applicable",
+      "rationale": "No changes to brand policy, source captures, instruction files, tool adapters or enforcement. The checks exercise sharing, restoration, export and existing restrictions.",
+      "sources": []
     }
   },
   "blockingConflicts": [],
@@ -90,43 +72,53 @@
       "B09",
       "B10"
     ],
-    "disposition": "The spacing cleanup does not rely on any interpretation currently open in B01–B10."
+    "disposition": "B01–B10 retain existing restrictions. Sharing supplies controls to the same generator. No additional logo or color choices, organization lockups, media usage, or approvals are implied. Interface text uses the existing neutral surfaces under B04."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-interface-spacing",
-  "approvalRationale": "Sidebar spacing consistency only. No bar treatment, color, asset or geometry change.",
-  "approvalEvidence": "No formal institutional approval claimed. User acceptance of the preview is pending.",
-  "publicationScope": "Public generator desktop sidebar CSS, an optional browser check and documentation.",
+  "approvalStatus": "not-required-for-interface-change",
+  "approvalRationale": "Local integration of existing controls and supported patterns. No proposed exception, third-party distribution or new institutional asset use.",
+  "approvalEvidence": "The owner requested production release and live testing after the local laptop walkthrough of d386cd3d with the paired preview. The subsequent integration retains the already released sidebar spacing from #289. No institutional approval claimed.",
+  "publicationScope": "Release the public generator through PR #291 and its existing GitHub Pages deployment. The companion host release is handled separately. Public content includes the inherited editor screenshots with sample data and no private host materials.",
   "checks": [
     {
       "name": "brand-policy",
       "result": "passed",
-      "evidence": "Brand guard passed with the recorded changed-file fingerprint."
+      "evidence": "Self-review against the November 17 captured pages. Checked source coverage and the current tree against origin/main using npm run check:brand."
     },
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "All 1,313 tests passed across 107 suites on Node 22.23.5 after merging main at c0d8e7f."
+      "evidence": "Node 22 ran 1,325 Jest tests in 108 suites, including fixed compact codes, malformed fields, hidden data, legacy state, cache consistency and palette checks."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "scripts/controlSpacingSmoke.js passed in Chromium: 254 visible gaps across every style in desktop (1440x1000) and large-control layouts, after merging main at c0d8e7f. scripts/waveformSnapSmoke.js still passes. Before/after screenshots against main reviewed. The compact layout is out of scope."
+      "evidence": "Inspected phone, landscape and desktop Export layouts. Chromium and WebKit exercised 320, 390, 844, 900, 901 and 1440 pixel widths. Checked the design notice and link action contrast, existing file actions, focus, fixed header and reduced motion."
+    },
+    {
+      "name": "interaction",
+      "result": "passed",
+      "evidence": "designLinkStandaloneSmoke verified keyboard copy, simulated cancellation and denied clipboard selection, closed state, active playback, receiver reduced motion, schema coverage and oversized recovery. designLinkSmoke exercised branded copy, reload, unpaired parent rejection and Launcher reset in Chromium and WebKit. Local paired tests additionally checked invalid codes, clearing large inputs from the address and preserving unrelated navigation."
     },
     {
       "name": "preview-export-parity",
-      "result": "not-applicable",
-      "evidence": "Unchanged output: only sidebar CSS spacing changed; no renderer, header or export code changed."
+      "result": "passed",
+      "evidence": "Compact reopened settings and captured SVG matched for seeded Circles, Ticker, Wave Quantum, Well Modes, Rabi and a multi-series graph. Legacy shareSmoke compared real SVG downloads for all 23 routed styles. exportMenuHierarchySmoke exercised PNG, JPG, SVG and ZIP downloads. No claim of per-pixel comparison across all possible inputs."
     },
     {
-      "name": "webkit-and-physical-devices",
+      "name": "live-host",
       "result": "pending",
-      "evidence": "WebKit and real touch devices were not available in this session."
+      "evidence": "Verify query retention and the signed-out authentication route, installed production host and physical devices separately. Use sample data."
+    },
+    {
+      "name": "physical-devices",
+      "result": "pending",
+      "evidence": "Browser checks on macOS used emulated dimensions and scripted share and clipboard outcomes. Physical phones, native system sheets and assistive technology remain unverified."
     },
     {
       "name": "user-acceptance",
-      "result": "pending",
-      "evidence": "Awaiting the owner's preview test."
+      "result": "passed",
+      "evidence": "After the local review on December 17 at d386cd3d the owner requested release and production testing. The paired Binary preview was exercised. No claim of owner testing on other devices or of installed host verification."
     }
   ]
 }
