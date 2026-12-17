@@ -78,6 +78,17 @@ pattern illustrates the idea without simulating heat flow." The remaining text
 still makes no thermal claim beyond the cited NuVision context ("inspired by",
 "helps reduce"); the tool has no thermal model or material parameters.
 
+### Neural Network to Under Construction; Nucleotide trim, same day
+
+At the owner's request, Neural Network moves from Dynamic to Under Construction
+in the style menu. It stays routable and selectable at
+`/generator/neural-network/`, but the Home launcher excludes Under Construction
+styles, so it no longer appears there. Its About text is unchanged.
+
+Nucleotide drops "not standard molecular symbols" at the owner's request:
+"Shapes represent A–T/U and C–G pairing." The test that required that phrase now
+checks only the remaining qualifications (30–50 bases, not complete genes).
+
 ## November 18, 2026 related issue batch
 
 Issues #212, #213, #216, #219, #222, #223 and #226 revise the About copy

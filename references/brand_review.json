@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "3db803505ccf3f4888e5e4b43307a4448d8df3654c12f6dc71ffbf37e52c374d",
+  "changeFingerprint": "1dd9c183990b80ed1b654043c0b6d0051f3f39c752c1b40f951be918389c660a",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -17,7 +17,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Owner-requested names and copy. Circles is titled 'Blue Noise' and Circles Gradient 'Halftone Gradient' in the style menu, Home link names, About titles and Halftone Gradient control labels; routes, IDs, URL parameters, saved links and supplied asset filenames are unchanged. Blue Noise About text (56 words), edited for accuracy from the owner's draft: names Mitchell's 1991 best-candidate sampling, which the placement adapts, and Yellott's 1983 primate retina finding; 'adapting' and 'resembles' hedge the differences. Halftone Gradient drops its closing heat-flow sentence at the owner's request; the remaining text keeps 'inspired by' and 'helps reduce' and makes no thermal-simulation claim. Sources are in bar_information_cards.md. Curious, humble, specific; no naming-convention issue.",
+      "rationale": "Owner-requested names and copy. Circles is titled 'Blue Noise' and Circles Gradient 'Halftone Gradient' in the style menu, Home link names, About titles and Halftone Gradient control labels; routes, IDs, URL parameters, saved links and supplied asset filenames are unchanged. Blue Noise About text (56 words), edited for accuracy from the owner's draft: names Mitchell's 1991 best-candidate sampling, which the placement adapts, and Yellott's 1983 primate retina finding; 'adapting' and 'resembles' hedge the differences. Halftone Gradient drops its closing heat-flow sentence at the owner's request; the remaining text keeps 'inspired by' and 'helps reduce' and makes no thermal-simulation claim. Sources are in bar_information_cards.md. Curious, humble, specific; no naming-convention issue. Nucleotide drops 'not standard molecular symbols' at the owner's request; the remaining text still says shapes represent pairing, and keeps 'not complete genes'. Neural Network copy is unchanged.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -25,7 +25,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Two style names, the Halftone Gradient control accessible names and two About cards change. Chromium at 1440x900 and 390x788: menus, phone switcher and About titles show 'Blue Noise' and 'Halftone Gradient' without truncation. Layout, colors, fonts, controls, keyboard access and reduced motion are unchanged.",
+      "rationale": "Two style names, the Halftone Gradient control accessible names and two About cards change. Chromium at 1440x900 and 390x788: menus, phone switcher and About titles show 'Blue Noise' and 'Halftone Gradient' without truncation. Layout, colors, fonts, controls, keyboard access and reduced motion are unchanged. Neural Network moves from the Dynamic to the Under Construction menu group (still routable); the Home launcher excludes that group, so it leaves Home.",
       "sources": [
         "design-principles",
         "color",
@@ -55,7 +55,7 @@
     },
     "governance": {
       "status": "reviewed",
-      "rationale": "Brand sources, policy and guard are unchanged. Records the rewrite and its code sources in bar_information_cards.md and refreshes this review.",
+      "rationale": "Brand sources, policy and guard are unchanged. Records the renames, copy changes, sources and the Neural Network status move in bar_information_cards.md and project_status.md, and refreshes this review.",
       "sources": [
         "home",
         "about-our-brand",
@@ -97,7 +97,7 @@
   "approvalStatus": "not-required-for-about-copy-clarification",
   "approvalRationale": "Changes only the wording of one About card to describe existing behavior more clearly. No bar treatment, color, asset, geometry or export change.",
   "approvalEvidence": "Names and text requested by the project owner in the project thread on December 17, 2026. No formal institutional approval claimed. User acceptance is pending; the owner asked to hold merging until further descriptions are done.",
-  "publicationScope": "Public generator labels and About text for Blue Noise (circles) and Halftone Gradient (circles-gradient), one smoke-script assertion, and documentation records.",
+  "publicationScope": "Public generator labels and About text for Blue Noise and Halftone Gradient, Nucleotide About text, Neural Network menu group (and resulting Home removal), one unit-test and one smoke-script assertion, and documentation records.",
   "checks": [
     {
       "name": "brand-policy",
@@ -112,7 +112,7 @@
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Headless Chromium from a local server at 1440x900 and 390x788 on /generator/circles/ and /generator/circles-gradient/: menu, phone switcher and About titles show 'Blue Noise' and 'Halftone Gradient'; About texts match the committed strings; the six Halftone Gradient controls are named 'Halftone Gradient ...'; Home links read 'Open Blue Noise in the generator' and 'Open Halftone Gradient in the generator'. Screenshots inspected, no truncation. Earlier in this PR, 5,569 generated circles showed up to 0.17 px overlap after bounds fitting, so the copy makes no 'never touch' claim. scripts/retiredStylesSmoke.js was updated but not run. Keyboard, contrast and reduced motion unaffected (text only); not separately re-tested."
+      "evidence": "Headless Chromium from a local server at 1440x900 and 390x788 on /generator/circles/ and /generator/circles-gradient/: menu, phone switcher and About titles show 'Blue Noise' and 'Halftone Gradient'; About texts match the committed strings; the six Halftone Gradient controls are named 'Halftone Gradient ...'; Home links read 'Open Blue Noise in the generator' and 'Open Halftone Gradient in the generator'. Screenshots inspected, no truncation. Earlier in this PR, 5,569 generated circles showed up to 0.17 px overlap after bounds fitting, so the copy makes no 'never touch' claim. scripts/retiredStylesSmoke.js was updated but not run. Keyboard, contrast and reduced motion unaffected (text only); not separately re-tested. Second pass, Chromium 1440x900: /generator/neural-network/ still loads with Neural Network selected in the Under Construction group; Nucleotide About shows the trimmed text exactly; Home has 0 Neural Network links."
     },
     {
       "name": "preview-export-parity",

@@ -11,7 +11,7 @@
   },
   "nucleotide": {
     "title": "Nucleotide",
-    "text": "Encode 30–50 bases to export. Dashed outlines show missing bases. Shapes represent A–T/U and C–G pairing, not standard molecular symbols. Presets are transcript excerpts, not complete genes."
+    "text": "Encode 30–50 bases to export. Dashed outlines show missing bases. Shapes represent A–T/U and C–G pairing. Presets are transcript excerpts, not complete genes."
   },
   "music": {
     "title": "Music",

@@ -86,7 +86,7 @@ test('concise explanations retain scientific and approval qualifications', () =>
   const essentialMeaning = {
     binary: [/UTF-8/, /most-significant bit first/, /Rejected text/],
     morse: [/International Morse/, /relative timing/, /unsupported characters/, /Rejected text/],
-    nucleotide: [/30–50 bases/, /not standard molecular symbols/, /not complete genes/],
+    nucleotide: [/30–50 bases/, /not complete genes/],
     numeric: [/approximation/, /dots per column/, /decimal point/],
     'neural-network': [/untrained/, /weighted sums/, /negative weights/],
     'wave-quantum': [/normalized/, /ideal periodic ring/, /−4, 3 and 7/, /0°, 60° and 120°/, /scrolling coordinate/, /4.28 seconds at 1×/, /not particle paths, probability density or measured data/],
