@@ -205,14 +205,88 @@
     return PREFIX + encoded;
   }
 
+  // Wire format 2. Never reorder styles, fields or change these frozen defaults.
+  // Each design includes only its own controls, never another style's drafts.
+  const designs = [
+    ["solid",{}],
+    ["ruler",{"ruler-repeats-slider":"10","ruler-divisions-select":"10","ruler-thickness-slider":"1"}],
+    ["ticker",{"ticker-slider":"34","ticker-ratio-slider":"2","ticker-width-ratio-slider":"2","ticker-motion-toggle":true,"ticker-reverse-toggle":false,"ticker-speed-slider":"0.4"}],
+    ["binary",{"binary-input":"RPI"}],
+    ["waveform",{"waveform-type-slider":"0","waveform-snap-toggle":false,"waveform-note-slider":"24","waveform-motion-toggle":true,"waveform-reverse-toggle":false,"waveform-speed-slider":"0.3"}],
+    ["circles",{"circles-density-slider":"50","circles-size-variation-slider":"0","circles-fill-select":"stroke"}],
+    ["numeric",{"numeric-source-select":"values","numeric-input":"3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706","numeric-formula-select":"pi","numeric-mode-select":"dotmatrix"}],
+    ["morse",{"morse-input":"RPI"}],
+    ["nucleotide",{"nucleotide-input":"GTACTTCCTGACGACCATTTTGTGATGCTCGTCACCACTCGCCGCGTC","nucleotide-preset":"0","nucleotide-variant":"separate"}],
+    ["circles-gradient",{"circles-gradient-variant-slider":"1","circles-gradient-columns":"29","circles-gradient-rows":"3","circles-gradient-size":"100","circles-gradient-contrast":"100","circles-gradient-stagger":"100","circles-gradient-reverse":false}],
+    ["grid",{"grid-variant-slider":"1"}],
+    ["neural-network",{"neural-network-hidden-layers-slider":"3","neural-network-units-slider":"3","neural-network-input-slider":"65","neural-network-seed-slider":"1","neural-network-connectivity-select":"dense","neural-network-activation-select":"tanh"}],
+    ["triangle-grid",{"triangle-grid-variant-slider":"2","triangle-grid-rows":"3","triangle-grid-density":"100","triangle-grid-stroke":"100","triangle-grid-stagger":"50","triangle-grid-motion-toggle":false,"triangle-grid-speed-slider":"0.25"}],
+    ["triangles",{"triangles-direction-select":"down-right","triangles-count-slider":"14"}],
+    ["fibonacci-sequence",{}],
+    ["union",{}],
+    ["wave-quantum",{"quantum-motion-toggle":true,"quantum-reverse-toggle":false,"quantum-speed-slider":"1","quantum-phase":"0"}],
+    ["well-modes",{"well-n1":"2","well-n2":"3","well-population":"0.5","well-motion-toggle":true,"well-reverse-toggle":false,"well-speed-slider":"1","well-phase":"0.15"}],
+    ["rabi",{"rabi-detuning":"0.45","rabi-span":"4","rabi-motion-toggle":true,"rabi-reverse-toggle":false,"rabi-speed-slider":"1","rabi-phase":"0.12"}],
+    ["runway",{}],
+    ["lunar",{}],
+    ["truss",{"truss-family-select":"warren","truss-segments-slider":"16","truss-thickness-slider":"1.25"}],
+    ["graph",{"graph-source":"sine","graph-data":"0, 0.259, 0.5, 0.707, 0.866, 0.966, 1, 0.966, 0.866, 0.707, 0.5, 0.259, 0, -0.259, -0.5, -0.707, -0.866, -0.966, -1, -0.966, -0.866, -0.707, -0.5, -0.259, 0","graph-multi-toggle":false,"graph-data-2":"","graph-data-3":"","graph-data-4":"","graph-data-5":"","graph-variant":"line","graph-domain":"fit","graph-weight":"1.2"}]
+  ];
+  const brandPage = 'https://brand.rpi.edu/document/4#/-/the-bar-generator';
+  const maxCode = 8000;
+
+  function designCode(snapshot) {
+    const values = snapshot.controls;
+    const index = designs.findIndex(([style]) => style === values['style-select']);
+    if (index < 0) throw new Error('This style cannot be shared.');
+    const defaults = designs[index][1];
+    const { seed, phase, time } = normalizeRuntime(snapshot.runtime);
+    const data = [values['color-mode-select'] === 'black' ? null : values['color-mode-select'],
+      seed === 1 ? null : seed, phase || null, time || null];
+    for (const [id, fallback] of Object.entries(defaults)) {
+      const hiddenSeries = /^graph-data-[2-5]$/.test(id) && !values['graph-multi-toggle'];
+      data.push(hiddenSeries || values[id] === fallback ? null : values[id]);
+    }
+    // A 16-bit presence mask removes runs of defaults, even for late fields.
+    if (data.length > 16) throw new Error('This style needs a newer link format.');
+    const mask = data.reduce((bits, v, i) => v == null ? bits : bits | (1 << i), 0);
+    const bytes = mask ? new TextEncoder().encode(JSON.stringify(data.filter(v => v != null))) : [];
+    const header = String.fromCharCode(index, mask >> 8, mask & 255);
+    const code = '2.' + btoa(header + Array.from(bytes, byte => String.fromCharCode(byte)).join(''))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    if (code.length > maxCode) throw new Error('This link is too long. Shorten the data or export an image.');
+    return code;
+  }
+
+  function expandDesign(bytes) {
+    const [index, high, low] = bytes;
+    if (bytes.length < 3 || !designs[index]) throw new Error('style');
+    const [style, defaults] = designs[index];
+    const ids = Object.keys(defaults);
+    const mask = (high << 8) | low;
+    if (mask >= 2 ** (ids.length + 4)) throw new Error('fields');
+    const entries = bytes.length === 3 ? [] : JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(3)));
+    if (!Array.isArray(entries)) throw new Error('fields');
+    let count = 0;
+    const [color, seed, phase, time, ...fields] = Array.from({ length: ids.length + 4 },
+      (_, i) => mask & (1 << i) ? entries[count++] : null);
+    if (count !== entries.length) throw new Error('fields');
+    const controls = { 'style-select': style, 'color-mode-select': color ?? 'black', ...defaults };
+    fields.forEach((value, i) => { if (value !== null) controls[ids[i]] = value; });
+    return { v: VERSION, controls, runtime: { seed, phase, time } };
+  }
+
   function decodeState(fragment, manifest) {
     if (!fragment.startsWith(PREFIX)) return null;
     if (fragment.length > MAX_FRAGMENT_LENGTH) throw new Error('This share link is too long.');
     try {
-      const encoded = fragment.slice(PREFIX.length);
+      const compact = fragment.startsWith(PREFIX + '2.');
+      if (compact && fragment.length > PREFIX.length + maxCode) throw new Error('encoding');
+      const encoded = fragment.slice(PREFIX.length + (compact ? 2 : 0));
       if (!encoded || !/^[A-Za-z0-9_-]+$/.test(encoded)) throw new Error('encoding');
       const bytes = Uint8Array.from(atob(encoded.replace(/-/g, '+').replace(/_/g, '/')), char => char.charCodeAt(0));
-      return normalizeState(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)), manifest);
+      const raw = compact ? expandDesign(bytes) : JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+      return normalizeState(raw, manifest);
     } catch (error) {
       if (/share link|Text in/.test(error.message)) throw error;
       throw new Error('This share link is malformed. Use the controls to start again.');
@@ -274,8 +348,7 @@
     defaultControls['style-select'] = 'solid';
     let restoring = false;
     let name = '';
-    // Existing snapshots still restore their document title. There is no Share
-    // trigger, naming field, link-copy action or popover in the current UI.
+    // Legacy snapshots retain their document title.
     const brandTitle = document.querySelector('.brand-title');
     const nameContext = prepareNameContext();
     const loadedName = nameContext.querySelector('#share-loaded-name');
@@ -339,6 +412,73 @@
         }
       } catch (error) { restoring = false; scope.Toast?.show(error.message, 'error'); }
     }
+    const embedded = scope.parent !== scope;
+    let host = null;
+    let timer;
+    function sendDesign() {
+      if (!host || restoring) return;
+      let code = null;
+      try { code = designCode(capture()); } catch { /* Clear a stale link for oversized data. */ }
+      scope.parent.postMessage({ type: 'rpi:design:update', code }, host);
+    }
+    function scheduleDesign() {
+      if (!host || timer) return;
+      timer = setTimeout(() => { timer = null; sendDesign(); }, 180);
+    }
+    function shareUrl() {
+      const code = designCode(capture());
+      const url = new URL(host ? brandPage : location.href);
+      if (host) url.searchParams.set('b', code);
+      else {
+        url.search = '';
+        url.hash = PREFIX + code;
+      }
+      return url.href;
+    }
+    const actions = document.getElementById('design-actions');
+    const manual = document.getElementById('design-manual');
+    function enableSharing() {
+      actions.hidden = false;
+      actions.style.removeProperty('display');
+      const share = document.getElementById('design-share');
+      share.style.display = navigator.share ? '' : 'none';
+      document.getElementById('design-copy').style.gridColumn = navigator.share ? '' : '1 / -1';
+    }
+    if (actions) {
+      if (!embedded) enableSharing();
+      else {
+        scope.addEventListener('message', event => {
+          if (event.source !== scope.parent || event.data?.type !== 'rpi:design:ready') return;
+          if (event.origin !== new URL(brandPage).origin && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(event.origin)) return;
+          host = event.origin;
+          enableSharing();
+          scheduleDesign();
+        });
+        scope.parent.postMessage({ type: 'rpi:design:hello' }, new URL(brandPage).origin);
+      }
+      actions.addEventListener('click', async event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        manual.hidden = true;
+        let url;
+        try {
+          url = shareUrl();
+          if (button.id === 'design-share') {
+            await navigator.share({ title: 'RPI Bar Generator', url });
+          } else {
+            await navigator.clipboard.writeText(url);
+            scope.Toast?.show('Link copied.', 'success');
+          }
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+          if (!url) return scope.Toast?.show(error.message, 'error');
+          manual.value = url;
+          manual.hidden = false;
+          manual.focus();
+          manual.select();
+        }
+      });
+    }
     const controller = {
       capture, manifest, buildLink, getName: () => name,
       restoreLocal(snapshot) {
@@ -349,6 +489,16 @@
       isRestoring: () => restoring,
       syncUrl() {
         if (restoring) return true;
+        scheduleDesign();
+        if (manual) manual.hidden = true;
+        if (location.hash.startsWith(PREFIX + '2.')) {
+          try {
+            const url = new URL(location.href);
+            url.hash = PREFIX + designCode(capture());
+            scope.URLState?.replace(url.href);
+          } catch (error) { scope.Toast?.show(error.message, 'error'); }
+          return true;
+        }
         if (!location.hash.startsWith(PREFIX)) return false;
         try {
           if (scope.URLState) scope.URLState.replace(buildLink());
@@ -367,7 +517,7 @@
     return controller;
   }
 
-  const api = { sanitizeControlText, VERSION, MAX_FRAGMENT_LENGTH, MAX_NAME_LENGTH, MAX_TEXT_LENGTH, normalizeState, normalizeRuntime, encodeState, decodeState, seededRandom, prepareTrigger, prepareNameContext, initialize };
+  const api = { designCode, sanitizeControlText, VERSION, MAX_FRAGMENT_LENGTH, MAX_NAME_LENGTH, MAX_TEXT_LENGTH, normalizeState, normalizeRuntime, encodeState, decodeState, seededRandom, prepareTrigger, prepareNameContext, initialize };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   scope.BarShareState = api;
 })(typeof window !== 'undefined' ? window : globalThis);

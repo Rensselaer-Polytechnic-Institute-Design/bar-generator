@@ -1,4 +1,4 @@
-// Legacy snapshot compatibility remains while public Share controls are removed.
+// Legacy snapshot compatibility and historical naming controls.
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const { chromium, webkit } = require('playwright');

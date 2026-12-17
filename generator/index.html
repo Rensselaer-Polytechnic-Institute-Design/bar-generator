@@ -32,7 +32,7 @@
   <script src="js/utils/loopingGif.js?v=20261209-row-offset-controls"></script>
   <script src="js/utils/featherIcons.js?v=20261104-parameter-action-recovery"></script>
   <script src="js/utils/numericControls.js?v=20261103-save-removal"></script>
-  <script src="js/utils/shareState.js?v=20261216-style-availability"></script>
+  <script src="js/utils/shareState.js?v=20261217-design-links"></script>
   <script src="js/utils/randomizeHistory.js?v=20261104-parameter-action-recovery"></script>
   <script src="js/utils/musicStyle.js?v=20261111-music-score-r2"></script>
   <script src="js/utils/nucleotidePattern.js?v=20261209-rpi-nucleotide-studies"></script>
@@ -192,7 +192,12 @@
               </div>
               <p id="export-dimensions" class="export_dimensions">PNG · 4752 × 3121 px</p>
             </div>
-            <div class="export_actions" role="group" aria-label="Download or copy">
+            <div class="export_actions" role="group" aria-label="Download, copy or share">
+              <div class="export_pair" id="design-actions" hidden style="display:none">
+                <button class="save-option" type="button" id="design-copy"><span class="option-label">Copy link</span><span class="option-desc">Editable bar</span></button>
+                <button class="save-option" type="button" id="design-share"><span class="option-label">Share</span><span class="option-desc">Editable bar</span></button>
+              </div>
+              <input id="design-manual" data-share-ui type="text" readonly hidden aria-label="Select and copy this design link">
               <div class="export_pair">
                 <button id="save-png" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                   <span class="option-label">Download PNG</span>
