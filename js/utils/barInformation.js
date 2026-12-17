@@ -87,7 +87,7 @@
   },
   "wave-quantum": {
     "title": "Ring Wavefunction",
-    "text": "Picture one quantum particle moving freely around a perfect ring. Quantum physics treats it as a wave, and only whole numbers of waves fit around a ring. This bar mixes three: 3 and 7 waves going one way, 4 going the other. The three ribbons are three views of one wave, not the particle’s path or measured data. The view scrolls so it loops."
+    "text": "Quantum physics says tiny particles also behave like waves. Picture one particle traveling around a ring: only certain waves fit, like notes on a guitar string. This bar combines three of them. The ribbons show that combined wave from three angles as it shifts and loops. It pictures the math, not a real particle’s path or measured data."
   },
   "runway": {
     "title": "Runway",

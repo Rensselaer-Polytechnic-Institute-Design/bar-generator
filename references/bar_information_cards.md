@@ -78,6 +78,25 @@ pattern illustrates the idea without simulating heat flow." The remaining text
 still makes no thermal claim beyond the cited NuVision context ("inspired by",
 "helps reduce"); the tool has no thermal model or material parameters.
 
+### Ring Wavefunction, big-picture version, same day
+
+The owner found the high school version still too detailed. The card now gives
+the big picture (58 words):
+
+"Quantum physics says tiny particles also behave like waves. Picture one
+particle traveling around a ring: only certain waves fit, like notes on a
+guitar string. This bar combines three of them. The ribbons show that combined
+wave from three angles as it shifts and loops. It pictures the math, not a real
+particle's path or measured data."
+
+Mapping: "only certain waves fit" is the periodic boundary allowing integer
+modes (the guitar-string analogy is illustrative; a ring's modes travel rather
+than stand); "combines three" is modes −4, 3 and 7; "three angles" are the 0°,
+60° and 120° phase projections; "shifts and loops" covers time evolution and the
+scrolling, looping display required by quantum_model.md. Mode numbers, the
+direction split and the other technical caveats now live only in
+quantum_model.md. This supersedes the high school version below.
+
 ### Neural Network to Under Construction; Nucleotide trim, same day
 
 At the owner's request, Neural Network moves from Dynamic to Under Construction

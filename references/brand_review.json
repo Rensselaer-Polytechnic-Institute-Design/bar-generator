@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "eac864dd381dbe09cb1cd52d62ad93cbad6eb0a9827e34d3de54371a2fd3acc2",
+  "changeFingerprint": "079bc789af81ba2df2a5a4a49feb285b14ad8c48f0b404a723a325a800de2df3",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -17,7 +17,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Owner-requested names and copy. Circles is titled 'Blue Noise' and Circles Gradient 'Halftone Gradient' in the style menu, Home link names, About titles and Halftone Gradient control labels; routes, IDs, URL parameters, saved links and supplied asset filenames are unchanged. Blue Noise About text (56 words), edited for accuracy from the owner's draft: names Mitchell's 1991 best-candidate sampling, which the placement adapts, and Yellott's 1983 primate retina finding; 'adapting' and 'resembles' hedge the differences. Halftone Gradient drops its closing heat-flow sentence at the owner's request; the remaining text keeps 'inspired by' and 'helps reduce' and makes no thermal-simulation claim. Sources are in bar_information_cards.md. Curious, humble, specific; no naming-convention issue. Nucleotide drops 'not standard molecular symbols' at the owner's request; the remaining text still says shapes represent pairing, and keeps 'not complete genes'. Neural Network copy is unchanged. Ring Wavefunction is rewritten for a high school reader at the owner's request (64 words, over the 58-word guide to keep the scrolling-view disclosure): a free particle on a ring as a wave, whole numbers of waves, modes 3 and 7 one way and 4 the other, three views of one wave, not a path or measured data. Technical caveats dropped from the card remain in quantum_model.md.",
+      "rationale": "Owner-requested names and copy. Circles is titled 'Blue Noise' and Circles Gradient 'Halftone Gradient' in the style menu, Home link names, About titles and Halftone Gradient control labels; routes, IDs, URL parameters, saved links and supplied asset filenames are unchanged. Blue Noise About text (56 words), edited for accuracy from the owner's draft: names Mitchell's 1991 best-candidate sampling, which the placement adapts, and Yellott's 1983 primate retina finding; 'adapting' and 'resembles' hedge the differences. Halftone Gradient drops its closing heat-flow sentence at the owner's request; the remaining text keeps 'inspired by' and 'helps reduce' and makes no thermal-simulation claim. Sources are in bar_information_cards.md. Curious, humble, specific; no naming-convention issue. Nucleotide drops 'not standard molecular symbols' at the owner's request; the remaining text still says shapes represent pairing, and keeps 'not complete genes'. Neural Network copy is unchanged. Ring Wavefunction is rewritten as a big-picture, high-level card at the owner's request (58 words): particles as waves, only certain waves fit on a ring (guitar-string analogy, illustrative), three combined, ribbons as three angles of one wave that shifts and loops, and not a real path or measured data. Technical details remain in quantum_model.md.",
       "sources": [
         "naming-conventions",
         "voice-tone"
