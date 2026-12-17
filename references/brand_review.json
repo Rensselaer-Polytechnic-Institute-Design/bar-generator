@@ -3,11 +3,11 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "OpenAI GPT-6 via Codex, implementation and self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "30daf4b3b0350a83bc6c4a1efd8af9cdeb503dbe3d1e63fb85bc8c27aa7d870c",
+  "changeFingerprint": "fe7ab1e4ffac8ee52f96c85b55ac299e8c7436214721aac9c8baa44babbdb281",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "The Artemis II paragraph connects the illustration to work by RPI graduates. Readers can follow the names to reporting about the mission and explore the renderer directly.",
+      "rationale": "The working bar remains visible while a person adjusts its controls or chooses how to export it. The live editor is the example. No decorative artwork or institutional claims were added.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Checked the time and commander against NASA, the alumni roles and years against the two RPI News stories, and the renderer against its project documentation. See references/bar_information_cards.md. One paragraph distinguishes the crew, ground support and source of the illustration.",
+      "rationale": "The native grip buttons describe expanding or restoring the panel and expose the current dimension and keyboard commands. The existing control names, RPI naming conventions and design descriptions are unchanged.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "The mobile switcher uses plain RPIGeist arrows beside the position ticks with the same native buttons, focus indication, minimum tap areas and motion preferences. The About region uses underlined, keyboard-accessible links that can wrap at larger text sizes. The desktop switcher and unrelated controls are unchanged.",
+      "rationale": "Bar style, Color pair, Adjust and Export share a restrained grip, the existing neutral surfaces and the same boundaries. The grip alone captures a drag. The header and dock stay fixed during content scrolling. Release near a limit or the standard size eases to that stop. Reduced motion skips easing. Kept RPIGeist, RPIGeistMono, focus indication and touch targets.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "Only copy, links and mobile navigation presentation change. The lunar imagery is an illustration. The asset, reference geometry, color pair rules, motion, and rendering paths stay intact. Mission Control remains preview only.",
+      "rationale": "The layout reserves room for the actual Fit preview. Live feedback uses a uniform ratio of two viewport fits until the canvas is resized at rest. The reference geometry, 500 by 36 bar design area, model parameters, colors, saved links, animation clocks and output dimensions are unchanged. Editor limits are independent of published mark minimums. See references/bar_science_notes.md.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -44,17 +44,17 @@
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "Only local screenshots of the existing generator interface accompany this copy and control change. No new source media, video, audio, marks or email use.",
+      "rationale": "Only locally rendered UI screenshots document the gesture and panel sizes. No photography, video, audio, additional marks or email use.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "The arrows are text in the existing font. No new fonts, artwork, downloadable assets, licenses or permission changes. The lunar image source remains linked.",
+      "rationale": "The grip uses CSS and the current interface colors. No change to source assets, third party files, distribution rights or permitted mark uses.",
       "sources": []
     },
     "governance": {
       "status": "not-applicable",
-      "rationale": "Updated the change review, source notes and project status under the current policy. No changes to the official archive, rules, tools or approval process.",
+      "rationale": "Updated the review record, preview fit notes and project status. No changes to policy, captured official sources or review procedures.",
       "sources": []
     }
   },
@@ -75,40 +75,40 @@
     "disposition": "B01–B10 remain open where previously recorded. This change uses the existing artwork, geometry, ink pairs, permissions and export restrictions. It requires no new interpretation of those conflicts."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-copy-and-navigation",
-  "approvalRationale": "This editorial and navigation update uses the existing identity, artwork and font system. It does not extend the use of the Artemis imagery or grant new rights.",
-  "approvalEvidence": "Owner requested the copy consolidation and mobile arrows. Acceptance remains pending. No formal RPI approval is claimed.",
-  "publicationScope": "Public generator shell and route revisions, About copy and styling, mobile controls, tests, documentation and screenshots of the existing generator UI only.",
+  "approvalStatus": "not-required-for-editor-layout",
+  "approvalRationale": "The interaction changes layout within the existing editor and retains its identity system, artwork and export restrictions. There is no new institutional use.",
+  "approvalEvidence": "Owner requested adjustable mobile panels with a preview limit and magnetic release. Owner acceptance is pending. No formal RPI approval is claimed.",
+  "publicationScope": "Generator shell, cache revisions, mobile controls, preview sizing, test coverage, notes and WebKit screenshots of the existing interface.",
   "checks": [
     {
       "name": "brand-policy",
       "result": "passed",
-      "evidence": "Reviewed the dated full pages listed above, the conflict register, the Artemis science notes, the existing image credit and source records. Validated coverage and the current file fingerprint with the brand guard."
+      "evidence": "Reviewed the dated source pages listed above, brand policy, conflict register, preview fit notes and export composition references. Checked the changed file fingerprint and source coverage with the repository guard."
     },
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "Node 22 Jest passed 1,334 tests across 108 suites, including inline destinations, link safety, repeated synchronization, style changes, Runway and routed startup."
+      "evidence": "Node 22 Jest passed 1,347 tests across 109 suites. A new test caught a small Fit preview on a 1024 by 768 tablet. Adjusted the upper limit to account for both dimensions and checked the revised bounds, intermediate positions and snap ranges."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium and WebKit on /generator/lunar/ at 320, 390, 900, 901 and 1440 CSS px. Checked the arrow breakpoint, 44 px minimum targets, touch, keyboard, focus, reduced motion, four intercepted link destinations, and 200% paragraph text at 320 px. Measured underlined link contrast of at least 17.3 to 1 across light, dark and Mission Control surfaces. Mobile and About smoke tests passed in both engines. WebKit views are in references/review-images/artemis-credits."
+      "evidence": "Chromium and WebKit checked free drag, magnetic return, tap restore, arrow keys, Escape, rotation and tool switching. WebKit exposed a pressed target shrink and an Escape dismissal. Both were corrected and retested. Mobile tests include reduced motion, scrolling, fixed headings and dock, keyboard operation and a desktop regression check. Confirmed light and dark grip contrast of at least 7.17 to 1 in WebKit. Review images in references/review-images/mobile-panels include keyboard focus and a narrow landscape rail."
     },
     {
       "name": "preview-export-parity",
       "result": "passed",
-      "evidence": "The existing mission header test initially counted two hidden sharing buttons as file exports. It now checks all seven file actions and the hidden link group separately. Nine cases passed per engine including the Mission Control block, SVG equality to the export snapshot, PNG signatures and dimensions, and embedded requests. Chromium also passed the reduced-motion touch Mission Control and sidebar scroll checks. No animation export changes."
+      "evidence": "Chromium viewer touch checks compared identical downloaded SVG bytes before and after resizing Export at 400% and 25% zoom. Verified pinch, pan, cancellation and rotation. WebKit passed nine Mission Control and standard theme cases including blocked and permitted exports. Sharing tests cover captured SVG and manual copy fallback."
     },
     {
       "name": "physical-devices",
       "result": "pending",
-      "evidence": "Browser tests used viewport and touch emulation. Physical phones and assistive technology remain untested."
+      "evidence": "Tests used Playwright viewport and input emulation. Physical phones, installed Brand Hub and assistive technology remain untested."
     },
     {
       "name": "user-acceptance",
       "result": "pending",
-      "evidence": "Awaiting owner testing and a release decision for this revision."
+      "evidence": "Owner testing and release decision pending for this local branch."
     }
   ]
 }

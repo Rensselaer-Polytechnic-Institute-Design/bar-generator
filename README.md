@@ -19,11 +19,16 @@ stay at the bottom. The tall tick above the style name marks the current
 design. Tap an arrow to browse or the name to select a style directly. Color pair shows
 the current pattern in each ink and background combination. For secondary
 colors, use the information button beside the heading to read the guide.
-Dashed outlines mark unavailable exports. At Fit, swipe across the preview to try another bar. In portrait
-you can also use the arrows or tap the style name to see the list. Tap or
-drag the handle up for more room to edit. Drag the handle down or choose
-**Done** to close the panel. The editor stays in the viewport. Scroll within
-a list or the options below the Export heading to reach more controls.
+Dashed outlines mark unavailable exports. At Fit, swipe across the preview
+to try another bar.
+
+Drag the handle above the panel title or along its left edge in landscape.
+Release near the smallest, standard or largest size to snap into place.
+Tap the handle to expand the panel and tap again to return to your size.
+With the handle focused, use the arrow keys to adjust, or Home and End
+to jump to the limits. Panels share a size in each orientation until reload.
+Choose **Done** to close. Scroll inside the panel to reach more controls.
+The editor stays in the viewport.
 Pinch to enlarge the design and drag to inspect it.
 **Adjust** also includes the bar explanation and the More options menu.
 

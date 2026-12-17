@@ -43,8 +43,16 @@ async function main() {
       if (end) await touch('touchEnd', []);
       return to;
     }
-    async function svg() {
+    async function svg(resizeKey) {
       await page.locator('#save-button').tap();
+      if (resizeKey) {
+        const zoom = (await state()).level;
+        const menu = page.locator('#save-menu');
+        const before = await menu.evaluate(el => el.offsetHeight);
+        await page.locator('#studio-export-grip').press(resizeKey);
+        assert.notEqual(await menu.evaluate(el => el.offsetHeight), before);
+        assert.equal((await state()).level, zoom, 'panel resizing preserves the selected zoom');
+      }
       const promise = page.waitForEvent('download');
       await page.locator('#save-svg').tap();
       const download = await promise;
@@ -105,11 +113,11 @@ async function main() {
     await page.evaluate(() => setZoomLevel(1, { resetPan: true, immediate: true }));
     await pinch(25, 150);
     assert.equal((await state()).level, 4);
-    const exportAfter = await svg();
+    const exportAfter = await svg('End');
     assert.deepEqual(exportAfter, exportBefore, 'viewer transforms must not change the actual SVG');
     await pinch(150, 5);
     assert.equal((await state()).level, 0.25);
-    assert.deepEqual(await svg(), exportBefore, 'sub-fit zoom must preserve exported artwork');
+    assert.deepEqual(await svg('Home'), exportBefore, 'sub-fit zoom must preserve exported artwork');
 
     // Add/remove a finger without a jump, then continue one-finger panning.
     await page.evaluate(() => setZoomLevel(2, { resetPan: true, immediate: true }));

@@ -108,8 +108,13 @@ async function main() {
         assert.deepEqual(await activeMark(), [1, true, true, true]);
         assert.equal(await page.inputValue('#style-select'), 'ruler');
         await page.locator('#studio-current').tap();
-        await page.locator('#studio-grip').tap();
-        assert.ok(await page.locator('#app-sidebar').evaluate(e => e.hasAttribute('data-tall')));
+        const grip = page.locator('#studio-grip');
+        const panelHeight = () => page.locator('#app-sidebar').evaluate(e => e.offsetHeight);
+        const original = await panelHeight();
+        await grip.tap();
+        assert.ok(await panelHeight() > original);
+        await grip.tap();
+        assert.equal(await panelHeight(), original, 'a second tap restores the previous height');
       } else await page.locator('#studio-style').tap();
       const current = page.locator('#studio-choices [aria-pressed="true"]');
       assert.equal(await current.getAttribute('data-choice'), 'ruler');
@@ -189,11 +194,18 @@ async function main() {
         return { x: bounds.x + bounds.width / 2, y: bounds.y + 8 };
       };
       const start = await center();
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...start, id: 1 }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...start, y: start.y + 40, id: 1 }] });
+      await page.waitForSelector('.canvas-viewport[data-resizing]');
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+      assert.deepEqual(await center(), start, 'a canceled touch restores the last settled height');
       await swipe(start, { x: start.x, y: start.y - 70 });
       const expanded = await center();
       assert.ok(expanded.y < start.y && expanded.y > 60);
       await swipe(expanded, { x: expanded.x, y: expanded.y + 90 });
-      assert.equal(await page.locator('#app-sidebar').evaluate(e => e.inert), true);
+      assert.equal(await page.locator('#app-sidebar').evaluate(e => e.inert), false);
+      assert.ok(Math.abs((await center()).y - expanded.y - 90) <= 1, 'free resize keeps the release point');
+      await page.locator('#mobile-controls-close').tap();
       const still = () => page.evaluate(() => [
         scrollY, document.body.scrollTop, document.getElementById('studio-dock').getBoundingClientRect().top,
         document.querySelector('.canvas-viewport').getBoundingClientRect().top
@@ -274,9 +286,13 @@ async function main() {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForFunction(() => document.getElementById('studio-dock').getBoundingClientRect().bottom === innerHeight);
     await settle(page);
-    assert.ok(await menu.evaluate(el => el.scrollTop === 0 && el.scrollHeight <= el.clientHeight));
+    assert.ok((await page.locator('.canvas-viewport').boundingBox()).height >= 170,
+      'Export preserves the preview even on a tall phone');
+    await menu.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await page.waitForSelector('#save-menu:not([data-more])');
     assert.ok(await page.locator('#save-all').evaluate(el =>
       el.getBoundingClientRect().bottom <= document.getElementById('studio-dock').getBoundingClientRect().top));
+    await menu.evaluate(el => { el.scrollTop = 0; });
     await page.setViewportSize({ width: 390, height: 664 });
     await page.waitForSelector('#save-menu[data-more]');
     const downloadPromise = page.waitForEvent('download');

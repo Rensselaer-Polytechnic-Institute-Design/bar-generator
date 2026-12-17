@@ -1,3 +1,20 @@
+## December 17 resizable mobile panels
+
+Bar style, Color pair, Adjust and Export share one panel size while the
+editor is open. Drag the grip above the title in portrait or to its left
+in landscape. Each orientation remembers its own size until reload.
+Releasing close to the smallest, standard or largest size brings the
+panel to that stop. Elsewhere it stays where released. Tap to expand
+and tap again to restore the previous size. Arrow keys adjust by 16 CSS
+pixels. Home and End go to the limits. Escape cancels a drag.
+
+The limits track the space inside the header and dock. The logo stays
+in view at Fit. A deliberate zoom still applies. Only the panel body
+scrolls. Reduced motion skips settling. Desktop controls, saved links
+and output dimensions are unchanged. See the [preview fit notes](bar_science_notes.md)
+and [mobile examples](review-images/mobile-panels/). Physical device
+checks and owner acceptance are pending.
+
 ## December 17 Artemis II credits and mobile navigation
 
 [About Artemis II](bar_information_cards.md) now links the three alumni and
