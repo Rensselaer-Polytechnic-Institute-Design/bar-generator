@@ -1,3 +1,13 @@
+## December 17 large-display Fit size
+
+Fit (100%) now stops enlarging the mark once it reaches 1200 CSS px wide,
+a common content-container width (issue #293). At 2209 × 1305 the Union
+preview drew the logo about 1,675 px wide; it is now 1,200 px with calm
+surrounding space. Laptop and phone layouts, which fit below the cap, are
+unchanged. Zoom still reaches 400% of the Fit baseline, and pan bounds
+still use the real canvas area. Preview zoom never enters exports, so SVG,
+PNG and GIF output, geometry and saved values are unchanged.
+
 ## December 17 editor panels and color pairs
 
 The four compact tools switch directly on activation. A press on Export
