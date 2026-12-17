@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-17",
   "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "079bc789af81ba2df2a5a4a49feb285b14ad8c48f0b404a723a325a800de2df3",
+  "changeFingerprint": "f4ef168c80831446a39fe9bd82a5673dc7d779a5fb17e97f4250a3bb8dcfa44f",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -107,7 +107,7 @@
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "All 1,330 tests passed across 108 suites on Node 22.23.5 from origin/main bd17fef plus this change."
+      "evidence": "All 1,334 tests passed across 108 suites on Node 22.23.5 after merging origin/main at 5b7cbbb."
     },
     {
       "name": "rendered-ui",
