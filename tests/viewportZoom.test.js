@@ -36,12 +36,18 @@ test('zoom still enlarges from the capped Fit baseline', () => {
 });
 
 test('button stops remain useful from custom values and at both limits', () => {
-  expect(getNextZoom(1, 1)).toBe(1.25);
+  expect(getNextZoom(1, 1)).toBe(2);
   expect(getNextZoom(1.8, 1)).toBe(2);
-  expect(getNextZoom(1.8, -1)).toBe(1.5);
-  expect(getNextZoom(1, -1)).toBe(1);
+  expect(getNextZoom(1.8, -1)).toBe(1);
+  expect(getNextZoom(1, -1)).toBe(0.5);
   expect(getNextZoom(4, 1)).toBe(4);
-  expect(clampZoom(0.5)).toBe(1);
+  expect(clampZoom(0.5)).toBe(0.5);
+  expect(clampZoom(0.1)).toBe(0.25);
+  expect(getNextZoom(0.5, -1)).toBe(0.25);
+  expect(getNextZoom(0.25, -1)).toBe(0.25);
+  expect(getNextZoom(0.25, 1)).toBe(0.5);
+  expect(getNextZoom(0.5, 1)).toBe(1);
+  expect(getPanBounds(getFitLayout(390, 600), 0.25)).toEqual({ minX: -0, maxX: 0, minY: -0, maxY: 0 });
   expect(clampZoom(5)).toBe(4);
 });
 

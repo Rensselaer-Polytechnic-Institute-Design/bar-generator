@@ -29,12 +29,9 @@
 
 .studio_mobile, #studio-grip { display: none; }
 
-/* Preserve the organization’s name in the desktop picker and its selected value. */
-#style-select:has(option[value="union"]:checked) + .custom-select-trigger,
-#style-select-options [data-value="union"] { text-transform: none; }
-
-/* One zoom menu for mouse, keyboard and touch. Only the anchor changes. */
-#zoom-controls {
+/* Audio and inspection zoom follow the preview, even with the sidebar closed. */
+#preview-tools {
+  gap: var(--studio-gap);
   --zoom-control-size: var(--header-control-size);
   left: auto;
   right: var(--studio-inset);
@@ -45,6 +42,21 @@
   background: none;
   box-shadow: none;
   backdrop-filter: none;
+}
+#preview-audio[hidden], #preview-audio button[hidden] { display: none; }
+#preview-audio .preview-control-btn {
+  width: var(--zoom-control-size);
+  height: var(--zoom-control-size);
+  border-radius: var(--control-radius);
+  color: var(--header-control-text);
+  background: var(--header-control-bg);
+  border: 1px solid var(--header-control-border);
+  box-shadow: none;
+}
+#preview-audio .preview-control-btn:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+#preview-audio .preview-control-btn:is(:active, .is-active) { background: var(--zoom-hover); }
+@media (hover: hover) and (pointer: fine) {
+  #preview-audio .preview-control-btn:hover { background: var(--zoom-hover); }
 }
 #zoom-controls summary, .zoom_menu > button {
   display: flex;
@@ -94,11 +106,10 @@
   padding-inline: 0.625rem;
   font-size: 0.8125rem;
 }
-.zoom_menu > button span { color: var(--text-secondary); }
-.zoom_menu > [data-zoom], .zoom_menu > button span {
+.zoom_menu > button:is([data-zoom], #zoom-reset-btn) {
   font: 400 0.8125rem/1.4 'RPIGeistMono', monospace;
 }
-.zoom_menu > [aria-current="true"] span { display: none; }
+.zoom_menu > button span { color: var(--text-secondary); font: 400 0.8125rem/1.4 'RPIGeist', sans-serif; margin-right: auto; }
 .zoom_menu > [aria-current="true"]::after {
   content: '';
   width: 1rem;
@@ -200,6 +211,13 @@
   }
 
   html[data-editor-size="large"] { --studio-touch: var(--editor-large-target); }
+  html { background-image: linear-gradient(to bottom, transparent 50%, var(--browser-bottom) 50%); }
+  body {
+    position: fixed;
+    inset: 0;
+    min-height: 0;
+    background-color: var(--browser-surface, var(--bg-canvas));
+  }
   .app-header { padding-inline: var(--studio-inset); }
   .header_launcher-content .studio_mobile { display: inline; }
   .header_launcher-link { justify-content: center; }
@@ -274,16 +292,47 @@
     fill: none;
   }
   #studio-current { touch-action: pinch-zoom; user-select: none; overflow: hidden; border-radius: var(--control-radius); }
-  #studio-position { font: 0.75rem/1.3 'RPIGeistMono', monospace; }
+  #studio-position {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: clamp(0.1875rem, 1vw, 0.3125rem);
+    height: 1.125rem;
+    max-width: 100%;
+  }
+  .studio_tick {
+    width: 0.1875rem;
+    height: 100%;
+    background: currentColor;
+    transform-origin: bottom;
+    transform: scaleY(0.45);
+    opacity: 0.38;
+  }
+  .studio_tick.is-current { transform: scaleY(1); opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .studio_tick { transition: transform var(--studio-motion), opacity var(--studio-motion); }
+  }
   #studio-name { font: 500 clamp(1rem, 4.5vw, 1.25rem)/1.25 'RPIGeist', sans-serif; }
   .app-layout:has(.app-sidebar.active) .studio_switcher { display: none; }
-  #zoom-controls {
+  #preview-tools {
     position: fixed;
     inset: calc((var(--header-height) - var(--studio-touch)) / 2 + env(safe-area-inset-top, 0px))
       calc(max(var(--studio-inset) - 0.625rem, env(safe-area-inset-right, 0px)) + var(--studio-touch) + var(--studio-gap)) auto auto;
     margin: 0;
     --zoom-control-size: var(--studio-touch);
     --zoom-hover: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  #preview-audio { order: 1; }
+  .app-layout:has(.app-sidebar.active) #preview-tools:has(#preview-audio[hidden]) { display: none; }
+  #preview-audio .preview-control-btn {
+    border: 0;
+    background: transparent;
+    color: var(--studio-canvas-text);
+  }
+  #preview-audio :is(.preview-control-btn_icon, .preview-control-btn_glyph) {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-basis: 1.25rem;
   }
   #zoom-controls summary {
     color: var(--studio-canvas-text);
@@ -300,16 +349,18 @@
   #zoom-controls .zoom_menu > button { font-size: 0.9375rem; }
   @media (max-height: 460px) {
     #zoom-controls .zoom_menu {
-      width: min(17rem, 100vw - 6rem);
+      width: min(18rem, 100vw - 4.25rem);
       max-height: calc(var(--studio-room) - 0.25rem);
       padding-block: 0.25rem;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
     }
-    .zoom_controls-row, #zoom-reset-btn { grid-column: 1 / -1; }
+    .zoom_controls-row { grid-column: 1 / -1; }
+    #zoom-reset-btn span { display: none; }
     #zoom-controls .zoom_controls-row { padding-bottom: 0.25rem; margin-bottom: 0.25rem; }
-    #zoom-controls [data-zoom] { padding: 0; justify-content: center; font-size: 0.875rem; }
-    #zoom-controls [data-zoom]::after { display: none; }
+    #zoom-controls .zoom_menu > button { padding: 0; justify-content: center; font-size: 0.875rem; }
+    #zoom-controls .zoom_menu > [aria-current="true"] { background: var(--text-primary); color: var(--menu-surface); }
+    #zoom-controls .zoom_menu > button::after { display: none; }
   }
 
   /* The four tools stay put when the panel changes. */
@@ -393,7 +444,9 @@
     background: var(--bg-sidebar);
   }
   #app-sidebar.active { visibility: visible; }
-  #app-sidebar:not(.active) { pointer-events: none; }
+  /* Some native controls transition inherited visibility after the exit
+     transform ends. Hide the whole layer together at rest. */
+  #app-sidebar:not(.active) { pointer-events: none; opacity: 0; }
   #app-sidebar::before { display: none; }
   #app-sidebar .mobile_controls-header, .studio_export-heading {
     position: relative;
@@ -610,15 +663,13 @@
     align-items: start;
     padding: 0.25rem var(--studio-inset);
   }
-  /* Only the disclosure shares a row with audio and More. The text below
+  /* Only the disclosure shares a row with More. The text below
      can use the full width of the sheet. */
   .sidebar-footer .bar_information-row {
-    --about-audio-size: var(--studio-touch);
     grid-area: 1 / 1 / 2 / -1;
     min-width: 0;
   }
   #app-sidebar:not([data-fixed]) .bar_information-toggle { padding-inline-end: var(--studio-touch); }
-  #app-sidebar:not([data-fixed]) .bar_information-audio { inset-inline-end: var(--studio-touch); }
   .sidebar-footer .sidebar_footer-actions {
     grid-area: 1 / 2;
     z-index: 1;
@@ -737,6 +788,14 @@
     grid-template-rows: max-content 1fr;
     touch-action: pan-y pinch-zoom;
     scrollbar-width: none;
+  }
+  /* The sharing row uses the space above Export on tall phones. A short
+     viewport keeps a single scrolling body below the stationary heading. */
+  @media (width < 44rem) {
+    :root:has(.export_design:not([hidden])) {
+      --studio-export-height: min(var(--studio-room), 44.5rem);
+      --studio-section: 0.5rem;
+    }
   }
   .export_scroll:has(.export_design:not([hidden])) { grid-template-rows: max-content max-content 1fr; }
   .export_menu :is(.export_actions, .export_settings, .export_design) {
@@ -910,6 +969,9 @@
   (pointer: coarse) and (max-width: 1100px) and (orientation: landscape) {
   :root { --mobile-panel-height: calc(var(--viewport-height) - var(--editor-dock-height)); }
   .studio_switcher, body:has(.app-sidebar.active) .header-actions > .header_icon-button { display: none; }
+  .app-layout:has(.app-sidebar.active) #preview-tools {
+    right: calc(var(--compact-rail-width) + var(--studio-gap));
+  }
   #app-sidebar .mobile_controls-header { padding-block: 0.125rem; }
   /* A short rail with About open has more space next to the trigger than above it. */
   @media (max-height: 32rem) {

@@ -2,20 +2,21 @@
 
 October 27, 2026. Display motion is illustrative, not a calibrated physical measurement.
 
-## November 10 normalized SPEED controls
+## December 17 speed controls
 
-SPEED displays a multiplier of each original default: Ticker 0.4 bottom-row
-repeats/display second, Waveform 0.3 temporal cycles/display second, Gradient
-0.1 coverage cycles/display second, and Quantum 1× model time. Every control
-spans 0.2–4×, starts at 1×, and supports direct multiplier entry. Arrow keys
-change 0.05×; Page keys change 0.25×; Home/End select the bounds. Dragging uses
-fine native range steps.
+The marks select 0.25×, 0.5×, 1×, 2× and 4×. The marks follow the same
+linear 0.2–4× scale as the thumb. Arrow and Page keys step between
+marks. Home selects 0.25× and End selects 4×. Dragging snaps within 0.025×
+of a mark. Fine entry and existing links retain the full 0.2–4× range.
+The displayed multiplier starts at 1× and scales each original rate.
 
-URLs and v1 snapshots retain actual rates, never the displayed multiplier.
-The stored ranges are Ticker 0.08–1.6, Waveform 0.06–1.2, Gradient 0.02–0.4,
-and Quantum 0.2–4. Stored repeating-family precision is 0.001, preserving all
-previous valid rates/defaults and avoiding a coarse 0.1 rounding jump. Reset,
-Randomize, Undo and numeric editing share this mapping. Ruler remains static.
+Ticker uses 0.4 bottom-row repeats per display second. Waveform uses 0.3
+temporal cycles per display second. Triangle Grid uses 0.25 round trips
+per display second. The quantum studies keep their own model clocks.
+The slider, URLs, history, shares and GIF capture use the same physical rate.
+Existing 0.001 rate steps remain valid. Triangle
+Grid now accepts 0.0005 steps to represent 0.0625 cycles per second
+exactly at 0.25×. Export duration and resolution guards still apply.
 
 At 4× Quantum's nominal recurrence is 30 display seconds and all n² mode
 ratios remain fixed. Live tick sampling guards and GIF delay quantization

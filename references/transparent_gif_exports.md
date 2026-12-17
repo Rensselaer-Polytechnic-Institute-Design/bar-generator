@@ -206,7 +206,9 @@ request a smaller setting explicitly. Timing and palette rules are unchanged.
 ## December 9 Triangle Grid row offset
 
 Triangle Grid GIF exports one complete back-and-forth cycle using the selected
-speed, even when its live loop is off. It starts at zero offset and reaches
+speed, even when its live loop is off. At 0.25× the rate is 0.0625 cycles
+per second, a 16-second round trip. The control and capture use the same
+0.0005 rate step. The loop starts at zero offset and reaches
 100 at the halfway frame. Capture uses an even frame count and omits the
 closing zero frame because replay supplies it. Frame delays are balanced on
 the existing GIF centisecond clock. The infinitely repeating file supports

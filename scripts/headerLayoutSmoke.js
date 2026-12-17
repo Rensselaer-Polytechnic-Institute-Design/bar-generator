@@ -19,7 +19,7 @@ async function checkSidebarEdge(page, compact) {
     const toggle = document.getElementById('mobile-menu-toggle');
     const button = toggle.getBoundingClientRect();
     const workspace = document.querySelector('.app-main').getBoundingClientRect();
-    const zoom = document.querySelector('.zoom_controls');
+    const zoom = document.getElementById('zoom-controls');
     const stylesheet = getComputedStyle(document.querySelector('.header-actions'));
     const x = sidebarBox.right - 4;
     return {
@@ -78,7 +78,7 @@ async function measure(page) {
       topSurface: getComputedStyle(document.querySelector('.app-header')).backgroundColor,
       canvasSurface: getComputedStyle(document.querySelector('.logo-container')).backgroundColor,
       workspace: box(document.querySelector('.app-main')),
-      zoom: box(document.querySelector('.zoom_controls')),
+      zoom: box(document.getElementById('zoom-controls')),
       sidebarExpanded: document.getElementById('mobile-menu-toggle').getAttribute('aria-expanded') === 'true',
       github: box(document.querySelector('.header-actions > a')),
       opacity: getComputedStyle(title).opacity,

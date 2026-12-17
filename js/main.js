@@ -1887,7 +1887,7 @@ function scheduleResponsiveCanvasResize(delay = RESPONSIVE_CANVAS_RESIZE_SETTLE_
 function syncResponsiveWorkspaceSizing() {
   responsiveWorkspaceSyncFrame = 0;
   // Only reserve space below the artwork. Compact zoom lives in the header.
-  const controls = document.getElementById('zoom-controls');
+  const controls = document.getElementById('preview-tools');
   const switcher = document.getElementById('studio-switcher');
   if (controls && switcher) {
     const position = getComputedStyle(controls);
@@ -2163,7 +2163,7 @@ function setup() {
     const applyInput = () => {
       const raw = zoomLevelDisplay.value.trim();
       const percent = /^fit$/i.test(raw) ? 100 : Number(raw.replace('%', ''));
-      const message = window.InputLimitFeedback.rangeMessage(percent, 100, 400);
+      const message = window.InputLimitFeedback.rangeMessage(percent, 25, 400);
       if (message) window.InputLimitFeedback.signal(zoomLevelDisplay, message);
       if (Number.isFinite(percent) && percent > 0) setZoomLevel(percent / 100);
     };
@@ -3479,7 +3479,7 @@ function handleClickOutside(event) {
   // Only apply in compact overlay layout where the sidebar covers the workspace.
   if (!isCompactLayoutViewport()) return;
   // Leave the current panel and focus intact until a dock click commits.
-  if (event.target.closest?.('[data-studio-tool]') ||
+  if (event.target.closest?.('[data-studio-tool], #preview-audio') ||
     appSidebar && appSidebar.contains(event.target)) {
     return;
   }
@@ -4229,7 +4229,7 @@ function updateAudioControlsUI() {
   window.MusicStyle.syncComposer(document, currentStaffNotes, currentNoteDuration);
   const activeType = getActiveAudioPreviewType();
   const currentType = getCurrentAudioPreviewType();
-  const audio = document.getElementById('bar-information-audio');
+  const audio = document.getElementById('preview-audio');
   if (audio) audio.hidden = !currentType;
 
   getAudioButtonConfig().forEach(({ type, button }) => {
@@ -6637,10 +6637,10 @@ function updateZoomControls() {
       preset.setAttribute('aria-current', String(Number(preset.dataset.zoom) === percent));
     }
   }
-  if (zoomOutBtn) zoomOutBtn.disabled = fitted;
+  if (zoomOutBtn) zoomOutBtn.disabled = percent <= 25;
   if (zoomInBtn) zoomInBtn.disabled = percent >= 400;
   const status = document.getElementById('zoom-status');
-  if (status) status.textContent = fitted ? 'Whole mark · preview only' : 'Drag to inspect · preview only';
+  if (status) status.textContent = percent <= 100 ? 'Whole mark · preview only' : 'Drag to inspect · preview only';
   isPanningMode = zoomTargetLevel > 1.001 || zoomLevel > 1.001;
   updatePanTouchAction();
 }

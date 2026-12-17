@@ -80,12 +80,11 @@ test('Waveform keeps carrier, scope, Motion and Audio without the retired modula
   for(const id of ['waveform-type-slider','waveform-note-slider','waveform-motion-toggle','waveform-reverse-toggle','waveform-speed-slider']) expect(waveform).toContain(`id="${id}"`);
 });
 
-test('audio controls sit beside the About disclosure without a Preview section', () => {
-  const about = html.indexOf('id="bar-information"');
-  const audio = html.indexOf('id="bar-information-audio"');
-  const footer = html.indexOf('class="sidebar_footer-actions"');
-  expect(audio).toBeGreaterThan(html.indexOf('</details>', html.indexOf('</details>', about) + 1));
-  expect(footer).toBeGreaterThan(audio);
+test('audio controls follow the preview outside the sidebar, next to zoom', () => {
+  const audio = html.indexOf('id="preview-audio"');
+  expect(audio).toBeGreaterThan(html.indexOf('id="preview-tools"'));
+  expect(audio).toBeGreaterThan(html.indexOf('</aside>'));
+  expect(html.indexOf('id="zoom-controls"')).toBeGreaterThan(audio);
   const row = html.slice(audio, html.indexOf('</div>', audio));
   for (const family of ['waveform', 'morse', 'staff', 'lunar']) {
     expect(row).toContain(`id="${family}-audio-btn"`);

@@ -1,3 +1,28 @@
+## December 17 mobile viewport and preview controls
+
+Compact Home uses the alphabetical list through 900 CSS px, or 1100 px
+with a coarse pointer. Desktop keeps the marquee, its Space shortcut and
+reduced-motion handling. The layout follows the viewport with no gallery
+switch or playback button. Each list row retains its original sample URL.
+The mobile style switcher shows a rising tick for the selected design,
+with its ordinal available to assistive technology. The desktop picker
+uses uppercase consistently. Mobile keeps Rensselaer Union in title case.
+
+The compact editor stays fixed to the visual viewport. Only inner content
+scrolls. Export reserves room for the sharing section, keeps its title and
+Done fixed and uses the existing fade on short screens. Adjust hides as a
+single layer to prevent a delayed input flash. The page paints separate
+header and dock colors and reports them to a trusted embedding page.
+The host must also size its frame around surrounding controls. Safari
+controls the appearance of its own toolbars.
+
+Speaker controls follow the preview on supported designs. Fit remains 100%
+with the large-display cap. Zoom and Speed now have five matching stops
+from one quarter to four times the default. Speed keeps the fine slider
+and direct entry. [Motion details](motion_rendering.md) cover saved rates
+and the quarter-speed Triangle Grid correction. Physical Safari and
+installed host checks, user acceptance and release remain pending.
+
 ## December 17 large-display Fit size
 
 Fit (100%) now stops enlarging the mark once it reaches 1200 CSS px wide,

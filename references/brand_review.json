@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-17",
-  "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
+  "reviewer": "OpenAI GPT-6 via Codex, implementation and self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "4517bc93574f3e465de893ad44e700307f05ea9106ffe2a104d491e2be51e9c3",
+  "changeFingerprint": "2c8a7292c238eccc7080c1825d91bc75e038ba566f57d52099960ff9ea02ea79",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "Keeps the generated bar the focus on large displays by giving it calm surrounding space instead of filling the monitor, in line with a technically precise, easy-to-use tool.",
+      "rationale": "Compact screens lead with the actual bar samples. The desktop lanes keep the same art and links. The controls support experimentation with an explicit default and repeatable rates.",
       "sources": [
         "home",
         "about-our-brand",
@@ -16,7 +16,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "No interface text changes. project_status.md and bar_science_notes.md describe the cap in plain, specific language and state it is a viewing choice, not an official size rule.",
+      "rationale": "The desktop picker displays all names in uppercase. Mobile uses the original title case, including Rensselaer Union. Fit, Speed, keyboard guidance and documentation describe the actual range, default and effect on playback.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -24,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Design Principles describe clean, spacious layouts with ample clear space for supporting contexts. The editor preview now caps the Fit mark at 1200 CSS px wide so wide and high-resolution screens keep space around the logo. Colors, fonts, controls, keyboard access and reduced motion are unchanged. Laptop and phone layouts fit below the cap and render as before.",
+      "rationale": "Reviewed the list, preview tools, audio, linear speed marks, active style ticker, Adjust and Export with RPIGeist and RPIGeistMono. Rectangular controls and existing color tokens carry across layouts. The mobile root and dock paint their own edges. Reduced motion, keyboard navigation, page pinch outside the preview and internal scrolling remain available.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "Only the preview's uniform fitted scale changes; letterforms, the 250 x 18 bar domain, spacing and coordinates are unchanged and scaled uniformly. Clear space around the mark grows. Preview zoom never enters header or SVG/PNG/GIF export transforms, so output is unchanged. Zoom remains 100-400% of the Fit baseline.",
+      "rationale": "The fitted mark, official vectors, proportional clear space, fixed bar domain, scientific models and export dimensions are unchanged. Preview zoom scales uniformly from 25% through 400% of Fit. Speed uses the original physical rate in previews and GIFs. A half-millistep preserves the exact 16-second Triangle Grid cycle at quarter speed. Existing export limits still apply.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -44,17 +44,17 @@
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "No photography, video, seal, spirit mark, email or gallery material changes.",
+      "rationale": "The review images show the local generator interface. No source photography, video, audio recording, special marks, gallery assets or email applications changed.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "No asset, font or license changes.",
+      "rationale": "Reuses the existing audio controls, icons and fonts under the current asset rules. No new institutional assets, permissions or license changes.",
       "sources": []
     },
     "governance": {
       "status": "reviewed",
-      "rationale": "Brand sources, policy and guard are unchanged. Records the cap in project_status.md and bar_science_notes.md (replacing the earlier no-cap note) and refreshes this review.",
+      "rationale": "Updates the review, status, test evidence and technical references under existing policy. No edits to official source captures, brand rules, validation requirements or release gates.",
       "sources": [
         "home",
         "about-our-brand",
@@ -90,43 +90,43 @@
       "B09",
       "B10"
     ],
-    "disposition": "The preview size cap does not rely on any interpretation currently open in B01-B10. It does not change the official geometry (B02) or add edge paint (B03)."
+    "disposition": "B01–B10 remain open where previously recorded. This change uses the existing artwork, geometry, ink pairs, permissions and export restrictions. It requires no new interpretation of those conflicts."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-preview-viewing-size",
-  "approvalRationale": "Changes only how large the editor preview draws the unchanged mark at 100%. No bar treatment, color, asset, geometry or export change.",
-  "approvalEvidence": "Requested by the project owner in issue #293. No formal institutional approval claimed. User acceptance of the preview is pending.",
-  "publicationScope": "Public generator preview Fit scale, its unit tests, documentation and before/after review screenshots of the generator preview.",
+  "approvalStatus": "not-required-for-interface-and-rate-controls",
+  "approvalRationale": "Changes editor controls and preview presentation within the current logo and motion system. No new lockup, pattern, frequency range or redistribution rights are introduced.",
+  "approvalEvidence": "Owner requested the interface changes. User acceptance and release are pending. No institutional approval is claimed.",
+  "publicationScope": "Public generator UI, technical references, tests and review screenshots of its own rendered controls.",
   "checks": [
     {
       "name": "brand-policy",
       "result": "passed",
-      "evidence": "Brand guard passed with the recorded changed-file fingerprint."
+      "evidence": "Checked this change fingerprint against the archived sources and required area coverage."
     },
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "All 1,330 tests passed across 108 suites on Node 22.23.5 after merging main at a47c0ed."
+      "evidence": "Node 22, 108 Jest suites and 1334 tests including the zoom bounds, speed mapping and Triangle Grid GIF period."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium on the Union route: the fitted mark measured 1675 px wide at 2209x1305 before and 1200 px after; 2560x1440 and 3840x2160 also cap at 1200 px. 1440x900 (953 px), 1280x720 (795 px) and 390x788 (328 px) are unchanged. Zoom to 200% and 400% and back to Fit worked with no page errors. Before/after screenshots reviewed."
+      "evidence": "Chromium and WebKit on macOS. Inspected launcher, zoom menu, speed marks, speaker, Adjust and Export. Checked mobile and desktop layouts, open and closed themes, launcher contrast of at least 4.5:1, reduced motion, fixed headings, keyboard and touch interaction. Review images are in references/review-images/mobile-viewport."
     },
     {
       "name": "preview-export-parity",
-      "result": "not-applicable",
-      "evidence": "Unchanged output: preview zoom and fit do not enter header or export transforms; no renderer or export code changed."
+      "result": "passed",
+      "evidence": "Each engine passed 129 zoom pixel checks over 20 styles and seven themes. Triangle Grid header, SVG and standard PNG were identical at 25%, Fit and 400%. Checked speed link round trips for six styles and verified quarter-speed GIF planning. No new full GIF encode or sound quality assessment."
     },
     {
-      "name": "webkit-and-physical-devices",
+      "name": "physical-devices",
       "result": "pending",
-      "evidence": "WebKit and real high-resolution displays were not available in this session."
+      "evidence": "Browser emulation cannot establish Safari toolbar tint, real-device keyboard behavior or the installed host layout."
     },
     {
       "name": "user-acceptance",
       "result": "pending",
-      "evidence": "Awaiting the owner's preview test."
+      "evidence": "Final revision awaits owner testing, independent review and release authorization."
     }
   ]
 }

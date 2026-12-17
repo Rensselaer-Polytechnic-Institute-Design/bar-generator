@@ -1,7 +1,7 @@
 const speed = require('../js/utils/motionSpeed');
 const { normalizeLoopSpeed, getLoopingGifFramePlan, getDefaultLoopSpeed } = require('../js/utils/loopingGif');
 
-test.each(['ticker', 'waveform', 'gradient', 'wave-quantum'])('%s displays one times its original default and edits multipliers without changing stored units', style => {
+test.each(Object.keys(speed.defaults))('%s displays one times its original default and edits multipliers without changing stored units', style => {
   const original = speed.defaults[style];
   expect(speed.format(style, original)).toBe('1×');
   const slider = { value: String(original), dataset: {}, setAttribute: jest.fn(), addEventListener: jest.fn() };
@@ -18,12 +18,24 @@ test.each(['ticker', 'waveform', 'gradient', 'wave-quantum'])('%s displays one t
   speed.sync(style, slider, display); speed.sync(style, slider, display);
   expect(display.textContent).toBe('1×');
   listeners.keydown({ key: 'ArrowRight', preventDefault() {} });
-  expect(Number(slider.value)).toBeCloseTo(original * 1.05, 3);
+  expect(Number(slider.value)).toBeCloseTo(original * 2, 9);
   expect(slider.dispatchEvent).toHaveBeenCalledTimes(1);
   listeners.keydown({ key: 'End', preventDefault() {} });
   expect(Number(slider.value)).toBeCloseTo(original * 4, 9);
   listeners.keydown({ key: 'Home', preventDefault() {} });
-  expect(Number(slider.value)).toBeCloseTo(original * .2, 9);
+  expect(Number(slider.value)).toBeCloseTo(original * .25, 9);
+});
+
+test('all five presets retain each physical rate through URL and GIF normalization', () => {
+  expect(speed.landmarks).toEqual([0.25, 0.5, 1, 2, 4]);
+  for (const style of ['triangle-grid', 'ticker', 'waveform']) {
+    for (const multiple of speed.landmarks) {
+      const physical = speed.rate(style, multiple);
+      expect(physical).toBeCloseTo(speed.defaults[style] * multiple, 10);
+      expect(normalizeLoopSpeed(style, String(physical))).toBe(physical);
+    }
+  }
+  expect(getLoopingGifFramePlan('triangle-grid', { triangleGridSpeed: '0.0625' }).periodSeconds).toBe(16);
 });
 
 test('all formerly valid rates keep their physical meaning, including fractional new speeds', () => {

@@ -83,9 +83,22 @@ async function main() {
         'reopening the sheet preserves the edited value');
       await page.locator('#mobile-controls-close').tap();
       if (viewport.height > viewport.width) {
+        const activeMark = () => page.evaluate(() => {
+          const styles = [...document.querySelector('#style-select').options].filter(option =>
+            !option.disabled && !option.hidden && !option.parentElement.disabled);
+          const marks = [...document.getElementById('studio-position').children];
+          const selected = marks.filter(mark => mark.classList.contains('is-current'));
+          return [selected.length, marks.length === styles.length,
+            marks.indexOf(selected[0]) === styles.findIndex(option => option.selected),
+            document.getElementById('studio-ordinal').textContent ===
+              (marks.indexOf(selected[0]) + 1) + ' of ' + styles.length];
+        });
+        assert.deepEqual(await activeMark(), [1, true, true, true]);
         await page.locator('#studio-previous').tap();
+        assert.deepEqual(await activeMark(), [1, true, true, true]);
         assert.notEqual(await page.inputValue('#style-select'), 'ruler');
         await page.locator('#studio-next').tap();
+        assert.deepEqual(await activeMark(), [1, true, true, true]);
         assert.equal(await page.inputValue('#style-select'), 'ruler');
         await page.locator('#studio-current').tap();
         await page.locator('#studio-grip').tap();
