@@ -1971,6 +1971,7 @@ function setupResponsiveWorkspaceSizing() {
   if (!resizeTarget || typeof ResizeObserver === 'undefined') return;
 
   responsiveWorkspaceResizeObserver = new ResizeObserver(() => {
+    if (resizeTarget.hasAttribute('data-resizing')) return;
     if (!isWorkspaceResizeTransitionActive) {
       scheduleResponsiveCanvasResize();
     }
@@ -3063,7 +3064,7 @@ function setup() {
       if (!saveButton || saveButton.disabled) return false;
       saveButton.click();
       if (saveMenu?.classList.contains('hidden')) return false;
-      saveMenu.querySelector('button:not([disabled]):not([hidden], #studio-export-close), input:not([disabled])')?.focus();
+      saveMenu.querySelector('button:not([disabled]):not([hidden], #studio-export-close, #studio-export-grip), input:not([disabled])')?.focus();
       return true;
     },
     playback: () => {

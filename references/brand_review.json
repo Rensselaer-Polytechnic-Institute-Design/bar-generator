@@ -1,23 +1,22 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-17",
-  "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
+  "reviewer": "OpenAI GPT-6 via Codex, implementation and self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "f4ef168c80831446a39fe9bd82a5673dc7d779a5fb17e97f4250a3bb8dcfa44f",
+  "changeFingerprint": "5a4bed30e3e5811760f71b320f211cabf56b17563edf89a1909daaab9d9fee9e",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "Explains the real system behind the Circles pattern and ties it to documented science, in line with the Pattern page's call to document the underlying system so patterns teach as well as decorate.",
+      "rationale": "The working bar remains visible while a person adjusts its controls or chooses how to export it. The live editor is the example. No decorative artwork or institutional claims were added.",
       "sources": [
         "home",
         "about-our-brand",
-        "who-we-are",
-        "pattern"
+        "who-we-are"
       ]
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Owner-requested names and copy. Circles is titled 'Blue Noise' and Circles Gradient 'Halftone Gradient' in the style menu, Home link names, About titles and Halftone Gradient control labels; routes, IDs, URL parameters, saved links and supplied asset filenames are unchanged. Blue Noise About text (56 words), edited for accuracy from the owner's draft: names Mitchell's 1991 best-candidate sampling, which the placement adapts, and Yellott's 1983 primate retina finding; 'adapting' and 'resembles' hedge the differences. Halftone Gradient drops its closing heat-flow sentence at the owner's request; the remaining text keeps 'inspired by' and 'helps reduce' and makes no thermal-simulation claim. Sources are in bar_information_cards.md. Curious, humble, specific; no naming-convention issue. Nucleotide drops 'not standard molecular symbols' at the owner's request; the remaining text still says shapes represent pairing, and keeps 'not complete genes'. Neural Network copy is unchanged. Ring Wavefunction is rewritten as a big-picture, high-level card at the owner's request (58 words): particles as waves, only certain waves fit on a ring (guitar-string analogy, illustrative), three combined, ribbons as three angles of one wave that shifts and loops, and not a real path or measured data. Technical details remain in quantum_model.md. Ruler adds the owner's closing sentence, 'Consider physical scale representation when printing.', which keeps the existing no-physical-measurement statement.",
+      "rationale": "The native grip buttons describe expanding or restoring the panel and expose the current dimension and keyboard commands. The existing control names, RPI naming conventions and design descriptions are unchanged.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -25,7 +24,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Two style names, the Halftone Gradient control accessible names and two About cards change. Chromium at 1440x900 and 390x788: menus, phone switcher and About titles show 'Blue Noise' and 'Halftone Gradient' without truncation. Layout, colors, fonts, controls, keyboard access and reduced motion are unchanged. Neural Network moves from the Dynamic to the Under Construction menu group (still routable); the Home launcher excludes that group, so it leaves Home.",
+      "rationale": "Bar style, Color pair, Adjust and Export share a restrained grip, the existing neutral surfaces and the same boundaries. The grip alone captures a drag. The header and dock stay fixed during content scrolling. Release near a limit or the standard size eases to that stop. Reduced motion skips easing. Kept RPIGeist, RPIGeistMono, focus indication and touch targets.",
       "sources": [
         "design-principles",
         "color",
@@ -35,7 +34,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "Unchanged output: no file that computes, draws or exports a bar changes. Both algorithms, seeded random, the 250 x 18 bar domain, header and SVG/PNG/GIF exports are untouched; only labels, About strings and records change.",
+      "rationale": "The layout reserves room for the actual Fit preview. Live feedback uses a uniform ratio of two viewport fits until the canvas is resized at rest. The reference geometry, 500 by 36 bar design area, model parameters, colors, saved links, animation clocks and output dimensions are unchanged. Editor limits are independent of published mark minimums. See references/bar_science_notes.md.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -45,36 +44,18 @@
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "No photography, video, seal, spirit mark, email or gallery material changes.",
+      "rationale": "Only locally rendered UI screenshots document the gesture and panel sizes. No photography, video, audio, additional marks or email use.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "No asset, font or license changes.",
+      "rationale": "The grip uses CSS and the current interface colors. No change to source assets, third party files, distribution rights or permitted mark uses.",
       "sources": []
     },
     "governance": {
-      "status": "reviewed",
-      "rationale": "Brand sources, policy and guard are unchanged. Records the renames, copy changes, sources and the Neural Network status move in bar_information_cards.md and project_status.md, and refreshes this review.",
-      "sources": [
-        "home",
-        "about-our-brand",
-        "who-we-are",
-        "naming-conventions",
-        "voice-tone",
-        "design-principles",
-        "logo-system",
-        "the-bar",
-        "seal",
-        "color",
-        "typography",
-        "pattern",
-        "video",
-        "photography",
-        "spirit-marks",
-        "inspiration-gallery-1",
-        "email-signature"
-      ]
+      "status": "not-applicable",
+      "rationale": "Updated the review record, preview fit notes and project status. No changes to policy, captured official sources or review procedures.",
+      "sources": []
     }
   },
   "blockingConflicts": [],
@@ -91,33 +72,43 @@
       "B09",
       "B10"
     ],
-    "disposition": "The Circles copy rewrite does not rely on any interpretation open in B01-B10 and changes no geometry, color, asset or export."
+    "disposition": "B01–B10 remain open where previously recorded. This change uses the existing artwork, geometry, ink pairs, permissions and export restrictions. It requires no new interpretation of those conflicts."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-about-copy-clarification",
-  "approvalRationale": "Changes only the wording of one About card to describe existing behavior more clearly. No bar treatment, color, asset, geometry or export change.",
-  "approvalEvidence": "Names and text requested by the project owner in the project thread on December 17, 2026. No formal institutional approval claimed. User acceptance is pending; the owner asked to hold merging until further descriptions are done.",
-  "publicationScope": "Public generator labels and About text for Blue Noise and Halftone Gradient, Nucleotide, Ring Wavefunction and Ruler About text, Neural Network menu group (and resulting Home removal), one unit-test and one smoke-script assertion, and documentation records.",
+  "approvalStatus": "not-required-for-editor-layout",
+  "approvalRationale": "The interaction changes layout within the existing editor and retains its identity system, artwork and export restrictions. There is no new institutional use.",
+  "approvalEvidence": "Owner requested adjustable mobile panels with a preview limit and magnetic release and approved the preview for release. No formal RPI approval is claimed.",
+  "publicationScope": "Generator shell, cache revisions, mobile controls, preview sizing, test coverage, notes and WebKit screenshots of the existing interface.",
   "checks": [
     {
       "name": "brand-policy",
       "result": "passed",
-      "evidence": "Brand guard passed with the recorded changed-file fingerprint."
+      "evidence": "Reviewed the dated source pages listed above, brand policy, conflict register, preview fit notes and export composition references. Checked the changed file fingerprint and source coverage with the repository guard."
     },
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "All 1,334 tests passed across 108 suites on Node 22.23.5 after merging origin/main at 5b7cbbb."
+      "evidence": "Node 22 Jest passed 1,347 tests across 109 suites. A new test caught a small Fit preview on a 1024 by 768 tablet. Adjusted the upper limit to account for both dimensions and checked the revised bounds, intermediate positions and snap ranges."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Headless Chromium from a local server at 1440x900 and 390x788 on /generator/circles/ and /generator/circles-gradient/: menu, phone switcher and About titles show 'Blue Noise' and 'Halftone Gradient'; About texts match the committed strings; the six Halftone Gradient controls are named 'Halftone Gradient ...'; Home links read 'Open Blue Noise in the generator' and 'Open Halftone Gradient in the generator'. Screenshots inspected, no truncation. Earlier in this PR, 5,569 generated circles showed up to 0.17 px overlap after bounds fitting, so the copy makes no 'never touch' claim. scripts/retiredStylesSmoke.js was updated but not run. Keyboard, contrast and reduced motion unaffected (text only); not separately re-tested. Second pass, Chromium 1440x900: /generator/neural-network/ still loads with Neural Network selected in the Under Construction group; Nucleotide About shows the trimmed text exactly; Home has 0 Neural Network links."
+      "evidence": "Chromium and WebKit checked free drag, magnetic return, tap restore, arrow keys, Escape, rotation and tool switching. WebKit exposed a pressed target shrink and an Escape dismissal. Both were corrected and retested. Mobile tests include reduced motion, scrolling, fixed headings and dock, keyboard operation and a desktop regression check. Confirmed light and dark grip contrast of at least 7.17 to 1 in WebKit. Review images in references/review-images/mobile-panels include keyboard focus and a narrow landscape rail. After integration, WebKit checked Waveform at 900 and 901 px and at 1100 and 1101 px with touch. Verified the panel grips appear only in compact layouts, including Export. The retired styles check timed out waiting on an archived catalog. Updated it to test the rendered mobile launcher and the archive, then verified it passed in WebKit."
     },
     {
       "name": "preview-export-parity",
-      "result": "not-applicable",
-      "evidence": "Unchanged output: no drawing, geometry or export code changed; only labels, About strings and reference records."
+      "result": "passed",
+      "evidence": "Chromium viewer touch checks compared identical downloaded SVG bytes before and after resizing Export at 400% and 25% zoom. Verified pinch, pan, cancellation and rotation. WebKit passed nine Mission Control and standard theme cases including blocked and permitted exports. Sharing tests cover captured SVG and manual copy fallback."
+    },
+    {
+      "name": "physical-devices",
+      "result": "pending",
+      "evidence": "Tests used Playwright viewport and input emulation. Physical phones, installed Brand Hub and assistive technology remain untested."
+    },
+    {
+      "name": "user-acceptance",
+      "result": "passed",
+      "evidence": "Owner accepted the mobile panel handoff at b07b1b56 and asked to ship it. No separate physical device result was reported. Integration with b20dbd59 retains the same resizing code and refreshes the screenshot with the latest style names."
     }
   ]
 }

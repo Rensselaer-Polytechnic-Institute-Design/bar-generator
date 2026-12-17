@@ -1,12 +1,17 @@
-## Compact browsing and preview layout — December 16, 2026
+## Compact browsing and preview layout — December 17, 2026
 
 The launcher's alphabetical list links each still to its generated settings.
 The editor's style thumbnails instead show the same default examples as
 the desktop picker. Changing a style uses the existing selection handler.
-A panel resize refits the same reference rectangle once. At Fit, a brief
-uniform scale and translation of the preview surface connects the old and
-new placements. It never samples painted bounds or changes the model,
-simulation time, zoom value or export geometry.
+Opening or closing a panel at Fit connects the old and new placements
+with a uniform scale and translation. While the grip moves, the existing
+canvas keeps rendering at its original resolution. Each frame scales
+that canvas about its center by the ratio of the new and original Fit
+scales. The renderer resizes once when the panel settles. The limits
+reserve preview space based on the available height and width. They are
+editor layout choices, independent of the minimum size for a published
+mark. Resizing never samples painted bounds or edits the model, playback
+clock, selected zoom or export geometry.
 
 The compact 100% fit reserves the height of the visible style switcher.
 The percentage menu occupies the header, so it takes no space from the

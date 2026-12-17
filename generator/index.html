@@ -17,7 +17,7 @@
   <link rel="preload" href="assets/fonts/RPIGeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link href="css/style.css?v=20261217-artemis-arrows" rel="stylesheet" type="text/css" />
   <link href="css/editor-accessibility.css?v=20261217-artemis-arrows" rel="stylesheet" type="text/css">
-  <link href="css/studio.css?v=20261217-artemis-arrows" rel="stylesheet">
+  <link href="css/studio.css?v=20261217-panel-size" rel="stylesheet">
   <script src="js/utils/editorAccessibility.js?v=20261110-larger-controls-release"></script>
   <link href="css/page-entrance.css?v=20261104-letter-resolve" rel="stylesheet" type="text/css">
   <script src="js/utils/asciiEntrance.js?v=20261110-combined-brand-refinement"></script>
@@ -135,6 +135,7 @@
         <div id="save-menu" class="save-menu export_menu hidden" role="dialog" aria-label="Export asset">
           <div class="studio_mobile studio_export-heading">
             <h2>Export</h2>
+            <button id="studio-export-grip" class="studio_grip" type="button" aria-label="Expand panel" aria-controls="export-scroll"></button>
             <button id="studio-export-close" type="button">Done</button>
           </div>
           <div id="export-scroll" class="export_scroll">
@@ -267,7 +268,7 @@
     <aside id="app-sidebar" class="app-sidebar" data-page-entrance role="region" aria-label="Design Controls">
       <div id="studio-heading" class="mobile_controls-header">
         <h2 id="studio-title">Adjust</h2>
-        <button id="studio-grip" type="button" aria-label="Expand controls" aria-controls="sidebar-scroll"></button>
+        <button id="studio-grip" class="studio_grip" type="button" aria-label="Expand panel" aria-controls="sidebar-scroll"></button>
         <button id="mobile-controls-close" type="button">Done</button>
       </div>
       <div id="sidebar-scroll" class="sidebar-scroll">
@@ -1214,8 +1215,9 @@
   <script src="js/utils/secretIntro.js?v=20261103-intro-dropdown"></script>
   <script src="js/utils/keyboardShortcuts.js?v=20261111-menu-consistency"></script>
   <script src="js/utils/inputLimitFeedback.js?v=20261110-input-limit-feedback"></script>
-  <script src="js/utils/mobileStudio.js?v=20261217-mobile-viewport"></script>
-  <script src="js/main.js?v=20261217-mobile-viewport"></script>
+  <script src="js/utils/mobilePanelSize.js?v=20261217-panel-size"></script>
+  <script src="js/utils/mobileStudio.js?v=20261217-panel-size"></script>
+  <script src="js/main.js?v=20261217-panel-size"></script>
   <script src="js/utils/logoClipboard.js?v=20261209-current-bar-swatches"></script>
   <script src="js/drawing.js?v=20261209-download-all"></script>
   <script>

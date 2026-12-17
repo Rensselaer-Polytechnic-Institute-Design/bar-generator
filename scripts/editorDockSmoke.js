@@ -90,9 +90,84 @@ async function checkDock(browser, width, height, reducedMotion) {
   await page.close();
 }
 
+async function checkResizing(browser) {
+  const page = await browser.newPage({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 } });
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(base + '/generator/waveform/');
+  await ready(page);
+  const sidebar = page.locator('#app-sidebar');
+  const grip = page.locator('#studio-grip');
+  const menu = page.locator('#save-menu');
+  const exportGrip = page.locator('#studio-export-grip');
+  const height = panel => panel.evaluate(el => el.offsetHeight);
+  const settled = () => page.waitForFunction(() => !document.querySelector('[data-resizing]'));
+  const drag = async (button, dx, dy) => {
+    const box = await button.boundingBox();
+    assert.ok(box.width >= 44 && box.height >= 44);
+    const x = box.x + box.width / 2, y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx, y + dy, { steps: 5 });
+    await page.waitForFunction(() => document.querySelector('[data-resizing]'));
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+  };
+  await page.locator('#mobile-menu-toggle').tap();
+  await page.waitForFunction(() => !document.getElementById('app-sidebar').getAnimations().length);
+  const standard = await height(sidebar);
+  const dock = await page.locator('#studio-dock').boundingBox();
+  const pixelHeight = () => page.locator('#p5-container canvas').evaluate(el => el.height);
+  const initialPixels = await pixelHeight();
+  await drag(grip, 0, -67);
+  assert.equal(await height(sidebar), standard + 67);
+  assert.equal(await pixelHeight(), initialPixels, 'tracking must not reallocate the canvas');
+  await page.mouse.up();
+  await settled();
+  assert.equal(await height(sidebar), standard + 67, 'free release');
+  assert.ok(await pixelHeight() < initialPixels, 'commit the new canvas size on release');
+  for (const id of ['studio-color', 'studio-style', 'save-button']) {
+    await page.locator('#' + id).tap();
+    assert.equal(await height(id === 'save-button' ? menu : sidebar), standard + 67);
+  }
+  await drag(exportGrip, 0, 56);
+  assert.equal(await height(menu), standard + 11);
+  await page.mouse.up();
+  await settled();
+  assert.equal(await height(menu), standard, 'magnetic release');
+  await drag(exportGrip, 0, -55);
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  await settled();
+  assert.equal(await menu.evaluate(el => el.inert), false);
+  assert.equal(await height(menu), standard, 'Escape cancels the drag without closing Export');
+  await exportGrip.press('ArrowUp');
+  await settled();
+  assert.equal(await height(menu), standard + 16);
+  await exportGrip.press('End');
+  await settled();
+  assert.ok((await page.locator('.canvas-viewport').boundingBox()).height >= 170);
+  assert.deepEqual(await page.locator('#studio-dock').boundingBox(), dock);
+  await exportGrip.tap();
+  await settled();
+  assert.equal(await height(menu), standard + 16, 'tap restores custom size');
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.waitForFunction(() => document.getElementById('save-menu').offsetWidth === 400);
+  await drag(exportGrip, 51, 0);
+  await page.mouse.up();
+  await settled();
+  assert.equal(await menu.evaluate(el => el.offsetWidth), 349);
+  await page.locator('#studio-color').tap();
+  assert.equal(await sidebar.evaluate(el => el.offsetWidth), 349);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForFunction(size => document.getElementById('app-sidebar').offsetHeight === size, standard + 16);
+  assert.equal(await page.evaluate(() => scrollX + scrollY), 0);
+  console.log(engine, 'resize tracking, magnets, keyboard, tool switches and rotation passed');
+  await page.close();
+}
+
 (async () => {
   const browser = await ({ chromium, webkit }[engine]).launch();
   try {
+    await checkResizing(browser);
     await checkDock(browser, 390, 844, 'no-preference');
     await checkDock(browser, 844, 390, 'no-preference');
     await checkDock(browser, 320, 568, 'reduce');

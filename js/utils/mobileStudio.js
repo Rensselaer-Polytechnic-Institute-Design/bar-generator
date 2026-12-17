@@ -160,6 +160,7 @@ window.MobileStudio = (() => {
     function setCompact(value) {
       if (compact === value) return;
       compact = value;
+      panelSize.setCompact(value);
       more.open = false;
       choices.replaceChildren();
       styleRows = null;
@@ -169,7 +170,6 @@ window.MobileStudio = (() => {
       cancelDrag();
       cancelMotion();
       delete sidebar.dataset.panel;
-      delete sidebar.dataset.tall;
       if (sidebar.hasAttribute('data-fixed')) info.open = false;
       delete sidebar.dataset.fixed;
       // Keep tab order matched to the visible order in both layouts.
@@ -213,13 +213,14 @@ window.MobileStudio = (() => {
       ], 370);
     }
 
-    function setTall(tall) {
-      sidebar.toggleAttribute('data-tall', tall);
-      grip.setAttribute('aria-label', tall ? 'Reduce controls height' : 'Expand controls');
-    }
+    const panelSize = MobilePanelSize.create({
+      grips: [grip, byId('studio-export-grip')], viewer, dock: byId('studio-dock'),
+      portrait, reduced, resize, stopMotion: cancelMotion
+    });
 
     function toggle(panel, opener) {
       if (!compact) return;
+      panelSize.sync();
       const previous = active;
       const next = panel === previous ? null : panel || (previous ? null : 'adjust');
       const fromExport = previous === 'export';
@@ -239,7 +240,6 @@ window.MobileStudio = (() => {
 
       if (next && !toExport) {
         returnFocus = opener || tools[next];
-        if (!previous) setTall(false);
         sidebar.dataset.panel = next;
         if (next !== 'adjust') buildChoices(next === 'style' ? styleSelect : colorModeSelect);
         syncSelection();
@@ -274,17 +274,8 @@ window.MobileStudio = (() => {
         const delta = panelOrder.indexOf(next) - panelOrder.indexOf(previous);
         const fixed = next === 'adjust' && sidebar.hasAttribute('data-fixed');
         const content = toExport ? exportScroll : fixed ? footer : scroller;
-        // Keep list centering relative to the destination height. Otherwise
-        // the taller Export sheet clamps scrollTop during the return trip.
-        const list = next === 'color' || next === 'style';
-        const bounds = list ? { maxHeight: scroller.clientHeight + 'px' } : {};
-        if (changesSheet && portrait.matches) {
-          const incoming = toExport ? exportMenu : sidebar;
-          const height = incoming.getBoundingClientRect().height;
-          animate(incoming, [{ height: offset.height + 'px' }, { height: height + 'px' }]);
-        }
-        animate(content, [{ ...bounds, opacity: 0.2, transform: 'translateX(' + Math.sign(delta) * 20 + 'px)' },
-          { ...bounds, opacity: 1, transform: 'none' }], 240);
+        animate(content, [{ opacity: 0.2, transform: 'translateX(' + Math.sign(delta) * 20 + 'px)' },
+          { opacity: 1, transform: 'none' }], 240);
       } else if (!toExport) {
         const rest = sidebar.getBoundingClientRect();
         const delta = portrait.matches ? offset.top - rest.top : offset.left - rest.left;
@@ -322,54 +313,33 @@ window.MobileStudio = (() => {
       animate(name, [{ opacity: 0, translate: direction * 18 + 'px 0' }, { opacity: 1, translate: 'none' }], 260);
     }
 
-    function expand(tall) {
-      const top = sidebar.getBoundingClientRect().top;
-      stop(sidebar);
-      cancelDrag();
-      changeLayout(() => setTall(tall));
-      const delta = top - sidebar.getBoundingClientRect().top;
-      animate(sidebar, [{ transform: 'translateY(' + delta + 'px)' }, { transform: 'none' }]);
-    }
-
     function cancelDrag() {
       drag = null;
-      sidebar.style.removeProperty('transform');
       name.style.removeProperty('translate');
     }
 
-    // Only these two handles capture gestures. Native list scrolling, ranges,
-    // text editing and the two-finger canvas viewer keep their own events.
-    function bindHandle(handle, vertical) {
+    // Keep the horizontal style gesture separate from the panel grips.
+    function bindSwitcher(handle) {
       let suppressClick = false;
       handle.addEventListener('pointerdown', event => {
-        if (!event.isPrimary || event.button !== 0 || drag || (vertical && !portrait.matches)) return;
+        if (!event.isPrimary || event.button !== 0 || drag) return;
         suppressClick = false;
-        const start = vertical ? event.clientY : event.clientX;
-        drag = { id: event.pointerId, start, distance: 0 };
+        drag = { id: event.pointerId, start: event.clientX, distance: 0 };
         handle.setPointerCapture(event.pointerId);
       });
       handle.addEventListener('pointermove', event => {
         if (event.pointerId !== drag?.id) return;
-        const delta = (vertical ? event.clientY : event.clientX) - drag.start;
+        const delta = event.clientX - drag.start;
         if (Math.abs(delta) < 6 && !suppressClick) return;
         suppressClick = true;
         drag.distance = delta;
-        if (reduced.matches) return;
-        if (vertical) {
-          stop(sidebar);
-          sidebar.style.transform = 'translateY(' + Math.max(-24, delta < 0 ? delta / 4 : delta) + 'px)';
-        } else name.style.translate = Math.sign(delta) * Math.min(52, Math.abs(delta) * 0.6) + 'px 0';
+        if (!reduced.matches) name.style.translate = Math.sign(delta) * Math.min(52, Math.abs(delta) * 0.6) + 'px 0';
       });
       handle.addEventListener('pointerup', event => {
         if (event.pointerId !== drag?.id) return;
         const delta = drag.distance;
-        if (vertical && suppressClick) {
-          if (delta > 56) toggle();
-          else expand(delta < -28 || sidebar.hasAttribute('data-tall'));
-        } else {
-          cancelDrag();
-          if (!vertical && Math.abs(delta) > 34) step(-Math.sign(delta));
-        }
+        cancelDrag();
+        if (Math.abs(delta) > 34) step(-Math.sign(delta));
       });
       handle.addEventListener('lostpointercapture', event => {
         if (drag?.id === event.pointerId) cancelDrag();
@@ -382,9 +352,7 @@ window.MobileStudio = (() => {
       }, true);
     }
 
-    bindHandle(grip, true);
-    bindHandle(byId('studio-current'), false);
-    grip.addEventListener('click', () => expand(!sidebar.hasAttribute('data-tall')));
+    bindSwitcher(byId('studio-current'));
     byId('studio-current').addEventListener('click', event => toggle('style', event.currentTarget));
     byId('studio-previous').addEventListener('click', () => step(-1));
     byId('studio-next').addEventListener('click', () => step(1));
