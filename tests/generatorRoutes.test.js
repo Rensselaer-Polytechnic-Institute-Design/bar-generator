@@ -11,15 +11,15 @@ describe('generator route utils', () => {
   test('normalizes legacy and unknown style values safely', () => {
     expect(normalizeStyleValue('staff')).toBe('solid');
     expect(normalizeStyleValue('music')).toBe('solid');
-    expect(normalizeStyleValue('graph')).toBe('graph');
-    expect(normalizeStyleValue('truss')).toBe('truss');
+    expect(normalizeStyleValue('graph')).toBe('solid');
+    expect(normalizeStyleValue('truss')).toBe('solid');
     expect(normalizeStyleValue('matrix')).toBe('solid');
     expect(normalizeStyleValue('not-a-style')).toBe('solid');
   });
 
   test('parses generator style routes and defaults bare generator paths to solid', () => {
     expect(getGeneratorRouteStyleFromPathname('/generator/ticker/')).toBe('ticker');
-    expect(getGeneratorRouteStyleFromPathname('/repo/generator/neural-network/')).toBe('neural-network');
+    expect(getGeneratorRouteStyleFromPathname('/repo/generator/neural-network/')).toBe('solid');
     expect(getGeneratorRouteStyleFromPathname('/repo/generator/index.html')).toBe('solid');
     expect(getGeneratorRouteStyleFromPathname('/')).toBeNull();
   });
@@ -51,7 +51,7 @@ describe('generator route utils', () => {
     expect(getLegacyGeneratorRedirectUrl('/repo/generator/index.html', '?style=unknown&colorMode=white')).toBe('/repo/generator/solid/?colorMode=white');
     expect(getLegacyGeneratorRedirectUrl('/repo/generator/ticker/index.html', '?style=waveform&colorMode=red')).toBe('/repo/generator/ticker/?colorMode=red');
     expect(getLegacyGeneratorRedirectUrl('/repo/generator/music/', '?style=staff')).toBe('/repo/generator/solid/');
-    expect(getLegacyGeneratorRedirectUrl('/repo/generator/graph/', '?graphText=RPI')).toBe(null);
+    expect(getLegacyGeneratorRedirectUrl('/repo/generator/graph/', '?graphText=RPI')).toBe('/repo/generator/solid/?graphText=RPI');
   });
   test('retains imported motion speed and direction through legacy routes', () => {
     expect(hasGeneratorQueryState('?rulerSpeed=5')).toBe(true);
@@ -62,8 +62,11 @@ describe('generator route utils', () => {
 
 });
 
-test.each(['lines', 'point-connect', 'gradient', 'music', 'staff'])('unavailable %s links recover to Solid and keep theme state', style => {
+test.each(['lines', 'point-connect', 'gradient', 'music', 'staff', 'graph', 'truss', 'neural-network', 'well-modes', 'rabi'])('unavailable %s links recover to Solid and keep theme state', style => {
   expect(normalizeStyleValue(style)).toBe('solid');
+  const { getPagesFallbackRedirectUrl } = require('../js/utils/pagesFallback');
+  expect(getPagesFallbackRedirectUrl('/repo/generator/' + style + '/', '?colorMode=white', { hostname: 'example.github.io' }))
+    .toBe('/repo/generator/solid/?colorMode=white');
   expect(getLegacyGeneratorRedirectUrl(`/repo/generator/${style}/`, '?colorMode=gray-on-black'))
     .toBe('/repo/generator/solid/?colorMode=gray-on-black');
   expect(getLegacyGeneratorRedirectUrl('/repo/', `?style=${style}&colorMode=white`))

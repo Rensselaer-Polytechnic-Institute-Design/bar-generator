@@ -6,7 +6,7 @@ const browserName = process.env.RPI_BROWSER || 'chromium';
 const base = process.env.RPI_SITE_URL || 'http://127.0.0.1:8000';
 const evidence = process.env.RPI_ZOOM_EVIDENCE;
 const styles = ['solid', 'ruler', 'ticker', 'binary', 'waveform', 'circles', 'numeric', 'morse',
-  'circles-gradient', 'nucleotide', 'grid', 'well-modes', 'rabi', 'neural-network',
+  'circles-gradient', 'nucleotide', 'grid', 'lunar',
   'triangle-grid', 'triangles', 'fibonacci-sequence', 'union', 'wave-quantum', 'runway'];
 
 async function inspect(page) {
@@ -108,6 +108,22 @@ async function main() {
       await page.locator('#style-select').evaluate((select, value) => {
         select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })); noLoop();
       }, style);
+      if (style === 'lunar') {
+        // Artemis uses a separate vector overlay, outside the WebGL pixels.
+        await page.waitForFunction(() => isLunarBarVectorPreviewReady());
+        const vector = page.locator('[data-lunar-vector-preview] > svg');
+        for (const level of [1, 4, 1]) {
+          const expected = await page.evaluate(level => {
+            setZoomLevel(level, { immediate: true });
+            draw();
+            return RPI_LOGO_GEOMETRY.width * getRenderedResponsiveLogoScale() * level;
+          }, level);
+          const box = await vector.boundingBox();
+          assert.ok(Math.abs(box.width - expected) < 1);
+          assert.ok(Math.abs(box.height - expected * 36 / 500) < 1);
+        }
+        continue;
+      }
       for (const zoom of [1, 4, 1]) {
         await page.evaluate(zoom => setZoomLevel(zoom, { immediate: true }), zoom);
         await check();
@@ -128,7 +144,7 @@ async function main() {
     // Actual buttons, percent entry, wheel and Fit follow the same renderer path.
     const zoom = page.locator('#zoom-controls summary');
     await zoom.click();
-    assert.deepEqual(await page.locator('#zoom-menu > button').evaluateAll(buttons =>
+    assert.deepEqual(await page.locator('#zoom-menu > button:not([hidden])').evaluateAll(buttons =>
       buttons.map(button => Number(button.dataset.zoom || 100))), [25, 50, 100, 200, 400]);
     for (const level of [50, 25, 50, 100, 200, 400]) {
       const current = await page.evaluate(() => zoomLevel * 100);
@@ -201,7 +217,7 @@ async function main() {
       await fs.writeFile(`${evidence}/${browserName}-zoom-results.json`, JSON.stringify(results, null, 2));
       await page.screenshot({ path: `${evidence}/${browserName}-zoom-fit.png` });
     }
-    console.log(`${browserName}: ${results.length} zoom pixel checks passed across ${styles.length} styles and 7 themes.`);
+    console.log(`${browserName}: ${results.length} zoom pixel checks plus Artemis vector bounds passed across ${styles.length} styles and 7 themes.`);
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

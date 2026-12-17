@@ -8,8 +8,7 @@ const rates = [0.25, 0.5, 1, 2, 4];
 async function checkSpeeds(page, touch) {
   for (const [style, prefix, original] of [
     ['triangle-grid', 'triangle-grid', 0.25], ['ticker', 'ticker', 0.4],
-    ['waveform', 'waveform', 0.3], ['wave-quantum', 'quantum', 1],
-    ['well-modes', 'well', 1], ['rabi', 'rabi', 1]
+    ['waveform', 'waveform', 0.3], ['wave-quantum', 'quantum', 1]
   ]) {
     await page.goto(base + '/generator/' + style + '/');
     await page.locator('canvas[data-preview-ready=true]').waitFor();

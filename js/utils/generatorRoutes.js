@@ -1,21 +1,15 @@
 (function (globalScope) {
+  // This allowlist governs every entry point. Retain the unpublished models
+  // and their wire IDs without exposing them in the editor.
   const AVAILABLE_STYLE_VALUES = new Set([
     'solid', 'ruler', 'ticker', 'binary', 'waveform', 'circles',
     'numeric', 'morse', 'nucleotide', 'circles-gradient', 'grid',
-    'neural-network', 'triangle-grid', 'triangles',
-    'fibonacci-sequence', 'union', 'wave-quantum', 'well-modes', 'rabi',
-    'runway', 'lunar', 'truss', 'graph'
+    'triangle-grid', 'triangles', 'fibonacci-sequence', 'union',
+    'wave-quantum', 'runway', 'lunar'
   ]);
-
-  // Availability for testing does not promote a bar into the Home catalog.
-  const UNDER_CONSTRUCTION_STYLE_VALUES = new Set(['graph', 'truss', 'well-modes', 'rabi']);
-
-  // The composer is retained in source, but no public entry may select it.
-  const UNAVAILABLE_STYLE_VALUES = new Set(['music']);
-
-  const ROUTABLE_STYLE_VALUES = new Set(
-    Array.from(AVAILABLE_STYLE_VALUES).filter(style => !UNAVAILABLE_STYLE_VALUES.has(style))
-  );
+  const UNDER_CONSTRUCTION_STYLE_VALUES = new Set(['graph', 'truss', 'neural-network', 'well-modes', 'rabi']);
+  const UNAVAILABLE_STYLE_VALUES = new Set(['music', ...UNDER_CONSTRUCTION_STYLE_VALUES]);
+  const ROUTABLE_STYLE_VALUES = new Set(AVAILABLE_STYLE_VALUES);
 
   const GENERATOR_QUERY_KEYS = new Set([
     'style',

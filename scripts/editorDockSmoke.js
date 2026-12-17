@@ -11,7 +11,7 @@ const errors = [];
 async function checkDock(browser, width, height, reducedMotion) {
   const page = await browser.newPage({ ...devices['iPhone 13'], viewport: { width, height }, reducedMotion });
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto(base + '/generator/well-modes/?colorMode=gold');
+  await page.goto(base + '/generator/wave-quantum/?colorMode=gold');
   await ready(page);
   const tap = id => page.locator('#' + id).tap();
   const expanded = () => page.locator('[data-studio-tool][aria-expanded=true]').evaluateAll(nodes => nodes.map(n => n.id));
@@ -109,7 +109,9 @@ async function checkResizing(browser) {
     await page.mouse.down();
     await page.mouse.move(x + dx, y + dy, { steps: 5 });
     await page.waitForFunction(() => document.querySelector('[data-resizing]'));
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+    // Wait for a deliberate hold so these measurements test fine placement
+    // independent of the varying input rates of the browser drivers.
+    await page.waitForTimeout(150);
   };
   await page.locator('#mobile-menu-toggle').tap();
   await page.waitForFunction(() => !document.getElementById('app-sidebar').getAnimations().length);
@@ -119,10 +121,13 @@ async function checkResizing(browser) {
   const initialPixels = await pixelHeight();
   await drag(grip, 0, -67);
   assert.equal(await height(sidebar), standard + 67);
+  const tracking = await page.locator('#zoom-percent').innerText();
+  assert.notEqual(tracking, '100%');
   assert.equal(await pixelHeight(), initialPixels, 'tracking must not reallocate the canvas');
   await page.mouse.up();
   await settled();
   assert.equal(await height(sidebar), standard + 67, 'free release');
+  assert.equal(await page.locator('#zoom-percent').innerText(), tracking);
   assert.ok(await pixelHeight() < initialPixels, 'commit the new canvas size on release');
   for (const id of ['studio-color', 'studio-style', 'save-button']) {
     await page.locator('#' + id).tap();
@@ -144,7 +149,15 @@ async function checkResizing(browser) {
   assert.equal(await height(menu), standard + 16);
   await exportGrip.press('End');
   await settled();
-  assert.ok((await page.locator('.canvas-viewport').boundingBox()).height >= 170);
+  assert.equal((await page.locator('.canvas-viewport').boundingBox()).height, 148);
+  const fitted = await page.locator('#zoom-percent').innerText();
+  assert.match(fitted, /^5[0-9]%$/);
+  await page.locator('#zoom-controls summary').tap();
+  await page.locator('[data-zoom="100"]').tap();
+  assert.equal(await page.locator('#zoom-percent').innerText(), '100%');
+  await page.locator('#zoom-controls summary').tap();
+  await page.locator('#zoom-reset-btn').tap();
+  assert.equal(await page.locator('#zoom-percent').innerText(), fitted);
   assert.deepEqual(await page.locator('#studio-dock').boundingBox(), dock);
   await exportGrip.tap();
   await settled();
@@ -160,7 +173,26 @@ async function checkResizing(browser) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForFunction(size => document.getElementById('app-sidebar').offsetHeight === size, standard + 16);
   assert.equal(await page.evaluate(() => scrollX + scrollY), 0);
-  console.log(engine, 'resize tracking, magnets, keyboard, tool switches and rotation passed');
+  for (const id of [...tools, 'save-button']) {
+    const button = page.locator('#' + id);
+    if (await button.getAttribute('aria-expanded') !== 'true') await button.tap();
+    const exporting = id === 'save-button';
+    const panel = exporting ? menu : sidebar;
+    const handle = exporting ? exportGrip : grip;
+    await page.waitForFunction(el => !el.getAnimations().length, await panel.elementHandle());
+    const previous = await height(panel);
+    await drag(handle, 0, previous - 90);
+    assert.ok(Math.abs((await panel.boundingBox()).y - (dock.y - 90)) < 2);
+    await page.mouse.up();
+    await settled();
+    assert.equal(await button.getAttribute('aria-expanded'), 'false');
+    assert.equal(await page.locator('#zoom-percent').innerText(), '100%');
+    assert.equal(await page.evaluate(() => document.activeElement.id), id);
+    await button.tap();
+    assert.equal(await height(panel), previous, 'dismissal preserves last usable size');
+    await button.tap();
+  }
+  console.log(engine, 'resize, zoom, drag dismissal, magnets, keyboard, tool switches and rotation passed');
   await page.close();
 }
 

@@ -16,6 +16,12 @@ An oversized edit removes the old code while keeping the inputs in the
 editor. Shorten them before reloading, or export an image. Existing query
 and version 1 addresses are still readable. Music stays unavailable.
 
+The editor also omits Neural Network, Well Modes, Rabi, Truss and Data
+Graph. Their version 2 indexes (11, 17, 18, 21 and 22 respectively) stay
+reserved. A valid old design for one of these styles opens Solid and
+keeps compatible color settings. The editor cannot create new codes for
+these styles. The same recovery applies to local state and legacy links.
+
 An embedded editor waits for a compatible direct parent at the Brand Hub
 origin. During development a loopback parent can pair with a loopback
 editor. Other embeds retain the file actions alone. The parent owns its
@@ -44,15 +50,16 @@ bits select the style's fields. An unset bit uses the corresponding frozen
 default in `js/utils/shareState.js`. Keep style order, field order and
 defaults stable. Use a new version for incompatible changes.
 
-Only the selected style's controls are included. Hidden graph series and
-the inactive Numeric source are omitted. Labels from older named documents
+Only the selected style's controls are included. The inactive Numeric
+source is omitted. Labels from older named documents
 do not enter the code. Restored controls still pass through validation,
 text filtering and the existing motion preferences. The explicit code
 limit cannot guarantee a successful redirect through every intermediary.
 
 Run `scripts/designLinkSmoke.js` for the synthetic cross-origin parent and
 `scripts/designLinkStandaloneSmoke.js` for schema coverage, restored
-artwork, oversized data and keyboard and mobile interactions. Use the
+artwork, unpublished links and keyboard and mobile interactions.
+The unit suite covers oversized data. Use the
 [RPI_SITE_URL examples](../README.md) and set `RPI_BROWSER` to `chromium`
 or `webkit`. The native share and clipboard calls in these tests are
 simulated. See [embedded export compatibility](frontify_exports.md).

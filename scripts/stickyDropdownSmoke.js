@@ -25,11 +25,10 @@ const evidence = process.env.RPI_EVIDENCE_DIR || '/tmp/rpi-sticky-themes';
           return { top: box.top, bottom: box.bottom, height: box.height, opacity: style.opacity, background: style.backgroundColor };
         }) };
     });
-    for (const theme of ['black', 'white', 'red', 'blue', 'gold', 'silver', 'gray', 'lunar']) {
+    for (const theme of ['black', 'white', 'white-on-red', 'blue', 'gold', 'silver', 'gray', 'lunar']) {
       if (theme === 'lunar') {
         await page.selectOption('#style-select', 'lunar', { force: true });
       }
-      // Legacy/query state can restore secondary themes, whose new selection is disabled.
       await page.locator('#color-mode-select').evaluate((select, theme) => {
         select.value = theme; select.dispatchEvent(new Event('change', { bubbles: true }));
       }, theme);
@@ -69,7 +68,7 @@ const evidence = process.env.RPI_EVIDENCE_DIR || '/tmp/rpi-sticky-themes';
         assert.ok(bounds.y + bounds.height <= state.top + state.height + 1);
       }
       await page.keyboard.press('Enter');
-      assert.equal(await page.inputValue('#color-mode-select'), theme, 'Coming soon cannot be selected');
+      assert.equal(await page.inputValue('#color-mode-select'), 'gray');
       await page.keyboard.press('Escape');
     }
     // Every grouped selector uses the shared section behavior. Style samples
@@ -81,8 +80,9 @@ const evidence = process.env.RPI_EVIDENCE_DIR || '/tmp/rpi-sticky-themes';
       await styleTrigger.click(); await page.keyboard.press('Home');
       const styleMenu = page.locator('#style-select-options');
       assert.deepEqual(await styleMenu.locator('.custom-option-group-label').allTextContents(),
-        ['Dynamic', 'Static', 'Organizations', 'Special', 'Under Construction']);
-      assert.equal(await styleMenu.locator('.select_style-preview').count(), 21);
+        ['Dynamic', 'Static', 'Organizations', 'Special']);
+      const count = await styleMenu.locator('.select_style-preview').count();
+      assert.equal(count, 18);
       const styleScroll = styleMenu.locator('.custom-select-options-scroll');
       const max = await styleScroll.evaluate(viewport => viewport.scrollHeight - viewport.clientHeight);
       for (const position of [...Array.from({ length: Math.ceil(max / 24) }, (_, i) => i * 24), max, 0]) {
@@ -103,34 +103,35 @@ const evidence = process.env.RPI_EVIDENCE_DIR || '/tmp/rpi-sticky-themes';
         }
       }
       await page.keyboard.press('Home');
-      for (let i = 0; i < 23; i++) {
+      for (let i = 1; i < count; i++) {
         await page.keyboard.press('ArrowDown');
         const active = await styleTrigger.getAttribute('aria-activedescendant');
         const row = await page.locator(`#${active}`).boundingBox();
         const box = await styleScroll.boundingBox();
         assert.ok(row.y >= box.y + 27 && row.y + row.height <= box.y + box.height + 1, active);
       }
-      assert.equal(await styleMenu.locator('.is-active').getAttribute('data-value'), 'truss');
+      assert.equal(await styleMenu.locator('.is-active').getAttribute('data-value'), 'lunar');
       await page.screenshot({ path: `${evidence}/${engine}-styles-${viewport.height}.png` });
       await page.keyboard.press('Enter');
-      assert.equal(await page.inputValue('#style-select'), 'solid');
+      assert.equal(await page.inputValue('#style-select'), 'lunar');
       await page.keyboard.press('Escape');
     }
-    // Narrow desktop pointer remains usable; actual touch retains native select.
-    await page.selectOption('#style-select', 'solid', { force: true });
-    await page.setViewportSize({ width: 320, height: 568 });
-    await page.locator('#mobile-menu-toggle').click();
-    await trigger.click(); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter');
-    assert.equal(await page.inputValue('#color-mode-select'), 'white');
-    await page.screenshot({ path: `${evidence}/${engine}-narrow.png` });
-    const mobile = await browser.newPage({ ...devices['iPhone 13'], viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
-    await mobile.goto(`${base}/generator/solid/`); await mobile.waitForFunction(() => window.barShareController);
-    await mobile.locator('#mobile-menu-toggle').tap();
-    assert.equal(await mobile.locator('#color-mode-select').isVisible(), true);
-    assert.equal(await mobile.locator('#color-mode-select + button').isVisible(), false);
-    await mobile.selectOption('#color-mode-select', 'red');
-    assert.equal(await mobile.inputValue('#color-mode-select'), 'red');
+    // The compact picker is shared between small windows and touch screens.
+    for (const touch of [false, true]) {
+      const compact = await browser.newPage({ ...(touch ? devices['iPhone 13'] : {}),
+        viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
+      await compact.goto(base + '/generator/solid/');
+      await compact.waitForFunction(() => window.barShareController);
+      const choose = selector => touch ? compact.locator(selector).tap() : compact.locator(selector).click();
+      await choose('#studio-style');
+      assert.equal(await compact.locator('#studio-choices [data-choice]').count(), 18);
+      await choose('#studio-color');
+      await choose('[data-choice="white-on-red"]');
+      assert.equal(await compact.inputValue('#color-mode-select'), 'white-on-red');
+      if (touch) await compact.screenshot({ path: evidence + '/' + engine + '-narrow.png' });
+      await compact.close();
+    }
     assert.deepEqual(errors, []);
-    console.log(`${engine}: sticky section push/return, opaque backing in eight themes, five style sections, previews, keyboard visibility, disabled choices, repeated opening, short/narrow and native touch passed`);
+    console.log(`${engine}: sticky section push/return, opaque backing in eight themes, four style sections, previews, keyboard visibility, repeated opening, short/narrow and touch passed`);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

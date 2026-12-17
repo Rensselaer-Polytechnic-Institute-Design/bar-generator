@@ -1,87 +1,6 @@
 (function (globalScope) {
-  const AVAILABLE_STYLE_VALUES = new Set([
-    'solid', 'ruler', 'ticker', 'binary', 'waveform', 'circles',
-    'numeric', 'morse', 'circles-gradient', 'gradient', 'grid',
-    'lines', 'point-connect', 'neural-network', 'triangle-grid', 'triangles',
-    'fibonacci-sequence', 'union', 'wave-quantum', 'well-modes', 'rabi',
-    'runway', 'lunar', 'truss', 'graph'
-  ]);
-
-  const UNAVAILABLE_STYLE_VALUES = new Set([
-  ]);
-
-  const ROUTABLE_STYLE_VALUES = new Set(
-    Array.from(AVAILABLE_STYLE_VALUES).filter(style => !UNAVAILABLE_STYLE_VALUES.has(style))
-  );
-
-  const GENERATOR_QUERY_KEYS = new Set([
-    'style',
-    'colorMode',
-    'wellN1', 'wellN2', 'wellPopulation', 'wellPhase', 'wellSpeed', 'wellReverse',
-    'rabiDetuning', 'rabiSpan', 'rabiPhase', 'rabiSpeed', 'rabiReverse',
-    'binaryText',
-    'morseText',
-    'numericSource',
-    'numericFormula',
-    'numericValue',
-    'numericMode',
-    'circlesGradientVariant', 'circlesGradientColumns', 'circlesGradientRows', 'circlesGradientSize',
-    'circlesGradientContrast', 'circlesGradientStagger', 'circlesGradientReverse',
-    'gradientVariant', 'gradientSpeed', 'gradientReverse',
-    'gridVariant',
-    'linesVariant',
-    'pointConnectVariant',
-    'neuralNetworkHiddenLayers', 'neuralNetworkUnits', 'neuralNetworkInput',
-    'neuralNetworkSeed', 'neuralNetworkConnectivity', 'neuralNetworkActivation',
-    'triangleGridVariant', 'triangleGridRows', 'triangleGridDensity', 'triangleGridStroke', 'triangleGridStagger',
-    'triangleGridLoop', 'triangleGridSpeed',
-    'trianglesVariant',
-    'rulerRepeats',
-    'rulerUnits',
-    'rulerThickness',
-    'rulerSpeed', // Legacy URLs still route to the static Ruler.
-    'rulerReverse',
-    'tickerRepeats',
-    'tickerRatio',
-    'tickerWidthRatio',
-    'tickerSpeed',
-    'tickerReverse',
-    'waveformType',
-    'waveformFrequency', // Read-only legacy migration.
-    'waveformNote',
-    'waveformSpeed',
-    'waveformReverse',
-    'waveformSnap',
-    'waveformEnvelope',
-    'waveformEnvelopeType',
-    'waveformEnvelopeWaves',
-    'waveformEnvelopeCenter',
-    'waveformEnvelopeBipolar',
-    'circlesFill',
-    'circlesDensity',
-    'circlesSizeVariation',
-    'trussFamily',
-    'trussSegments',
-    'trussThickness',
-    'trussDepth',
-    'staffNotes',
-    'staffTempo',
-    'staffInstrument',
-    'staffNoteShape',
-    'staffReverb',
-    'staffTremolo',
-    'pulseText',
-    'pulseIntensity',
-    'graphData', 'graphData2', 'graphData3', 'graphData4', 'graphData5',
-    'graphSource', 'graphVariant', 'graphDomain', 'graphWeight',
-    'graphText',
-    'graphText2',
-    'graphText3',
-    'graphText4',
-    'graphText5',
-    'graphMulti',
-    'graphScale'
-  ]);
+  const { normalizeStyleValue, hasGeneratorQueryState } = typeof module !== 'undefined' && module.exports
+    ? require('./generatorRoutes') : globalScope.GeneratorRoutes;
 
   const ROOT_SITE_SEGMENTS = new Set([
     'generator',
@@ -98,12 +17,6 @@
     '404.html',
     '.nojekyll'
   ]);
-
-  function normalizeStyleValue(style) {
-    if (style === 'staff') return 'solid';
-    if (style === 'matrix') return 'solid';
-    return ROUTABLE_STYLE_VALUES.has(style) ? style : 'solid';
-  }
 
   function normalizePathname(pathname) {
     const value = typeof pathname === 'string' && pathname ? pathname : '/';
@@ -162,11 +75,6 @@
       basePath,
       relativePath: relativePath.startsWith('/') ? relativePath : `/${relativePath}`
     };
-  }
-
-  function hasGeneratorQueryState(search) {
-    const params = toSearchParams(search);
-    return Array.from(params.keys()).some(key => GENERATOR_QUERY_KEYS.has(key));
   }
 
   function getGeneratorFallbackUrl(basePath, relativeParts, search) {

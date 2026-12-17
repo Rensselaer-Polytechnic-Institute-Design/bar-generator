@@ -641,7 +641,9 @@ img {
     --launcher-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .marquee_scene { visibility: hidden; pointer-events: none; }
+  .launcher_index::-webkit-scrollbar { display: none; }
   .launcher_index:not([hidden]) {
+    scrollbar-width: none;
     display: block;
     z-index: 1;
     position: absolute;

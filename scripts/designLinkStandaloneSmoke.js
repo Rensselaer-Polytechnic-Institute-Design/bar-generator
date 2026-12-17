@@ -64,9 +64,7 @@ const hello = '#bar=2.AwAQWyJIRUxMTyJd';
       ['circles', { 'circles-density-slider': '37', 'color-mode-select': 'gold' }, { seed: 73219 }],
       ['ticker', { 'ticker-motion-toggle': false, 'ticker-reverse-toggle': true }, { phase: 0.375 }],
       ['wave-quantum', { 'quantum-phase': '0.375', 'quantum-motion-toggle': false }, {}],
-      ['well-modes', { 'well-phase': '0.625', 'well-motion-toggle': false }, {}],
-      ['rabi', { 'rabi-phase': '0.75', 'rabi-motion-toggle': false }, {}],
-      ['graph', { 'graph-source': 'custom', 'graph-data': '0, 455, 4', 'graph-multi-toggle': true, 'graph-data-2': '4, 6, 0' }, {}]
+      ['grid', { 'grid-variant-slider': '2' }, {}]
     ]) {
       await page.evaluate(({ style, controls, runtime }) => {
         const state = barShareController.capture();
@@ -87,23 +85,13 @@ const hello = '#bar=2.AwAQWyJIRUxMTyJd';
       assert.equal(await svg(reopened), before, style + ' SVG');
       console.log('PASS', engine, style, 'controls and captured SVG');
     }
-    const series = Array.from({ length: 170 }, (_, i) => '0.' + String(123456789012345 + i)).join(',');
-    await page.fill('#graph-data', series);
-    await page.fill('#graph-data-2', series);
-    await page.waitForURL(base + '/generator/graph/');
-    await page.locator('#save-button').click();
-    const last = await page.evaluate(() => window.copied);
-    await page.locator('#design-copy').click();
-    assert.match(await page.innerText('#design-status'), /too long/);
-    assert.equal(await page.evaluate(() => window.copied), last);
-    await page.keyboard.press('Escape');
-    assert.equal(await page.inputValue('#graph-data-2'), series);
-    await page.fill('#graph-data-2', '1,2,3');
-    await page.waitForURL(url => url.hash.startsWith('#bar=2.'));
-    await page.reload();
-    await ready(page);
-    assert.equal(await page.inputValue('#graph-data'), series);
-    assert.equal(await page.inputValue('#graph-data-2'), '1,2,3');
+    // Archived compact links, including the former large-data editor, are read-only fallbacks.
+    for (const index of [11, 17, 18, 21, 22]) {
+      await reopened.goto(base + '/generator/solid/#bar=2.' + Buffer.from([index, 0, 0]).toString('base64url'));
+      await ready(reopened);
+      await reopened.waitForFunction(() => document.getElementById('style-select').value === 'solid');
+      assert.equal(await reopened.locator('#style-select optgroup[label="Under Construction"]').count(), 0);
+    }
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto(base + '/generator/binary/' + hello);
     await ready(page);
@@ -143,6 +131,6 @@ const hello = '#bar=2.AwAQWyJIRUxMTyJd';
     await page.waitForTimeout(160);
     assert.equal(await page.evaluate(() => barShareController.capture().runtime.phase), phase);
     assert.deepEqual(errors, []);
-    console.log('PASS', engine, 'schema, routes, keyboard, large data, share cancellation, manual copy, fixed header');
+    console.log('PASS', engine, 'schema, routes, keyboard, unpublished links, share cancellation, manual copy, fixed header');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

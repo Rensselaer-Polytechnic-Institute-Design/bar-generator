@@ -1,4 +1,4 @@
-const { limits, snap } = require('../js/utils/mobilePanelSize');
+const { limits, snap, release } = require('../js/utils/mobilePanelSize');
 const { getFitLayout } = require('../js/utils/viewportZoom');
 
 test.each([
@@ -32,4 +32,17 @@ test('short viewports keep free travel between the magnets', () => {
   const bounds = limits(true, 320, 358, 16);
   const mid = Math.round((bounds.min + bounds.standard) / 2);
   expect(snap(mid, bounds)).toBe(mid);
+});
+
+test('size follows the hand, coasts after a flick and closes only on a deliberate pull', () => {
+  const bounds = limits(true, 390, 712, 16);
+  const { standard, min, max } = bounds;
+  expect(712 - max).toBe(148);
+  expect(release(standard + 40, 0.12, bounds)).toBe(standard + 40);
+  expect(release(standard + 40, 0.6, bounds)).toBeGreaterThan(standard + 40);
+  expect(release(max - 35, 2, bounds)).toBe(max);
+  expect(release(min + 30, -2, bounds)).toBe(min);
+  expect(release(min - 50, 0, bounds)).toBe(min);
+  expect(release(min - 50, -1.2, bounds)).toBe(0);
+  expect(release(min / 2, 0, bounds)).toBe(0);
 });

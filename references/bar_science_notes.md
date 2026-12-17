@@ -3,21 +3,27 @@
 The launcher's alphabetical list links each still to its generated settings.
 The editor's style thumbnails instead show the same default examples as
 the desktop picker. Changing a style uses the existing selection handler.
-Opening or closing a panel at Fit connects the old and new placements
-with a uniform scale and translation. While the grip moves, the existing
-canvas keeps rendering at its original resolution. Each frame scales
-that canvas about its center by the ratio of the new and original Fit
-scales. The renderer resizes once when the panel settles. The limits
-reserve preview space based on the available height and width. They are
-editor layout choices, independent of the minimum size for a published
-mark. Resizing never samples painted bounds or edits the model, playback
-clock, selected zoom or export geometry.
+At Fit, opening or closing a panel connects the two placements with
+uniform scaling and translation. The closed preview reserves space for
+the visible switcher and defines 100%. The zoom presets remain 25%, 50%,
+100%, 200% and 400% of that reference. Fit uses the ratio of the panel's
+available scale to the closed scale, capped at 100%. A resized panel
+preserves the user's magnification relative to Fit. The display clamps
+to 25–400% without accumulating rounding errors. Fit and 100% appear
+separately when the panel constrains the mark.
 
-The compact 100% fit reserves the height of the visible style switcher.
-The percentage menu occupies the header, so it takes no space from the
-design rectangle. The presets are 25%, 50%, 100%, 200% and 400% of the same fit.
-Smaller previews remain centered. The existing pan bounds apply when
-enlarged. All transformations are confined to the preview.
+The grip leaves a preview band based on the available width and height.
+These layout limits are independent of published logo minimums. While
+dragging, the existing canvas scales uniformly at its original resolution.
+The renderer resizes at rest. A smoothed release velocity adds bounded
+travel. A pause keeps fine adjustments in place away from the three
+magnetic stops. Pulling past the smallest stop can dismiss the tool.
+Reduced motion skips momentum and settling. These transformations leave
+the model, playback clock, fixed design area and export geometry intact.
+
+Data Graph, Neural Network, Rabi, Truss and Well Modes are unavailable
+in the public editor. Their science notes below describe the retained
+models. Ring Wavefunction remains available.
 
 ## Launcher snapshots — December 9, 2026
 

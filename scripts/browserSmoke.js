@@ -9,7 +9,7 @@ assert.ok(browserType, `Unsupported browser: ${browserName}`);
 const styles = [
   'solid', 'ruler', 'ticker', 'binary', 'waveform', 'circles', 'numeric',
   'morse', 'circles-gradient', 'grid',
-  'neural-network', 'triangle-grid', 'triangles', 'fibonacci-sequence',
+  'nucleotide', 'triangle-grid', 'triangles', 'fibonacci-sequence',
   'union', 'wave-quantum', 'runway', 'lunar'
 ];
 
