@@ -64,8 +64,10 @@
     const valid = typeof value === 'number' || (typeof value === 'string'
       && /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim()));
     const numericValue = valid ? Number(value) : NaN;
+    // Match the slider step so 0.25× Triangle Grid survives URLs and GIF capture.
+    const precision = limits === LOOP_SPEED_LIMITS['triangle-grid'] ? 2000 : 1000;
     return Number.isFinite(numericValue)
-      ? Math.round((clamp(numericValue, limits.min, limits.max) + Number.EPSILON) * 1000) / 1000 : limits.default;
+      ? Math.round((clamp(numericValue, limits.min, limits.max) + Number.EPSILON) * precision) / precision : limits.default;
   }
 
   // Share owners can migrate only these known legacy controls before strict

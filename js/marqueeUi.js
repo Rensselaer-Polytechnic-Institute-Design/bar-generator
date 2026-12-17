@@ -1238,8 +1238,6 @@ async function initMarqueeScene(samples, stream) {
   const reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   const motion = createMarqueeMotionPreference(() => window.localStorage, reducedMotion?.matches);
   const motionDescription = document.getElementById('marquee-motion-description');
-  const playback = document.getElementById('launcher-playback');
-  const view = document.getElementById('launcher-view');
   const index = document.getElementById('launcher-index');
 
   const rowStates = Array.from({ length: ROW_COUNT }, (_, index) => createRow(index));
@@ -1338,10 +1336,6 @@ async function initMarqueeScene(samples, stream) {
     // entrance or interactive opacity feedback; reduced motion still does.
     if (motion.reduced) window.PageEntrance?.cancel?.();
     handleResize();
-    if (playback) {
-      playback.hidden = motion.reduced || !index.hidden;
-      playback.setAttribute('aria-label', motion.paused ? 'Resume scrolling' : 'Pause scrolling');
-    }
     if (document.hidden || motion.paused || (index && !index.hidden)) {
       if (document.hidden) cancelInteractions();
       else rowStates.forEach(state => {
@@ -1368,14 +1362,16 @@ async function initMarqueeScene(samples, stream) {
     syncMotionPreference();
   }
   bindMarqueeMotionShortcut(document, togglePlayback);
-  playback?.addEventListener('click', togglePlayback);
 
   // The index uses the original stills and their own URLs. The moving lanes can
   // recycle tiles independently while each named link keeps its exact sample.
-  if (view && index) {
+  if (index) {
     const compact = window.matchMedia('(max-width: 900px), (pointer: coarse) and (max-width: 1100px)');
     const families = new Map(entries.map(entry => [entry.value, entry]));
-    function showIndex(show) {
+    function syncLauncher() {
+      const show = compact.matches;
+      if (show && panel?.hidePopover && panel.matches(':popover-open')) panel.hidePopover();
+      if (motionDescription) motionDescription.hidden = show;
       if (show && !index.childElementCount) {
         [...families.values()].sort((a, b) => a.label.localeCompare(b.label)).forEach(entry => {
           const link = document.createElement('a');
@@ -1394,18 +1390,10 @@ async function initMarqueeScene(samples, stream) {
       // The entrance plane spans the gallery, including the gaps between lanes.
       stage.parentElement.inert = show;
       stage.inert = show;
-      view.setAttribute('aria-expanded', String(show));
-      view.setAttribute('aria-label', show ? 'Show scrolling bars' : 'Browse by name');
       syncMotionPreference();
     }
-    view.hidden = false;
-    view.addEventListener('click', () => showIndex(index.hidden));
-    index.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { showIndex(false); view.focus(); }
-    });
-    compact.addEventListener('change', () => {
-      if (!compact.matches && !index.hidden) showIndex(false);
-    });
+    compact.addEventListener('change', syncLauncher);
+    syncLauncher();
   }
   window.addEventListener('storage', event => {
     if (event.key !== MARQUEE_MOTION_STORAGE_KEY || event.newValue !== 'paused') return;

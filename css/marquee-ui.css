@@ -633,49 +633,20 @@ img {
 }
 
 /* A stationary name index offers the same examples without chasing a lane. */
-.launcher_controls, .launcher_index { display: none; }
+.launcher_index { display: none; }
 @media (max-width: 900px), (pointer: coarse) and (max-width: 1100px) {
   :root {
-    --launcher-tools: calc(4.25rem + env(safe-area-inset-bottom, 0px));
     --launcher-inset: max(clamp(1rem, 4vw, 1.5rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
     --launcher-hairline: rgb(255 255 255 / 20%);
     --launcher-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .launcher_controls {
-    position: absolute;
-    inset: auto var(--launcher-inset) calc(0.75rem + env(safe-area-inset-bottom, 0px)) auto;
-    z-index: 2;
-    display: flex;
-    gap: 0.5rem;
-  }
-  .launcher_controls button:not([hidden]) {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: var(--control-radius);
-    color: inherit;
-    background: transparent;
-    border: 1px solid var(--launcher-hairline);
-    cursor: pointer;
-  }
-  .launcher_controls button[aria-expanded="true"],
-  .launcher_controls button:active { color: var(--rpi-black); background: var(--rpi-white); }
-  .launcher_controls button[aria-expanded="false"] .launcher_rows,
-  .launcher_controls button[aria-expanded="true"] .launcher_list,
-  [data-marquee-motion-paused="true"] .launcher_pause,
-  :root:not([data-marquee-motion-paused="true"]) .launcher_play { display: none; }
-  .marquee_scene, .launcher_index {
-    position: absolute;
-    inset: env(safe-area-inset-top, 0px) 0 var(--launcher-tools);
-  }
-  .marquee_scene { overflow: hidden; }
-  .marquee_scene[inert] { visibility: hidden; pointer-events: none; }
-  .marquee_scene .marquee_stage { --marquee-asset-width: min(76vw, 28rem); }
+  .marquee_scene { visibility: hidden; pointer-events: none; }
   .launcher_index:not([hidden]) {
     display: block;
     z-index: 1;
-    padding-inline: var(--launcher-inset);
+    position: absolute;
+    inset: 0;
+    padding: env(safe-area-inset-top, 0px) var(--launcher-inset) env(safe-area-inset-bottom, 0px);
     overflow-y: auto;
     overscroll-behavior: none;
     touch-action: pan-y pinch-zoom;
@@ -701,16 +672,13 @@ img {
   .launcher_index a:active { opacity: 0.62; }
   @media (hover: hover) and (pointer: fine) {
     .launcher_index a:hover::after { translate: 0.25rem 0; }
-    .launcher_controls button:hover { border-color: currentColor; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .launcher_index a::after { transition: translate 220ms var(--launcher-ease); }
     .launcher_index:not([hidden]) { animation: launcherView 300ms var(--launcher-ease); }
-    .marquee_stage:not([inert]) { animation: launcherView 320ms var(--launcher-ease); }
-    .launcher_controls button, .launcher_index a {
+    .launcher_index a {
       transition: scale 260ms var(--launcher-ease), opacity 160ms ease;
     }
-    .launcher_controls button:active { scale: 0.91; transition-duration: 70ms; }
     .launcher_index a:active { scale: 0.98; transition-duration: 70ms; }
     .bar_asset_wrap .bar_asset { transition: scale 320ms var(--launcher-ease), opacity 150ms ease; }
     .bar_asset_wrap.is-pressed .bar_asset { scale: 0.965; transition-duration: 85ms; }

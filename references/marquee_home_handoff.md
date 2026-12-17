@@ -13,6 +13,12 @@ uses its canonical reference treatment pending the existing contextual
 review. Fixed designs and the supplied Artemis vector keep their
 authored artwork.
 
+Compact layouts automatically show the alphabetical list of native links
+with matching sample stills. The marquee is inert there. Its automatic
+scrolling resumes on desktop if motion preferences allow it. The launcher
+has no view switch or pause buttons. Desktop keeps the accessible Space
+shortcut and respects reduced motion.
+
 Lanes keep a small offscreen buffer and shuffle the family order in
 successive blocks. Upcoming tiles receive another editor capture before
 coming into view. A visible tile retains its artwork and editor link
@@ -30,7 +36,7 @@ edge. The label fits in the gap and links to the sample's generator URL.
 A horizontal trackpad swipe dismisses the hover label and moves that lane,
 including its native momentum. After the lane settles, the title returns
 for the bar under the pointer. Click or tap a bar to open that sample in
-the generator. On touchscreens, swipe to browse the rows. Keyboard users Tab to Browse
+the generator. On wide touchscreens, swipe to browse a lane. Keyboard users Tab to Browse
 bar designs, use the left and right arrow keys to choose a sample, then
 press Enter. Escape dismisses the label.
 

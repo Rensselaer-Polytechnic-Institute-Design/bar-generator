@@ -68,13 +68,16 @@ async function verifyExportInvariant(browser) {
       }
       return { header, ...files };
     }
-    const fit = await capture(1), enlarged = await capture(4);
+    const fit = await capture(1), enlarged = await capture(4), reduced = await capture(0.25);
+    assert.equal(reduced.header, fit.header);
+    assert.ok(reduced.SVG.equals(fit.SVG));
+    assert.ok(reduced.PNG.equals(fit.PNG));
     assert.equal(enlarged.header, fit.header, 'inspection zoom must not alter header SVG geometry');
     assert.ok(enlarged.SVG.equals(fit.SVG), 'inspection zoom must not alter exported SVG');
     assert.ok(enlarged.PNG.equals(fit.PNG), 'inspection zoom must not alter exported PNG');
     assert.equal(fit.PNG.readUInt32BE(16), 1160);
     assert.equal(fit.PNG.readUInt32BE(20), 762);
-    console.log(`${browserName}: Triangle Grid Fit/400% header, SVG and 1160x762 PNG are identical at DPR 3.`);
+    console.log(`${browserName}: Triangle Grid 25%/Fit/400% header, SVG and 1160x762 PNG are identical at DPR 3.`);
   } finally { await page.close(); }
 }
 
@@ -125,7 +128,14 @@ async function main() {
     // Actual buttons, percent entry, wheel and Fit follow the same renderer path.
     const zoom = page.locator('#zoom-controls summary');
     await zoom.click();
-    for (let i = 0; i < 6; i++) await page.locator('#zoom-in-btn').click();
+    assert.deepEqual(await page.locator('#zoom-menu > button').evaluateAll(buttons =>
+      buttons.map(button => Number(button.dataset.zoom || 100))), [25, 50, 100, 200, 400]);
+    for (const level of [50, 25, 50, 100, 200, 400]) {
+      const current = await page.evaluate(() => zoomLevel * 100);
+      await page.locator(level < current ? '#zoom-out-btn' : '#zoom-in-btn').click();
+      assert.equal(await page.evaluate(() => zoomLevel * 100), level);
+      assert.equal(await page.locator('#zoom-out-btn').isDisabled(), level === 25);
+    }
     await check();
     await page.locator('#zoom-reset-btn').click();
     await zoom.click();
