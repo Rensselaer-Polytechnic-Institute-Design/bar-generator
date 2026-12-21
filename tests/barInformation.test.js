@@ -106,7 +106,7 @@ test('concise explanations retain scientific and approval qualifications', () =>
     morse: [/International Morse/, /relative timing/, /unsupported characters/, /Rejected text/],
     nucleotide: [/30–50 bases/, /not complete genes/],
     numeric: [/approximation/, /dots per column/, /decimal point/],
-    'wave-quantum': [/behave like waves/, /around a ring/, /only certain waves fit/, /combines three/, /three angles/, /shifts and loops/, /not a real particle’s path or measured data/],
+    'wave-quantum': [/behave like waves/, /around a ring/, /only certain waves fit/, /combines three/, /three angles/, /shifts and loops/],
     runway: [/painted markings on an airport runway/, /RPI Flying Club identity/],
     lunar: [/April 10, 2026/, /8:07 p.m. EDT/, /BOROMIR/, /Maeve Marshall/]
   };

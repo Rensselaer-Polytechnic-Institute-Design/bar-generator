@@ -1,22 +1,23 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-17",
-  "reviewer": "OpenAI GPT-6 via Codex, implementation and self-review",
+  "reviewedOn": "2026-12-21",
+  "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "f4a467a2d3da6a0b094eae87d53cd5abd6a4054127fd0afdd7c0a7c44e4ba9c9",
+  "changeFingerprint": "8ed2d611170632a9b24ab17f4dec418d3a7d84c27f1937897808c9596d2f4cf3",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "The editor offers 18 working examples. Five unpublished designs stay in source for further development. Adjusting the tool leaves room to see the actual mark throughout the gesture.",
+      "rationale": "Makes the Ring Wavefunction explanation simpler and more approachable so the pattern's underlying system is easy to grasp.",
       "sources": [
         "home",
         "about-our-brand",
-        "who-we-are"
+        "who-we-are",
+        "pattern"
       ]
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "The grip describes its direction, size and keyboard controls. Fit explains the space available and the percentage uses the full workspace as its reference. Kept the existing RPI naming, artwork descriptions and public style names.",
+      "rationale": "Owner-requested simplification of the Ring Wavefunction About card (42 words): removes the guitar-string analogy and the closing 'not a real particle's path or measured data' line. Remaining text is accurate (particles as waves, only certain waves fit on a ring, three combined, three angles of one wave that shifts and loops) and humble and relatable. The removed caveat stays documented in quantum_model.md.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -24,7 +25,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "The four compact tools share a grip, fixed heading, restrained momentum and magnetic stops. Pulling past the minimum closes the tool and restores focus. Reduced motion skips the coast and animation. Scroll fades remain without visible tracks. The Fit action separates from the five presets when the available scale changes. Uses existing RPIGeist type, light and dark surfaces, focus and touch controls.",
+      "rationale": "Only one About card's text content changes, inserted as textContent as before. Layout, colors, fonts, controls, keyboard access and reduced motion are unchanged.",
       "sources": [
         "design-principles",
         "color",
@@ -34,7 +35,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "Data Graph, Neural Network, Rabi, Truss and Well Modes are unavailable. Existing links and stored sessions for them recover to Solid. The five code indexes stay reserved. Only the live preview scales with panel size. This preserves the supplied geometry, 500 by 36 design area, colors, animation clock and export dimensions. Layout limits are separate from publication minimums. See references/bar_science_notes.md and references/share_links.md.",
+      "rationale": "Unchanged output: no file that computes, draws or exports a bar changes. The quantum model, display sampler, header and SVG/PNG/GIF exports are untouched.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -44,17 +45,17 @@
     },
     "media": {
       "status": "not-applicable",
-      "rationale": "The four review images are local WebKit captures of the existing Nucleotide artwork and editor. No new photography, illustration, audio, video or email content.",
+      "rationale": "No photography, video, seal, spirit mark, email or gallery material changes.",
       "sources": []
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "No asset files, third-party code, permissions or use of the institutional mark changed. Unpublished renderers stay in the repository.",
+      "rationale": "No asset, font or license changes.",
       "sources": []
     },
     "governance": {
       "status": "not-applicable",
-      "rationale": "Recorded current availability, link compatibility, preview behavior, review and tests. The brand policy, its source archive and review procedures remain unchanged.",
+      "rationale": "Brand sources, policy and guard are unchanged. Records the simplification and where the removed caveat remains in bar_information_cards.md and refreshes this review.",
       "sources": []
     }
   },
@@ -72,43 +73,33 @@
       "B09",
       "B10"
     ],
-    "disposition": "B01–B10 remain open where previously recorded. This change uses the existing artwork, geometry, ink pairs, permissions and export restrictions. It requires no new interpretation of those conflicts."
+    "disposition": "The copy change does not rely on any interpretation open in the conflict register and changes no geometry, color, asset or export."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-editor-behavior",
-  "approvalRationale": "The changes limit public access to unfinished examples and adapt existing controls. They introduce no new identity, lockup, artwork or permitted use.",
-  "approvalEvidence": "The owner approved release after the preview of 6b7da88d. No formal institutional approval is claimed.",
-  "publicationScope": "Generator routes, launcher, editor controls, shared link recovery, preview sizing, browser and unit tests, documentation and local review images.",
+  "approvalStatus": "not-required-for-about-copy-clarification",
+  "approvalRationale": "Changes only the wording of one About card. No bar treatment, color, asset, geometry or export change.",
+  "approvalEvidence": "Requested by the project owner in the project thread on December 21, 2026. No formal institutional approval claimed. User acceptance of the new wording is pending.",
+  "publicationScope": "Public generator Ring Wavefunction About text, its unit-test qualification list and documentation record.",
   "checks": [
     {
       "name": "brand-policy",
       "result": "passed",
-      "evidence": "Reviewed the dated pages cited above, the conflict register and project references for layout, science and output geometry. Checked source integrity and the changed file fingerprint with the repository guard."
+      "evidence": "Brand guard passed with the recorded changed-file fingerprint."
     },
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "Node 22 Jest passed 1,353 tests in 109 suites. Coverage includes hidden routes and shared IDs, model regressions, fit limits, fine placement, projected motion and dismissal."
+      "evidence": "All 1,353 tests passed across the suite on Node 22.23.5 from origin/main a731a8e plus this change."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium and WebKit verified the 18-entry mobile launcher, desktop picker, direct URLs, saved sessions, standalone and simulated host links, gesture dismissal for all four tools, focus, keyboard commands, rotation, scroll isolation and reduced motion. Chromium dispatched a touch flick and verified travel after release and restoration after closing. WebKit at 440 by 796 showed Nucleotide changing from 100% to 57% and back. Checked compact and desktop controls at 900 and 901 px and at 1100 and 1101 px with touch. Fit label contrast exceeded 6 to 1 on both light and dark surfaces. See references/review-images/mobile-sheet-refinement/."
+      "evidence": "Headless Chromium 1440x900 on /generator/wave-quantum/ from a local server: the About card shows the new 42-word text exactly. Keyboard, contrast and reduced motion unaffected (text only); not separately re-tested."
     },
     {
       "name": "preview-export-parity",
-      "result": "passed",
-      "evidence": "Chromium exported SVG for all 18 public styles. The initial canvas-only check could not measure the separate Artemis SVG overlay. Verified its actual vector bounds at Fit and 400%. WebKit and Chromium passed 120 zoom pixel checks each and produced byte-identical Triangle Grid PNG and SVG at 25%, Fit and 400%. Chromium also compared SVG across touch zoom and panel changes."
-    },
-    {
-      "name": "physical-devices",
-      "result": "pending",
-      "evidence": "Browser tests used Playwright. The installed Brand Hub block, Safari toolbar on a physical iPhone and assistive technology checks remain pending."
-    },
-    {
-      "name": "user-acceptance",
-      "result": "passed",
-      "evidence": "The owner accepted both changes with “ship all of it” after the phone-sized preview of 6b7da88d. This update only records the handoff. No separate device results were reported."
+      "result": "not-applicable",
+      "evidence": "Unchanged output: no drawing, geometry or export code changed; only one About string, its test and reference records."
     }
   ]
 }

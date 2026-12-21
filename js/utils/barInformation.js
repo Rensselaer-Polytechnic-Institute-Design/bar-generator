@@ -94,7 +94,7 @@
   },
   "wave-quantum": {
     "title": "Ring Wavefunction",
-    "text": "Quantum physics says tiny particles also behave like waves. Picture one particle traveling around a ring: only certain waves fit, like notes on a guitar string. This bar combines three of them. The ribbons show that combined wave from three angles as it shifts and loops. It pictures the math, not a real particle’s path or measured data."
+    "text": "Quantum physics says tiny particles also behave like waves. Picture one particle traveling around a ring, where only certain waves fit. This bar combines three of those waves. The ribbons show the combined wave from three angles as it shifts and loops."
   },
   "runway": linkedDescription("Runway",
     "Inspired by the painted markings on an airport runway, this bar brings a piece of the airfield into the ",
