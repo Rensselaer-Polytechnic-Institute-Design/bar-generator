@@ -57,11 +57,11 @@ function createNumericHeightPolygons({ digits, barStartX, barY, exactBarWidth, b
 function getTickerHeaderSampling(options = {}) {
   const repeats = normalizeTickerWholeNumber(options.tickerRepeats, 34);
   const ratio = normalizeTickerWholeNumber(options.tickerRatio, 2);
-  const widthRatio = normalizeTickerWidthRatio(options.tickerWidthRatio, ratio);
+  const bottomTicks = normalizeTickerWidthRatio(options.tickerWidthRatio, ratio);
   const pixelWidth = Math.max(0, Number(options.pixelWidth) || 0);
   return {
     top: { resolved: pixelWidth / (repeats * ratio) >= 3, coverage: 0.5 },
-    bottom: { resolved: pixelWidth / repeats >= 3, coverage: Math.min(1, widthRatio / (2 * ratio)) }
+    bottom: { resolved: pixelWidth / (repeats * bottomTicks) >= 3, coverage: 0.5 }
   };
 }
 
@@ -340,13 +340,18 @@ function normalizeTickerWholeNumber(value, fallback, min = 1) {
   return Math.max(min, parsed);
 }
 
-function getTickerWidthRatioMax(countRatio) {
-  // One repeat is N tick widths plus N equally wide spaces. Reserve one space.
-  return 2 * normalizeTickerWholeNumber(countRatio, 2) - 1;
+// Ticker compares two rows in one repeat: A top ticks against B bottom ticks,
+// like a polyrhythm. The legacy `tickerWidthRatio` field and control ID now
+// hold B, the bottom tick count, so saved links and URLs stay compatible.
+const TICKER_BOTTOM_TICKS_DEFAULT = 3;
+const TICKER_BOTTOM_TICKS_MAX = 5;
+
+function getTickerWidthRatioMax() {
+  return TICKER_BOTTOM_TICKS_MAX;
 }
 
-function normalizeTickerWidthRatio(widthRatio, countRatio) {
-  return Math.min(normalizeTickerWholeNumber(widthRatio, 2), getTickerWidthRatioMax(countRatio));
+function normalizeTickerWidthRatio(bottomTicks) {
+  return Math.min(normalizeTickerWholeNumber(bottomTicks, TICKER_BOTTOM_TICKS_DEFAULT), TICKER_BOTTOM_TICKS_MAX);
 }
 
 function getTickerRepeatWidth(barWidth, repeats, countRatio) {
@@ -434,12 +439,14 @@ function createTickerPatternGeometry(options = {}) {
   const barHeight = Math.max(1, Number(options.barHeight || 18));
   const tickerRepeats = normalizeTickerWholeNumber(options.tickerRepeats, 34);
   const tickerRatio = normalizeTickerWholeNumber(options.tickerRatio, 2);
-  const tickerWidthRatio = normalizeTickerWidthRatio(options.tickerWidthRatio, tickerRatio);
+  const bottomTicks = normalizeTickerWidthRatio(options.tickerWidthRatio);
   const halfHeight = barHeight / 2;
   const repeatWidth = getTickerRepeatWidth(exactBarWidth, tickerRepeats, tickerRatio);
+  // Each row divides the repeat evenly; every tick fills half its own beat.
   const topTickSpacing = repeatWidth / tickerRatio;
   const topTickWidth = topTickSpacing / 2;
-  const bottomTickWidth = topTickWidth * tickerWidthRatio;
+  const bottomTickSpacing = repeatWidth / bottomTicks;
+  const bottomTickWidth = bottomTickSpacing / 2;
   const offset = Number.isFinite(options.loopOffsetX) ? options.loopOffsetX % repeatWidth : 0;
   const wrappedOffset = offset < 0 ? offset + repeatWidth : offset;
   const drawBaseX = barStartX - wrappedOffset;
@@ -458,13 +465,15 @@ function createTickerPatternGeometry(options = {}) {
         width: topTickWidth, height: halfHeight, row: 'top'
       });
     }
-    addRect({
-      x: repeatX, y: barY + halfHeight,
-      width: bottomTickWidth, height: halfHeight, row: 'bottom'
-    });
+    for (let tick = 0; tick < bottomTicks; tick++) {
+      addRect({
+        x: repeatX + tick * bottomTickSpacing, y: barY + halfHeight,
+        width: bottomTickWidth, height: halfHeight, row: 'bottom'
+      });
+    }
   }
 
-  return { rects, repeatWidth, topTickWidth, bottomTickWidth, patternEndX: barStartX + exactBarWidth };
+  return { rects, repeatWidth, topTickWidth, bottomTickWidth, bottomTicks, patternEndX: barStartX + exactBarWidth };
 }
 
 function createPointConnectPatternGeometry(options = {}) {

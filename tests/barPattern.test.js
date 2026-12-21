@@ -283,48 +283,37 @@ describe('createBarPatternSVG', () => {
     expect(numeric).toContain('<path');
   });
 
-  test('caps oversized bottom ticks in Ticker geometry and SVG', () => {
-    const geometry = createTickerPatternGeometry({
-      exactBarWidth: 500,
-      barHeight: 36,
-      tickerRepeats: 34,
-      tickerRatio: 1,
-      tickerWidthRatio: 5
-    });
+  test.each([[2, 3], [3, 2], [4, 5], [1, 5]])('Ticker places %i top against %i bottom ticks evenly in geometry and SVG', (top, bottom) => {
+    const options = { exactBarWidth: 500, barHeight: 36, tickerRepeats: 6, tickerRatio: top, tickerWidthRatio: bottom };
+    const geometry = createTickerPatternGeometry(options);
     const result = createBarPatternSVG(makeBaseConfig({
-      currentShader: 2,
-      exactBarWidth: 500,
-      barHeight: 36,
-      values: {
-        ...makeBaseConfig().values,
-        tickerRepeats: 34,
-        tickerRatio: 1,
-        tickerWidthRatio: 5
-      }
+      currentShader: 2, exactBarWidth: 500, barHeight: 36,
+      values: { ...makeBaseConfig().values, tickerRepeats: 6, tickerRatio: top, tickerWidthRatio: bottom }
     }));
     const rects = [...result.matchAll(/<rect x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)"/g)]
-      .map((match) => ({
-        x: parseFloat(match[1]),
-        y: parseFloat(match[2]),
-        width: parseFloat(match[3]),
-        height: parseFloat(match[4])
-    }));
-
+      .map((match) => ({ x: parseFloat(match[1]), y: parseFloat(match[2]), width: parseFloat(match[3]), height: parseFloat(match[4]) }));
     expectTickerRectsInsideBar(rects);
-    expect(geometry.bottomTickWidth).toBeCloseTo(geometry.topTickWidth);
-    const bottom = rects.filter(rect => rect.y === 18);
-    expect(bottom).toHaveLength(34);
-    expect(bottom[0].width).toBeCloseTo(geometry.topTickWidth);
-    expect(Math.max(...rects.map((rect) => rect.x + rect.width))).toBeCloseTo(geometry.patternEndX);
-    expect(geometry.patternEndX).toBe(500);
+    expect(geometry.bottomTicks).toBe(bottom);
+    expect(geometry.topTickWidth).toBeCloseTo(geometry.repeatWidth / (2 * top));
+    expect(geometry.bottomTickWidth).toBeCloseTo(geometry.repeatWidth / (2 * bottom));
+    const lower = geometry.rects.filter(rect => rect.row === 'bottom');
+    const firstRepeat = lower.filter(rect => rect.x < geometry.repeatWidth - 1e-6);
+    expect(firstRepeat).toHaveLength(bottom);
+    firstRepeat.forEach((rect, i) => expect(rect.x).toBeCloseTo(i * geometry.repeatWidth / bottom));
+    expect(rects.filter(rect => rect.y === 18).length).toBe(lower.length);
+  });
+
+  test('Ticker clamps legacy bottom values to five ticks', () => {
+    expect(createTickerPatternGeometry({ tickerRatio: 1, tickerWidthRatio: 9 }).bottomTicks).toBe(5);
+    expect(createTickerPatternGeometry({ tickerRatio: 2 }).bottomTicks).toBe(3);
   });
 
   test.each([1, 2, 3, 4, 5])('keeps the %i:1 ticker repeat left-aligned and touching', ratio => {
     const options = { barY: 4, barHeight: 36, exactBarWidth: 500, tickerRepeats: 14, tickerRatio: ratio };
     for (const loopOffsetX of [undefined, 0, 1.25]) {
-      // A legacy or direct input above the new limit still leaves a full tick-width gap.
-      const geometry = createTickerPatternGeometry({ ...options, tickerWidthRatio: 2 * ratio, loopOffsetX });
-      expect(geometry.repeatWidth - geometry.bottomTickWidth).toBeCloseTo(geometry.topTickWidth);
+      // One bottom tick per repeat: it fills half the repeat and starts with the first top tick.
+      const geometry = createTickerPatternGeometry({ ...options, tickerWidthRatio: 1, loopOffsetX });
+      expect(geometry.bottomTickWidth).toBeCloseTo(geometry.repeatWidth / 2);
       const top = geometry.rects.filter(rect => rect.row === 'top');
       const bottom = geometry.rects.filter(rect => rect.row === 'bottom');
 
@@ -687,15 +676,15 @@ test('waveform sine starts at the lower edge and wraps continuously', () => {
 });
 
 test('tiny ticker rows use exact coverage when display pixels cannot resolve them', () => {
-  const values = { tickerRepeats: 34, tickerRatio: 3, tickerWidthRatio: 2 };
+  const values = { tickerRepeats: 34, tickerRatio: 3, tickerWidthRatio: 1 };
   const small = getTickerHeaderSampling({ ...values, pixelWidth: 60 });
   expect(small.top).toEqual({ resolved: false, coverage: 0.5 });
   expect(small.bottom.resolved).toBe(false);
-  expect(small.bottom.coverage).toBeCloseTo(1 / 3);
+  expect(small.bottom.coverage).toBeCloseTo(1 / 2);
   const retina = getTickerHeaderSampling({ ...values, pixelWidth: 120 });
   expect(retina.top.resolved).toBe(false);
   expect(retina.bottom.resolved).toBe(true);
-  const sparse = getTickerHeaderSampling({ tickerRepeats: 5, tickerRatio: 2, pixelWidth: 60 });
+  const sparse = getTickerHeaderSampling({ tickerRepeats: 5, tickerRatio: 2, tickerWidthRatio: 2, pixelWidth: 60 });
   expect(sparse.top.resolved).toBe(true);
   expect(sparse.bottom.resolved).toBe(true);
 });

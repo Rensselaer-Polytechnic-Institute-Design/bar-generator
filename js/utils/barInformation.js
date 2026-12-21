@@ -34,7 +34,7 @@
   },
   "ticker": {
     "title": "Ticker",
-    "text": "Each repeat has one bottom tick. Top Ticks sets how many ticks sit above it. Bottom Span sets how far the bottom tick reaches across the top ticks and the spaces between them. The pattern does not measure time or distance."
+    "text": "Ticker compares two rows of repeating units that count at different rates. Like a polyrhythm, both rows have a number of repeating units, but are displayed at scale together."
   },
   "binary": {
     "title": "Binary",

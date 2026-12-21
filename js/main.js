@@ -969,7 +969,7 @@ function getLoopRuntimeValues() {
     rulerThickness: rulerThicknessSlider ? rulerThicknessSlider.value : 1,
     tickerRepeats: tickerSlider ? tickerSlider.value : 34,
     tickerRatio: tickerRatioSlider ? tickerRatioSlider.value : 2,
-    tickerWidthRatio: tickerWidthRatioSlider ? tickerWidthRatioSlider.value : 2,
+    tickerWidthRatio: tickerWidthRatioSlider ? tickerWidthRatioSlider.value : 3,
     tickerSpeed: normalizeLoopSpeed('ticker', tickerSpeedSlider ? tickerSpeedSlider.value : undefined),
     tickerReverse: tickerReverseToggle ? tickerReverseToggle.checked : false,
     triangleGridSpeed: document.getElementById('triangle-grid-speed-slider')?.value,
@@ -1229,7 +1229,7 @@ function resetStyleParameters(style) {
       if (tickerSlider) tickerSlider.value = 34;
       if (tickerRatioSlider) tickerRatioSlider.value = 2;
       applyTickerWidthRatioBounds(tickerRatioSlider, tickerWidthRatioSlider);
-      if (tickerWidthRatioSlider) tickerWidthRatioSlider.value = 2;
+      if (tickerWidthRatioSlider) tickerWidthRatioSlider.value = 3;
       if (tickerSpeedSlider) tickerSpeedSlider.value = getDefaultLoopSpeed('ticker');
       if (tickerReverseToggle) tickerReverseToggle.checked = false;
       updateTickerDisplay();
@@ -2905,13 +2905,13 @@ function setup() {
       refreshDisplay: updateTickerWidthRatioDisplay,
       commit: () => { updateTickerWidthRatioDisplay(); updateUrlParameters(); requestUpdate(); },
       parseValue: (value) => {
-        const span = parseSliderNumericInput(value);
-        return span === null ? null : normalizeSliderValue(tickerWidthRatioSlider, 2 * span - 1);
+        const count = parseSliderNumericInput(value);
+        return count === null ? null : normalizeSliderValue(tickerWidthRatioSlider, count);
       },
       limitMessage: value => window.InputLimitFeedback.rangeMessage(
         parseSliderNumericInput(value) ?? NaN, 1, getTickerBottomSpan(tickerWidthRatioSlider.max)
       ),
-      ariaLabel: 'Set bottom span',
+      ariaLabel: 'Set bottom ticks per repeat',
       getEditorValue: () => tickerWidthRatioDisplay ? tickerWidthRatioDisplay.textContent.trim() : ''
     },
     {
@@ -3908,7 +3908,7 @@ function getCurrentBarPatternValues(exactBarWidth) {
     rulerThickness: rulerThicknessSlider ? rulerThicknessSlider.value : 1,
     tickerRepeats: tickerSlider ? tickerSlider.value : 34,
     tickerRatio: tickerRatioSlider ? tickerRatioSlider.value : 2,
-    tickerWidthRatio: tickerWidthRatioSlider ? tickerWidthRatioSlider.value : 2,
+    tickerWidthRatio: tickerWidthRatioSlider ? tickerWidthRatioSlider.value : 3,
     loopOffsetX: loopAnimationState ? loopAnimationState.loopOffsetX : 0,
     nucleotideSequence: window.NucleotidePattern.normalize(document.getElementById('nucleotide-input').value),
     nucleotideVariant: document.getElementById('nucleotide-variant').value,
@@ -5502,7 +5502,7 @@ function updateUrlParameters() {
     if (tickerRatioSlider && parseInt(tickerRatioSlider.value) !== 2) {
       params.set('tickerRatio', tickerRatioSlider.value);
     }
-    if (tickerWidthRatioSlider && parseInt(tickerWidthRatioSlider.value) !== 2) {
+    if (tickerWidthRatioSlider && parseInt(tickerWidthRatioSlider.value) !== 3) {
       params.set('tickerWidthRatio', tickerWidthRatioSlider.value);
     }
     if (tickerSpeedSlider && parseFloat(tickerSpeedSlider.value) !== getDefaultLoopSpeed('ticker')) {
@@ -6133,7 +6133,7 @@ function drawBottomBar(currentWidth, responsiveLogoScale = getRenderedResponsive
       barHeight: rectHeight,
       tickerRepeats: tickerSlider ? tickerSlider.value : 34,
       tickerRatio: tickerRatioSlider ? tickerRatioSlider.value : 2,
-      tickerWidthRatio: tickerWidthRatioSlider ? tickerWidthRatioSlider.value : 2,
+      tickerWidthRatio: tickerWidthRatioSlider ? tickerWidthRatioSlider.value : 3,
       loopOffsetX: currentMotionStyle === 'ticker' && loopAnimationState ? loopAnimationState.loopOffsetX : 0
     });
 

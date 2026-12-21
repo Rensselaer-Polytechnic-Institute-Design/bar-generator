@@ -40,7 +40,7 @@ test('old long Binary shares migrate only Binary and retain other controls', () 
 
 test.each([false, true])('Ticker major ticks move right by default and left with reverse=%s', reverse => {
   const { createTickerPatternGeometry } = require('../js/utils/barPattern');
-  const values = { tickerRepeats: 10, tickerRatio: 2, tickerSpeed: .4, tickerReverse: reverse };
+  const values = { tickerRepeats: 10, tickerRatio: 2, tickerWidthRatio: 1, tickerSpeed: .4, tickerReverse: reverse };
   const positions = phase => {
     const motion = getLoopingAnimationState('ticker', values, { phase });
     return createTickerPatternGeometry({ ...values, loopOffsetX: motion.loopOffsetX }).rects

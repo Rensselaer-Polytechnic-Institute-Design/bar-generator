@@ -76,7 +76,7 @@ function read() {
     // Ticker parameters
     tickerRepeats: parseInt(params.get('tickerRepeats')) || 34,
     tickerRatio: parseInt(params.get('tickerRatio')) || 2,
-    tickerWidthRatio: parseInt(params.get('tickerWidthRatio')) || 2,
+    tickerWidthRatio: parseInt(params.get('tickerWidthRatio')) || 3,
     tickerSpeed: window.loopingGifUtils.normalizeLoopSpeed('ticker', params.get('tickerSpeed')),
     tickerReverse: params.get('tickerReverse') === 'true',
 

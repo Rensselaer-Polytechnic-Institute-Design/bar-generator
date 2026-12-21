@@ -239,7 +239,7 @@ function drawLoopingTickerPatternOnGraphics(pg, barStartX, barY, exactBarWidth, 
     barHeight: rectHeight,
     tickerRepeats: tickerSlider ? tickerSlider.value : 34,
     tickerRatio: tickerRatioSlider ? tickerRatioSlider.value : 2,
-    tickerWidthRatio: tickerWidthRatioSlider ? tickerWidthRatioSlider.value : 2,
+    tickerWidthRatio: tickerWidthRatioSlider ? tickerWidthRatioSlider.value : 3,
     loopOffsetX
   });
 
@@ -340,7 +340,7 @@ function drawBarPatternOnGraphics(pg, barStartX, barY, exactBarWidth, rectHeight
       barHeight: rectHeight,
       tickerRepeats: tickerSlider ? tickerSlider.value : 34,
       tickerRatio: tickerRatioSlider ? tickerRatioSlider.value : 2,
-      tickerWidthRatio: tickerWidthRatioSlider ? tickerWidthRatioSlider.value : 2,
+      tickerWidthRatio: tickerWidthRatioSlider ? tickerWidthRatioSlider.value : 3,
       loopOffsetX
     });
 

@@ -11,7 +11,7 @@
       'rulerRepeats=8&rulerUnits=4&rulerThickness=2.8',
       'rulerRepeats=10&rulerUnits=2&rulerThickness=2.2'
     ],
-    ticker: ['tickerRepeats=12&tickerRatio=3&tickerWidthRatio=2', 'tickerRepeats=24&tickerRatio=4&tickerWidthRatio=3'],
+    ticker: ['tickerRepeats=12&tickerRatio=3&tickerWidthRatio=2', 'tickerRepeats=10&tickerRatio=4&tickerWidthRatio=3'],
     binary: ['binaryText=1824', 'binaryText=WHY+NOT'],
     waveform: ['waveformType=1&waveformNote=36', 'waveformType=0&waveformNote=60'],
     circles: ['circlesFill=fill&circlesDensity=35&circlesSizeVariation=60', 'circlesFill=stroke&circlesDensity=75&circlesSizeVariation=35'],
