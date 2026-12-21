@@ -26,8 +26,8 @@ test('fractional ruler gives halves, quarters, eighths and sixteenths distinct h
   const levels = [ticks[0], ticks[8], ticks[4], ticks[2], ticks[1]];
   for (let i = 1; i < levels.length; i++) {
     expect(levels[i - 1].height).toBeGreaterThan(levels[i].height);
-    // Issue #295: every mark shares one width; height alone shows hierarchy.
-    expect(levels[i].width).toBe(levels[0].width);
+    // Spread-out scales keep the stroke hierarchy (issue #295 owner rule).
+    if (i > 1) expect(levels[i - 1].width).toBeGreaterThan(levels[i].width);
   }
   for (let i = 0; i <= 16; i++) expect(ticks[i].height).toBe(ticks[16 - i].height);
   const eighths = createRulerPatternGeometry({ rulerRepeats: 1, rulerUnits: 8 }).rects;
@@ -105,13 +105,26 @@ test('standalone SVG renderer uses the same selected thickness and complete endp
  }
 });
 
-test('issue #295: all marks share one width and keep a visible gap at every setting', () => {
-  for (const divisions of DIVISIONS) for (const units of [1, 10, 16, 20]) for (const rulerThickness of [.5, 1, 2, 3]) {
+test('issue #295: crowded scales switch to one width; spread-out scales keep the hierarchy', () => {
+  let uniformCount = 0, hierarchyCount = 0;
+  for (const divisions of DIVISIONS) for (const units of [1, 4, 10, 16, 20]) for (const rulerThickness of [.5, 1, 2, 3]) {
     const geometry = createRulerPatternGeometry({ rulerUnits: divisions, rulerRepeats: units, rulerThickness });
-    expect(new Set(geometry.rects.map(rect => rect.width)).size).toBe(1);
+    const widths = new Set(geometry.rects.map(rect => rect.width));
+    const major = geometry.rects[0].width;
+    // The switch uses the thickest-stroke layout: empty space <= stroke width.
+    const crowded = (250 - major / (geometry.uniformWidths ? .65 : 1)) / (units * divisions) - major / (geometry.uniformWidths ? .65 : 1)
+      <= major / (geometry.uniformWidths ? .65 : 1);
+    expect(geometry.uniformWidths).toBe(crowded);
+    if (geometry.uniformWidths) { uniformCount++; expect(widths.size).toBe(1); }
+    else if (divisions > 1) { hierarchyCount++; expect(widths.size).toBeGreaterThan(1); }
     for (let i = 1; i < geometry.rects.length; i++) {
       const gap = geometry.rects[i].x - (geometry.rects[i - 1].x + geometry.rects[i - 1].width);
       expect(gap).toBeGreaterThan(0.3 * geometry.tickSpacing);
     }
   }
+  expect(uniformCount).toBeGreaterThan(0);
+  expect(hierarchyCount).toBeGreaterThan(0);
+  const reported = createRulerPatternGeometry({ rulerRepeats: 16, rulerUnits: 8, rulerThickness: 3 });
+  expect(reported.uniformWidths).toBe(true);
+  expect(createRulerPatternGeometry({ rulerRepeats: 4, rulerUnits: 8, rulerThickness: 1 }).uniformWidths).toBe(false);
 });

@@ -399,27 +399,32 @@ function createRulerPatternGeometry(options = {}) {
   // every major mark is complete and identical instead of clipped to half width.
   const divisions = rulerRepeats * rulerUnits;
   const thickness = rulerScaleModel.normalizeThickness(options.rulerThickness);
-  // Every mark shares one stroke width (issue #295); height alone shows the
-  // unit hierarchy. The 0.65 scale keeps a visible gap at the densest scale
-  // and THICKNESS 3: width stays at or below about 0.68 of the tick spacing.
+  // Spread-out scales keep the stroke hierarchy: whole units thickest, finer
+  // marks thinner. Owner rule for issue #295: when the empty space between
+  // neighbouring ticks (at the thickest stroke) is no wider than that stroke,
+  // every mark switches to one shared width, 0.65 of the thickest stroke, so
+  // crowded scales stay even and keep a visible gap.
   const nominalSpacing = exactBarWidth / divisions;
-  const widthScale = 0.65;
-  const tickWidth = Math.min(barHeight / 18, nominalSpacing * 0.35) * widthScale
-    * thickness / (1 + 0.35 * widthScale * thickness / divisions);
+  const majorWidth = Math.min(barHeight / 18, nominalSpacing * 0.35)
+    * thickness / (1 + 0.35 * thickness / divisions);
+  const majorSpacing = (exactBarWidth - majorWidth) / divisions;
+  const uniformWidths = majorSpacing - majorWidth <= majorWidth;
+  const tickWidth = uniformWidths ? majorWidth * 0.65 : majorWidth;
   const tickSpacing = (exactBarWidth - tickWidth) / divisions;
   const repeatWidth = tickSpacing * rulerUnits;
   const heights = [1, 0.7, 0.5, 0.35, 0.22];
+  const widths = uniformWidths ? [1, 1, 1, 1, 1] : [1, 0.8, 0.65, 0.55, 0.5];
   const rects = [];
   for (let index = 0; index <= divisions; index++) {
     const level = rulerScaleModel.tickLevel(index, rulerUnits);
     const height = barHeight * heights[level];
-    const width = tickWidth;
+    const width = tickWidth * widths[level];
     rects.push({
       x: barStartX + tickWidth / 2 + index * tickSpacing - width / 2,
       y: barY + barHeight - height, width, height
     });
   }
-  return { rects, repeatWidth, tickWidth, tickSpacing };
+  return { rects, repeatWidth, tickWidth, tickSpacing, uniformWidths };
 }
 
 function createTickerPatternGeometry(options = {}) {

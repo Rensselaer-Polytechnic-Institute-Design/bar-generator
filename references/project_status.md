@@ -3778,7 +3778,7 @@ The audit found and locally repaired preference-change edge cases: relaxing redu
 *   **Export Consistency:** Introduced shared SVG bar pattern generator (`js/utils/barPattern.js`) as single source of truth for non-solid bar exports.
 
 ## 7. Known Issues / Notes
-*   December 21, 2026: Ruler marks now share one stroke width (issue #295); height alone shows whole, half and finer units. Uniform width is 0.65 of the former major width so dense scales keep visible gaps. See bar_science_notes.md.
+*   December 21, 2026: Ruler keeps its stroke hierarchy on spread-out scales, but switches every mark to one width when the gap between ticks is no wider than the thickest stroke (owner rule, issue #295). See bar_science_notes.md.
 *   December 17, 2026: Neural Network moved to Under Construction at the owner's request. It remains routable but is no longer on Home. Circles is now titled Blue Noise and Circles Gradient Halftone Gradient; routes are unchanged. See bar_information_cards.md.
 *   Official complete-vector geometry is integrated across preview, header and exports, with a 250-unit basis, 18-unit bar height and fixed 21-unit gap. See [geometry](bar_geometry.md) and [integration verification](integration_qa.md) for the measured coverage and remaining manual-review limits.
 *   October 27 brand-site review: the Pattern page excludes gradients and complex imagery as pattern elements. Existing gradient and Artemis artwork treatments need RPI owner review. Student-club and official-library approvals are separate, and free font use does not establish public redistribution rights. See the dated source checklist in references/rpi_brand_guidelines.md. No new permission or brand approval was inferred.
