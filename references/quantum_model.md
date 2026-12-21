@@ -69,6 +69,37 @@ circumference mean display seconds are not physical calibration.
 
 Fine projection detail can merge at tiny sizes. Slower motion cannot by itself prevent subpixel shimmer in the header. The miniature rendering policy and actual-size checks are documented separately in motion_rendering.md; a static fallback must disclose snapshot semantics rather than claim a live same-phase view. No universal minimum pattern size, flicker-free guarantee, or formal brand approval is claimed.
 
+### Horizontal ZOOM — December 21, 2026
+
+At the owner's request, a ZOOM slider changes how much of the ring the fixed
+bar width shows. The drawn position is `u = 0.5 + (x - 0.5)/z` for bar fraction
+`x` in 0..1 and zoom `z`, so the view stays centred on the same ring point.
+
+- **1× (default, widest)** shows `u = 0..1`, the full 360° of the ring. Its ends
+  are the same ring point. This is the owner's stated outer limit, and it is
+  exactly the artwork drawn before ZOOM existed, so existing links, stills and
+  GIFs are unchanged.
+- **4× (closest)** shows a quarter of the ring, 90°. The shortest mode (|n| = 7)
+  then still contributes 7/4 wavelengths: a crest, a trough and the next crest.
+  At the 1/7-ring point (one shortest wavelength, about 51°), rendered checks
+  showed the ribbons flattening into gentle arcs that no longer read as a wave.
+  Nothing mathematical stops at 4×; it is a readability limit. It also matches
+  the 4× ceiling of SPEED and preview zoom elsewhere in the editor.
+
+The slider moves in 0.1× steps; the readout and hint give the zoom and the
+visible span in degrees. ZOOM changes only which positions are drawn. It does
+not change the state, time, amplitude scale, ribbon thickness, the 400 sample
+intervals across the visible span, LOOP, SPEED or the GIF cycle. Because the
+whole displayed state repeats each cycle, every zoom loops seamlessly.
+Closer zoom makes the scrolling coordinate appear to move faster across the
+bar, since the same ring distance covers more of its width. Preview, header,
+SVG/PNG/clipboard and GIF all pass the same `quantumZoom` to the shared geometry.
+
+Stable control ID `quantum-zoom` (1..4, step 0.1, default 1); query field
+`quantumZoom`, omitted at 1×. It is appended as the last compact share field
+for this style, so earlier codes decode at 1×. Reset returns to 1×; Randomize
+still changes only PHASE.
+
 ## Controls and migration
 
 The single MOTION section reuses the other bars' LOOP and REVERSE switches, SPEED slider and editable value display. PHASE uses the same native/editable slider component. Seeking retains the explicit LOOP selection: a playing loop continues from the selected phase, while a paused loop stays paused. Pointer drags and the open numeric editor temporarily hold model time without changing LOOP; release, cancel, or editor completion resumes from that phase with a fresh frame timestamp and no catch-up. Keyboard slider changes likewise reset the frame timestamp. Fresh routes and deliberate style-menu selection default to Loop unless reduced motion is requested. LOOP explicitly starts or pauses playback; native Space works on its checkbox, and the desktop global Space shortcut works outside editors. Hidden documents, inactive styles and the logo overlay suspend time without catch-up. A change to reduced motion pauses playback; the user may explicitly restart it.

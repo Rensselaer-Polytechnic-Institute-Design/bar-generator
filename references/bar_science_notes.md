@@ -688,6 +688,14 @@ phase q now traverses a 4.28-second cycle at 1×; nonzero old phase links migrat
 to that new view, while phase-zero still images are unchanged. See
 [model and limits](quantum_model.md) and [measured GIF QA](ring_short_loop_qa.md).
 
+## Ring Wavefunction ZOOM — December 21, 2026
+
+A ZOOM slider (1–4×) narrows the span of the ring drawn across the fixed bar,
+centred on the same point. 1× is the full 360° ring and the previous artwork;
+4× shows 90°, chosen so the shortest mode keeps more than one and a half
+wavelengths in view. The state, time, amplitude scale, ribbon thickness and
+GIF cycle are unchanged. See [ZOOM in the model notes](quantum_model.md).
+
 ## Truss connectivity study — November 11, 2026
 
 The live Under Construction Truss replaces thirteen dormant roof silhouettes

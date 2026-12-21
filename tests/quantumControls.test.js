@@ -9,7 +9,10 @@ function harness(search = '', reduced = false) {
     setAttribute() {} });
   const elements = Object.fromEntries(['quantum-group', 'quantum-phase', 'quantum-phase-display',
     'quantum-speed-slider', 'quantum-speed-display', 'quantum-motion-toggle', 'quantum-reverse-toggle',
-    'style-select'].map(id => [id, target()]));
+    'quantum-zoom', 'quantum-zoom-display', 'quantum-zoom-hint', 'style-select'].map(id => [id, target()]));
+  elements['quantum-zoom'].value = '1';
+  elements['quantum-zoom'].attributes = {};
+  elements['quantum-zoom'].setAttribute = function (name, value) { this.attributes[name] = value; };
   elements['style-select'].value = 'wave-quantum';
   const media = target(), document = target();
   media.matches = reduced;
@@ -18,10 +21,10 @@ function harness(search = '', reduced = false) {
   const window = Object.assign(target(), { quantumModel: model, MotionSpeed: require('../js/utils/motionSpeed'), location: { search },
     matchMedia: () => media, registerSliderValueEditor: config => editors.push(config),
     ParameterControls: { refreshStyle: jest.fn() },
-    updateUrlParameters: jest.fn(), requestUpdate: jest.fn(), parseSliderNumericInput: Number });
+    updateUrlParameters: jest.fn(), requestUpdate: jest.fn(), parseSliderNumericInput: value => { const n = parseFloat(String(value)); return Number.isFinite(n) ? n : null; } });
   vm.runInNewContext(fs.readFileSync(require.resolve('../js/utils/quantumControls'), 'utf8'), { window, document, URLSearchParams });
   window.quantumControls.setup();
-  return { window, elements, media, document, controls: window.quantumControls,
+  return { window, elements, media, document, editors, controls: window.quantumControls,
     editor: editors.find(editor => editor.slider === elements['quantum-phase']),
     seek(value) { elements['quantum-phase'].value = value; elements['quantum-phase'].emit('input'); },
     loop(value) { elements['quantum-motion-toggle'].checked = value; elements['quantum-motion-toggle'].emit('change'); },
@@ -147,4 +150,26 @@ test('restoring the current animated phase still records it as an intentional sa
   h.controls.restoreSettingPhase();
   h.controls.pause();
   expect(h.controls.settingPhase()).toBe(snapshotPhase);
+});
+
+test('ZOOM reads its query, clamps to the full ring and leaves model time and LOOP alone', () => {
+  expect(harness('?quantumZoom=0.4').controls.values().quantumZoom).toBe(1);
+  expect(harness('?quantumZoom=12').controls.values().quantumZoom).toBe(4);
+  const h = harness('?quantumZoom=2');
+  expect(h.controls.values().quantumZoom).toBe(2);
+  expect(h.elements['quantum-zoom-display'].textContent).toBe('2×');
+  expect(h.elements['quantum-zoom-hint'].textContent).toBe('The bar shows 180° of the 360° ring.');
+  expect(h.elements['quantum-zoom'].attributes['aria-valuetext']).toBe('2×, 180 degrees of the ring visible');
+  h.loop(true); h.controls.tick(0); h.controls.tick(20);
+  const phase = h.phase();
+  h.elements['quantum-zoom'].value = '1'; h.elements['quantum-zoom'].emit('input');
+  expect(h.elements['quantum-zoom-hint'].textContent).toBe('The bar shows the whole ring, all 360°.');
+  expect(h.phase()).toBe(phase);
+  expect(h.elements['quantum-motion-toggle'].checked).toBe(true);
+  h.controls.tick(40);
+  expect(h.phase()).toBeCloseTo(phase + .02 / model.PERIOD_SECONDS, 12);
+  const editor = h.editors.find(item => item.slider === h.elements['quantum-zoom']);
+  expect(editor.parseValue('3.46×')).toBe(3.5);
+  expect(editor.parseValue('20')).toBe(4);
+  expect(editor.parseValue('0')).toBe(1);
 });

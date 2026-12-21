@@ -228,7 +228,7 @@
     ["triangles",{"triangles-direction-select":"down-right","triangles-count-slider":"14"}],
     ["fibonacci-sequence",{}],
     ["union",{}],
-    ["wave-quantum",{"quantum-motion-toggle":true,"quantum-reverse-toggle":false,"quantum-speed-slider":"1","quantum-phase":"0"}],
+    ["wave-quantum",{"quantum-motion-toggle":true,"quantum-reverse-toggle":false,"quantum-speed-slider":"1","quantum-phase":"0","quantum-zoom":"1"}],
     ["well-modes",{"well-n1":"2","well-n2":"3","well-population":"0.5","well-motion-toggle":true,"well-reverse-toggle":false,"well-speed-slider":"1","well-phase":"0.15"}],
     ["rabi",{"rabi-detuning":"0.45","rabi-span":"4","rabi-motion-toggle":true,"rabi-reverse-toggle":false,"rabi-speed-slider":"1","rabi-phase":"0.12"}],
     ["runway",{}],

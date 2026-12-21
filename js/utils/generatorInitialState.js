@@ -109,6 +109,8 @@
       phase.value = scope.quantumModel.normalizePhase(query.get('quantumPhase') || 0);
       speed.value = scope.quantumModel.normalizeSpeed(query.has('quantumSpeed') ? query.get('quantumSpeed') : 1);
       reverse.checked = query.get('quantumReverse') === 'true';
+      const zoom = root.querySelector('#quantum-zoom');
+      if (zoom) zoom.value = scope.quantumModel.normalizeZoom(query.has('quantumZoom') ? query.get('quantumZoom') : 1);
     }
     // Validate the complete shared snapshot before using its startup theme.
     if (scope.BarShareState && root.querySelector('#color-mode-select') && scope.location.hash.startsWith('#bar=')) {

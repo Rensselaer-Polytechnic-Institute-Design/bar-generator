@@ -167,3 +167,44 @@ test('scrolling coordinate display is the same normalized state with exact short
   for(let i=0;i<2048;i++) norm+=model.sampleDisplay(i/2048,.371).density/2048;
   expect(norm).toBeCloseTo(1,12);
 });
+
+test('ZOOM spans the whole ring at 1x and a readable quarter ring at its 4x limit', () => {
+  expect(model.ZOOM_MIN).toBe(1);
+  expect(model.ZOOM_MAX).toBe(4);
+  expect(model.normalizeZoom(undefined)).toBe(1);
+  expect(model.normalizeZoom('abc')).toBe(1);
+  expect(model.normalizeZoom(0.5)).toBe(1);
+  expect(model.normalizeZoom(99)).toBe(4);
+  // 1x is the full 360 degrees and matches the earlier artwork exactly.
+  for (const fraction of [0, 0.25, 0.5, 1]) expect(model.viewPosition(fraction, 1)).toBe(fraction);
+  const options = { barStartX: 3, barY: 9, exactBarWidth: 250, barHeight: 18, quantumPhase: 0.371 };
+  const full = createWaveQuantumPatternGeometry(options);
+  expect(createWaveQuantumPatternGeometry({ ...options, quantumZoom: 1 })).toEqual(full);
+  expect(full.paths[0][0].y).toBeCloseTo(full.paths[0][400].y, 12); // periodic ends, same ring point
+  for (const zoom of [1, 2.5, 4]) {
+    const geometry = createWaveQuantumPatternGeometry({ ...options, quantumZoom: zoom });
+    const span = model.viewPosition(1, zoom) - model.viewPosition(0, zoom);
+    expect(span).toBeCloseTo(1 / zoom, 12);
+    // The window stays centred on the same ring point.
+    expect(model.viewPosition(0.5, zoom)).toBe(0.5);
+    for (const polygon of geometry.polygons) {
+      expect(Math.min(...polygon.map(p => p.x))).toBe(3);
+      expect(Math.max(...polygon.map(p => p.x))).toBe(253);
+      expect(Math.min(...polygon.map(p => p.y))).toBeGreaterThanOrEqual(9 - 1e-12);
+      expect(Math.max(...polygon.map(p => p.y))).toBeLessThanOrEqual(27 + 1e-12);
+    }
+    const left = model.sampleDisplay(model.viewPosition(0, zoom), options.quantumPhase);
+    expect(geometry.paths[0][0].y).toBeCloseTo(18 - left.re / Math.sqrt(3) * (18 - geometry.thickness) / 2, 12);
+  }
+  // At the limit, a quarter ring still holds more than one and a half wavelengths of the |n| = 7 mode.
+  expect(Math.max(...model.MODES.map(Math.abs)) / model.ZOOM_MAX).toBeGreaterThan(1.5);
+  // Zoom changes the drawn span, not model time: the same phase recurs after one cycle.
+  expect(createWaveQuantumPatternGeometry({ ...options, quantumZoom: 4, quantumPhase: 0.2 }).paths)
+    .toEqual(createWaveQuantumPatternGeometry({ ...options, quantumZoom: 4, quantumPhase: 1.2 }).paths);
+  // SVG export uses the same zoomed geometry.
+  const zoomed = { ...options, quantumZoom: 4 };
+  const svg = createBarPatternSVG({ currentShader: 22, ...zoomed, fgColor: '#000', values: zoomed });
+  const first = createWaveQuantumPatternGeometry(zoomed).polygons[0];
+  expect(svg).toContain(`points="${first.map(point => `${point.x},${point.y}`).join(' ')}"`);
+  expect(svg).not.toBe(createBarPatternSVG({ currentShader: 22, ...options, fgColor: '#000', values: options }));
+});

@@ -1,3 +1,14 @@
+## December 21 Ring Wavefunction zoom
+
+Ring Wavefunction has a ZOOM slider under PARAMETERS. It narrows how much of
+the ring spans the bar, from the full 360° at 1× (the default and the earlier
+artwork) to a quarter ring, 90°, at 4×. The upper limit keeps more than one and
+a half wavelengths of the shortest mode in view; closer views flattened into
+gentle arcs in rendered checks. Preview, header, SVG/PNG and GIF share the zoom.
+The query field is `quantumZoom` and earlier share codes open at 1×. See the
+[model notes](quantum_model.md) and [rendered examples](review-images/ring-zoom/).
+User acceptance and physical-device checks remain pending.
+
 ## December 17 public catalog and mobile panels
 
 The editor now offers 18 styles. Data Graph, Neural Network, Rabi, Truss

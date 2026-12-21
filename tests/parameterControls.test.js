@@ -33,7 +33,7 @@ function fixture(random = 0) {
     if (!style) return;
     const content = html.slice(match.index, starts[i + 1]?.index || html.length);
     const members = Object.values(fields).filter(field => content.includes(`id="${field.id}"`) &&
-      (field.dataset.urlParameter || ['quantum-phase', 'quantum-speed-slider', 'quantum-reverse-toggle'].includes(field.id)));
+      (field.dataset.urlParameter || ['quantum-phase', 'quantum-speed-slider', 'quantum-reverse-toggle', 'quantum-zoom'].includes(field.id)));
     groups[style] = { dataset: { parameterActions: style }, querySelectorAll: () => members,
       querySelector: () => null };
   });

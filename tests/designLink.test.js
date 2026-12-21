@@ -71,3 +71,15 @@ test.each([[1, null], [2, -1], [2, 0.5], [4, 1.1], [8, '0'], [16, null], [32, 'e
     const bytes = Buffer.concat([Buffer.from([3, 0, mask]), Buffer.from(JSON.stringify([value]))]);
     expect(() => decode('2.' + bytes.toString('base64url'))).toThrow(/malformed/);
   });
+
+test('Ring Wavefunction ZOOM is appended to its compact fields, so earlier codes keep the full-ring view', () => {
+  const zoomManifest = { ...manifest, 'quantum-zoom': { type: 'range', min: 1, max: 4, step: 0.1 },
+    'quantum-phase': { type: 'range', min: 0, max: 1, step: 0 } };
+  const ring = fields => decodeState('#bar=' + designCode(snapshot('wave-quantum', fields)), zoomManifest).controls;
+  // A default code is unchanged by the new trailing field.
+  const before = designCode(snapshot('wave-quantum', { 'quantum-zoom': '1' }));
+  expect(designCode(snapshot('wave-quantum'))).toBe(before);
+  expect(decodeState('#bar=' + before, zoomManifest).controls['quantum-zoom']).toBe('1');
+  expect(ring({ 'quantum-zoom': '2.5' })['quantum-zoom']).toBe('2.5');
+  expect(() => decodeState('#bar=' + designCode(snapshot('wave-quantum', { 'quantum-zoom': '9' })), zoomManifest)).toThrow(/out-of-range/);
+});

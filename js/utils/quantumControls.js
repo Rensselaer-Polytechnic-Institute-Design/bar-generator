@@ -8,7 +8,10 @@
   let phaseEditor = null;
   const el = id => document.getElementById(id);
   function values() {
-    return { quantumPhase: root.quantumModel.normalizePhase(el('quantum-phase')?.value || 0) };
+    return {
+      quantumPhase: root.quantumModel.normalizePhase(el('quantum-phase')?.value || 0),
+      quantumZoom: root.quantumModel.normalizeZoom(el('quantum-zoom')?.value ?? 1)
+    };
   }
   function restoreSettingPhase() {
     settingPhase = values().quantumPhase;
@@ -27,11 +30,24 @@
     el('quantum-phase').setAttribute('aria-valuetext', `${percentage} percent of recurrence`);
     root.ParameterControls?.refreshStyle('wave-quantum');
   }
+  function zoomLabel(zoom) {
+    return `${Number(zoom.toFixed(1))}×`;
+  }
+  function updateZoomLabel() {
+    const slider = el('quantum-zoom');
+    if (!slider) return;
+    const zoom = values().quantumZoom;
+    const degrees = Math.round(360 / zoom);
+    el('quantum-zoom-display').textContent = zoomLabel(zoom);
+    el('quantum-zoom-hint').textContent = zoom === 1 ? 'The bar shows the whole ring, all 360°.' : `The bar shows ${degrees}° of the 360° ring.`;
+    slider.setAttribute('aria-valuetext', `${zoomLabel(zoom)}, ${degrees} degrees of the ring visible`);
+  }
   function sync() {
     if (!initialized) return;
     el('quantum-group').style.display = el('style-select').value === 'wave-quantum' ? 'block' : 'none';
     root.MotionSpeed.sync('wave-quantum', el('quantum-speed-slider'), el('quantum-speed-display'));
     updatePhaseLabel();
+    updateZoomLabel();
   }
   function pause() {
     el('quantum-motion-toggle').checked = false;
@@ -50,6 +66,7 @@
     el('quantum-phase').value = root.quantumModel.normalizePhase(query.get('quantumPhase') || 0);
     el('quantum-speed-slider').value = root.quantumModel.normalizeSpeed(query.has('quantumSpeed') ? query.get('quantumSpeed') : 1);
     el('quantum-reverse-toggle').checked = query.get('quantumReverse') === 'true';
+    if (el('quantum-zoom')) el('quantum-zoom').value = root.quantumModel.normalizeZoom(query.has('quantumZoom') ? query.get('quantumZoom') : 1);
     // Obsolete quantumView query/share fields are ignored; every snapshot uses projections.
     const commit = () => { root.updateUrlParameters(); root.requestUpdate(); };
     select(); // Default motion, with reduced-motion and shared-state overrides below.
@@ -90,6 +107,19 @@
       commit: seek, ariaLabel: 'Set Ring Wavefunction phase percent'
     };
     root.registerSliderValueEditor(phaseEditor);
+    if (el('quantum-zoom')) {
+      // Zoom changes only the drawn span, never model time or LOOP.
+      el('quantum-zoom').addEventListener('input', () => { sync(); commit(); });
+      root.registerSliderValueEditor({
+        slider: el('quantum-zoom'), display: el('quantum-zoom-display'), refreshDisplay: sync,
+        getEditorValue: () => String(Number(values().quantumZoom.toFixed(1))),
+        parseValue: value => {
+          const number = root.parseSliderNumericInput(value);
+          return number === null ? null : Math.round(root.quantumModel.normalizeZoom(number) * 10) / 10;
+        },
+        commit: () => { sync(); commit(); }, ariaLabel: 'Set Ring Wavefunction zoom'
+      });
+    }
     el('style-select').addEventListener('change', () => {
       if (el('style-select').value === 'wave-quantum') select();
       else { lastTimestamp = null; sync(); }

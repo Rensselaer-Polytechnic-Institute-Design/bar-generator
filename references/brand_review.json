@@ -3,11 +3,11 @@
   "reviewedOn": "2026-12-21",
   "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "a52c3d84b2836adbbdc69b164d306a4553285cd411012999b40f4efef5861bdf",
+  "changeFingerprint": "89df997159879b02d44200838d5bd381ac8bbf24fffe6bd656c8d44572193811",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "generator/index.html changed, but only two slider label strings. No color, type, logo geometry or pattern logic change; the labels make the two-row ratio easier to read.",
+      "rationale": "Adds a ZOOM control to Ring Wavefunction so people can inspect the same analytic wavefunction at closer range. It explains the real encoding (how many degrees of the ring the bar spans) rather than decorating, in line with the participatory, technically precise identity.",
       "sources": [
         "home",
         "about-our-brand",
@@ -17,7 +17,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "Owner-worded slider labels TOP TICKS PER REPEAT and BOTTOM TICKS PER REPEAT state exactly what each count means and match the existing screen-reader labels. Plain and specific; no claims added.",
+      "rationale": "New strings: ZOOM label, '1×' style readout, hint 'The bar shows the whole ring, all 360°.' / 'The bar shows N° of the 360° ring.', aria-valuetext and an editor label. Plain, specific and evidence-based; no claims, slogans or institution naming. Documentation states the 4× limit is a readability choice, not a mathematical one.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -25,7 +25,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Only the visible text of two existing Ticker slider labels changes. Rendered checks at 1440x900 and on iPhone 13 emulation show each label on one line at the same height as REPEATS with no overflow. Controls, keyboard behavior, focus, contrast and aria labels are unchanged.",
+      "rationale": "Reuses the existing native range slider, editable value display, control-hint and PARAMETERS section pattern used by other bars, placed before MOTION like Ticker and Waveform. No new colors, fonts, tokens or classes. Rendered at 1400x900 and 390x844 in headless Chromium; keyboard arrows step 0.1× and End reaches 4×; aria-valuetext states the visible span. Reset enables when zoom differs from 1×. Reduced motion is unaffected because zoom does not animate.",
       "sources": [
         "design-principles",
         "color",
@@ -35,7 +35,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "generator/index.html changed only in visible label text. Bar geometry, preview, header and SVG/PNG/GIF exports are unchanged.",
+      "rationale": "Bar viewport, 250x18 reference domain, amplitude bound, ribbon thickness and primitive polygons are unchanged; zoom only selects which ring positions are sampled across the fixed width, centred on the same point. 1× is byte-identical to the previous geometry. Preview, header, SVG/PNG/clipboard and GIF all pass quantumZoom to one shared geometry function; tests confirm SVG and GIF polygons match the zoomed geometry and that the GIF cycle is unchanged. Zooming in lowers pattern density, which helps at small sizes (Pattern: consider viewing distance and density). No edge strips or per-frame fitting.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -55,7 +55,7 @@
     },
     "governance": {
       "status": "not-applicable",
-      "rationale": "Brand sources, policy and guard are unchanged. The label rename is recorded in bar_information_cards.md.",
+      "rationale": "Brand sources, policy, adapters and the guard are unchanged. The change is recorded in quantum_model.md, bar_science_notes.md and project_status.md.",
       "sources": []
     }
   },
@@ -73,13 +73,13 @@
       "B09",
       "B10"
     ],
-    "disposition": "The Ticker redesign relies on no interpretation open in the conflict register; it adds no edge paint and keeps the fixed geometry."
+    "disposition": "Ring Wavefunction zoom relies on no interpretation open in the conflict register; it adds no edge paint, keeps the fixed geometry and adds no color or asset."
   },
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-pattern-encoding-change",
-  "approvalRationale": "Changes how an existing generated pattern encodes its two counts, at the owner's request. No new color, asset, motif or logo geometry.",
+  "approvalRationale": "Adds a view control to an existing generated pattern at the owner's request. No new color, asset, motif or logo geometry; the default view is unchanged.",
   "approvalEvidence": "Requested by the project owner in the project thread on December 21, 2026. No formal institutional approval claimed. User acceptance is pending.",
-  "publicationScope": "Public generator Ticker geometry, control, About text, share-link migration, archived Home samples, tests and documentation.",
+  "publicationScope": "Public generator Ring Wavefunction ZOOM control, shared geometry, share-link field, tests and documentation.",
   "checks": [
     {
       "name": "brand-policy",
@@ -89,17 +89,17 @@
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "Full Jest suite run on Node 22.23.5 from origin/main 730d3e1 plus this change; no test asserts the visible label text."
+      "evidence": "Full Jest suite on Node from origin/main 7bc4fa0 plus this change, including new zoom tests for geometry bounds, centring, 1× identity, SVG and GIF parity, controls, Reset fields and compact share codes."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Headless Chromium on /generator/ticker/ at 1440x900 and iPhone 13 emulation: both labels render in full on one line, same box height as REPEATS, no horizontal overflow. Keyboard and reduced motion unchanged; not separately re-tested."
+      "evidence": "Headless Chromium on /generator/wave-quantum/ at 1400x900 and 390x844: slider, readout and hint render under PARAMETERS; zoom 1, 2, 3 and 4 visually inspected; ArrowRight and End keys work; ?quantumZoom=3 and a v1 share link restore the value; Reset returns to 1×; no console errors. Physical devices and screen readers not tested."
     },
     {
       "name": "preview-export-parity",
-      "result": "not-applicable",
-      "evidence": "Unchanged output: no bar, preview, header or export code changed; only two label strings in generator/index.html."
+      "result": "passed",
+      "evidence": "In the browser, the GIF snapshot captured quantumZoom=3 with an unchanged 4.28 s cycle and the SVG fragment differs from 1×; unit tests confirm SVG and GIF polygons equal the shared zoomed geometry. Decoded GIF files were not separately inspected."
     }
   ]
 }
