@@ -1,5 +1,22 @@
 # Bar information cards
 
+## December 21, 2026 Ring Wavefunction simplified
+
+At the owner's request, the Ring Wavefunction card drops the guitar-string
+analogy and the closing line "It pictures the math, not a real particle's path
+or measured data." New text (42 words):
+
+"Quantum physics says tiny particles also behave like waves. Picture one
+particle traveling around a ring, where only certain waves fit. This bar
+combines three of those waves. The ribbons show the combined wave from three
+angles as it shifts and loops."
+
+The removed caveat still holds and remains documented in
+[quantum_model.md](quantum_model.md): the ribbons are phase projections of one
+analytic wavefunction, not particle paths, probability density or measured data.
+"Shifts and loops" keeps the required disclosure that the view moves. The model
+and drawing are unchanged.
+
 ## December 17, 2026 Circles plain-language rewrite
 
 The owner found the Circles About text hard to follow. The card now says what
