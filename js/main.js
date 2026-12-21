@@ -944,7 +944,9 @@ function getMotionControlConfig(style) {
     };
   }
 
-  if (normalizedStyle === 'triangle-grid') {
+  // Triangle Grid is unpublished, so route normalization maps it to Solid.
+  // Its retained controls still need their elements for setup and restore.
+  if (style === 'triangle-grid' || normalizedStyle === 'triangle-grid') {
     return {
       toggle: document.getElementById('triangle-grid-motion-toggle'),
       speedSlider: document.getElementById('triangle-grid-speed-slider'),

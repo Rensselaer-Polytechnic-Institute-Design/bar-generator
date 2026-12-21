@@ -4,7 +4,7 @@ const fs = require('node:fs/promises');
 const { chromium, webkit } = require('playwright');
 const engine = process.env.RPI_BROWSER || 'chromium';
 const base = process.env.RPI_SITE_URL || 'http://127.0.0.1:8000';
-const retired = ['gradient', 'lines', 'point-connect', 'music', 'graph', 'truss', 'neural-network', 'well-modes', 'rabi'];
+const retired = ['gradient', 'lines', 'point-connect', 'music', 'graph', 'truss', 'neural-network', 'well-modes', 'rabi', 'triangle-grid'];
 (async () => {
   const browser = await ({ chromium, webkit }[engine]).launch();
   try {
@@ -52,7 +52,7 @@ const retired = ['gradient', 'lines', 'point-connect', 'music', 'graph', 'truss'
     const links = page.locator('#launcher-index a');
     await links.first().waitFor();
     const paths = await links.evaluateAll(rows => rows.map(link => link.pathname));
-    assert.equal(new Set(paths).size, 18);
+    assert.equal(new Set(paths).size, 17);
     assert.ok(paths.some(path => path.endsWith('/generator/circles-gradient/')));
     const archive = require('../js/utils/marqueeCatalog').entries;
     for (const style of retired) {

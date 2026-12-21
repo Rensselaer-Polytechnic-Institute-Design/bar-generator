@@ -1,5 +1,21 @@
 # Bar information cards
 
+## December 21, 2026 Fibonacci, Runway and Triangle Grid
+
+At the owner's request:
+
+- **Fibonacci Sequence** drops its last sentence, "This arrangement illustrates
+  the sequence, not a measurement from nature." The card now states only the
+  segment widths. The drawing still illustrates the sequence and makes no
+  claim about measurements from nature.
+- **Runway** adds "This design won the student bar design competition during
+  the brand launch." This is the owner's statement in the project thread on
+  December 21, 2026. No separate published source was checked.
+- **Triangle Grid** joins Under Construction. It leaves the editor, Home and
+  the style switcher, and old links and saved designs open Solid, like the
+  other archived styles. Its model, controls, About text and compact share
+  index stay in source so it can return.
+
 ## December 21, 2026 Ticker as a two-row ratio
 
 Research for the owner: Ticker began as a count ratio between two rows. Its

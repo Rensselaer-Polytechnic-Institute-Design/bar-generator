@@ -35,7 +35,6 @@
     ['nucleotide', 'Nucleotide'], ['numeric', 'Numeric'], ['morse', 'Morse Code'],
     ['circles-gradient', 'Halftone Gradient'],
     ['grid', 'Grid'],
-    ['triangle-grid', 'Triangle Grid'],
     ['triangles', 'Triangles'], ['fibonacci-sequence', 'Fibonacci Sequence'],
     ['union', 'Union'], ['wave-quantum', 'Ring Wavefunction'],
     ['runway', 'Runway — RPI Flying Club'], ['lunar', 'Artemis II']

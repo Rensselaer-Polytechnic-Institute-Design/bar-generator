@@ -1,3 +1,12 @@
+## December 21 Triangle Grid archived and card edits
+
+Triangle Grid moves to Under Construction at the owner's request. The public
+catalog now has 17 styles. Its routes, query strings, saved sessions and shared
+designs open Solid. Its model, controls and compact share index stay in source.
+The Fibonacci Sequence card drops its last sentence, and the Runway card notes
+the design won the student bar design competition during the brand launch.
+See [bar information cards](bar_information_cards.md).
+
 ## December 21 Ring Wavefunction zoom
 
 Ring Wavefunction has a ZOOM slider under PARAMETERS. It narrows how much of

@@ -4,10 +4,10 @@
   const AVAILABLE_STYLE_VALUES = new Set([
     'solid', 'ruler', 'ticker', 'binary', 'waveform', 'circles',
     'numeric', 'morse', 'nucleotide', 'circles-gradient', 'grid',
-    'triangle-grid', 'triangles', 'fibonacci-sequence', 'union',
+    'triangles', 'fibonacci-sequence', 'union',
     'wave-quantum', 'runway', 'lunar'
   ]);
-  const UNDER_CONSTRUCTION_STYLE_VALUES = new Set(['graph', 'truss', 'neural-network', 'well-modes', 'rabi']);
+  const UNDER_CONSTRUCTION_STYLE_VALUES = new Set(['graph', 'truss', 'neural-network', 'well-modes', 'rabi', 'triangle-grid']);
   const UNAVAILABLE_STYLE_VALUES = new Set(['music', ...UNDER_CONSTRUCTION_STYLE_VALUES]);
   const ROUTABLE_STYLE_VALUES = new Set(AVAILABLE_STYLE_VALUES);
 

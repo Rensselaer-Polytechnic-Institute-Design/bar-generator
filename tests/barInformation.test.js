@@ -66,7 +66,7 @@ test.each([false, true])('style changes preserve the native About disclosure sta
   expect(elements['#bar-information-description'].replaceChildren).toHaveBeenCalledWith(
     'Inspired by the painted markings on an airport runway, this bar brings a piece of the airfield into the ',
     { tagName: 'a', href: 'https://fly.union.rpi.edu/', textContent: 'RPI Flying Club' },
-    ' identity.'
+    ' identity. This design won the student bar design competition during the brand launch.'
   );
 });
 

@@ -36,7 +36,7 @@ test('malformed, oversized and hidden data do not produce misleading links', () 
   expect(() => designCode(snapshot('binary', { 'binary-input': '1'.repeat(7000) }))).toThrow(/too long/);
 });
 
-test.each([['neural-network', 11], ['well-modes', 17], ['rabi', 18], ['truss', 21], ['graph', 22]])(
+test.each([['neural-network', 11], ['triangle-grid', 12], ['well-modes', 17], ['rabi', 18], ['truss', 21], ['graph', 22]])(
   'unpublished %s cannot be shared or restored from either wire format', (style, index) => {
     const saved = { v: 1, ...snapshot(style, { 'color-mode-select': 'white' }) };
     expect(() => designCode(saved)).toThrow(/cannot be shared/);
