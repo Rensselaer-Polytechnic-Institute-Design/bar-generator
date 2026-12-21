@@ -944,7 +944,9 @@ function getMotionControlConfig(style) {
     };
   }
 
-  if (normalizedStyle === 'triangle-grid') {
+  // Triangle Grid is unpublished, so route normalization maps it to Solid.
+  // Its retained controls still need their elements for setup and restore.
+  if (style === 'triangle-grid' || normalizedStyle === 'triangle-grid') {
     return {
       toggle: document.getElementById('triangle-grid-motion-toggle'),
       speedSlider: document.getElementById('triangle-grid-speed-slider'),
@@ -1260,6 +1262,7 @@ function resetStyleParameters(style) {
       document.getElementById('quantum-phase').value = 0;
       document.getElementById('quantum-speed-slider').value = 1;
       document.getElementById('quantum-reverse-toggle').checked = false;
+      document.getElementById('quantum-zoom').value = 1;
       document.getElementById('quantum-phase').dispatchEvent(new Event('input', { bubbles: true }));
       break;
     case 'circles':
@@ -5551,6 +5554,7 @@ function updateUrlParameters() {
     const speed = document.getElementById('quantum-speed-slider').value;
     if (Number(speed) !== 1) params.set('quantumSpeed', speed);
     if (document.getElementById('quantum-reverse-toggle').checked) params.set('quantumReverse', 'true');
+    if (quantum.quantumZoom !== 1) params.set('quantumZoom', String(quantum.quantumZoom));
   }
 
   if (['well-modes', 'rabi'].includes(selectedStyle)) {
@@ -6995,6 +6999,7 @@ function setupShareLinks() {
       document.getElementById('quantum-phase').value = quantumModel.normalizePhase(quantumQuery.get('quantumPhase') || 0);
       document.getElementById('quantum-speed-slider').value = quantumModel.normalizeSpeed(quantumQuery.has('quantumSpeed') ? quantumQuery.get('quantumSpeed') : 1);
       document.getElementById('quantum-reverse-toggle').checked = quantumQuery.get('quantumReverse') === 'true';
+      document.getElementById('quantum-zoom').value = quantumModel.normalizeZoom(quantumQuery.has('quantumZoom') ? quantumQuery.get('quantumZoom') : 1);
       window.quantumControls.restoreSettingPhase?.();
       window.quantumControls.select();
       syncMotionToggleState();

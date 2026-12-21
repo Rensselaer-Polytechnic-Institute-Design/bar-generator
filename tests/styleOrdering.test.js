@@ -18,7 +18,8 @@ test('style dropdown pins Rensselaer Union and keeps the other styles alphabetic
     if (match[1] === 'Dynamic') {
       expect(options.map(option=>option[1])).toContain('circles-gradient');
       expect(options.map(option=>option[1])).not.toContain('gradient');
-      expect(options.map(option=>option[1])).toContain('triangle-grid');
+      // Triangle Grid is archived in Under Construction (December 21).
+      expect(options.map(option=>option[1])).not.toContain('triangle-grid');
     }
   }
   expect(new Set(seen).size).toBe(seen.length);

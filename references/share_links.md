@@ -16,9 +16,9 @@ An oversized edit removes the old code while keeping the inputs in the
 editor. Shorten them before reloading, or export an image. Existing query
 and version 1 addresses are still readable. Music stays unavailable.
 
-The editor also omits Neural Network, Well Modes, Rabi, Truss and Data
-Graph. Their version 2 indexes (11, 17, 18, 21 and 22 respectively) stay
-reserved. A valid old design for one of these styles opens Solid and
+The editor also omits Neural Network, Triangle Grid, Well Modes, Rabi, Truss
+and Data Graph. Their version 2 indexes (11, 12, 17, 18, 21 and 22
+respectively) stay reserved. A valid old design for one of these styles opens Solid and
 keeps compatible color settings. The editor cannot create new codes for
 these styles. The same recovery applies to local state and legacy links.
 

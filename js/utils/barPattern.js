@@ -1057,7 +1057,9 @@ function createWaveQuantumPatternGeometry(options = {}) {
   const phases = [0, Math.PI / 3, 2 * Math.PI / 3];
   const points = 400;
   // Sample the state once per position, then project it; avoid tripling trig work per frame.
-  const samples = Array.from({ length: points + 1 }, (_, i) => model.sampleDisplay(i / points, options.quantumPhase));
+  // ZOOM narrows the ring span drawn across the fixed bar width; 400 intervals always cover the visible span.
+  const zoom = model.normalizeZoom(options.quantumZoom);
+  const samples = Array.from({ length: points + 1 }, (_, i) => model.sampleDisplay(model.viewPosition(i / points, zoom), options.quantumPhase));
   const paths = phases.map(projection => samples.map((state, i) => {
     const value = (state.re * Math.cos(projection) - state.im * Math.sin(projection)) / model.AMPLITUDE_BOUND;
     return { x: barStartX + i / points * exactBarWidth, y: centerY - value * amplitude };
@@ -1827,7 +1829,7 @@ function createBarPatternSVG(config) {
   if (currentShader === 22) {
     const geometry = createWaveQuantumPatternGeometry({
       barStartX, barY, exactBarWidth, barHeight,
-      quantumPhase: values.quantumPhase
+      quantumPhase: values.quantumPhase, quantumZoom: values.quantumZoom
     });
     for (const polygon of geometry.polygons) {
       pattern += `\n    <polygon points="${polygon.map(point => `${point.x},${point.y}`).join(' ')}" fill="${fgColor}"/>`;

@@ -78,7 +78,7 @@
   },
   "fibonacci-sequence": {
     "title": "Fibonacci Sequence",
-    "text": "Segment widths follow Fibonacci values 34, 21, 13, 8, 5, 3, 2 and 1, separated by gaps. This arrangement illustrates the sequence, not a measurement from nature."
+    "text": "Segment widths follow Fibonacci values 34, 21, 13, 8, 5, 3, 2 and 1, separated by gaps."
   },
   "union": {
     "title": "Rensselaer Union",
@@ -99,7 +99,7 @@
   "runway": linkedDescription("Runway",
     "Inspired by the painted markings on an airport runway, this bar brings a piece of the airfield into the ",
     { label: "RPI Flying Club", href: "https://fly.union.rpi.edu/" },
-    " identity."
+    " identity. This design won the student bar design competition during the brand launch."
   ),
   "lunar": linkedDescription("Artemis II",
     "This bar celebrates Artemis II’s splashdown on April 10, 2026, at 8:07 p.m. EDT. RPI alumni helped guide Orion around the Moon and back. ",

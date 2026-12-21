@@ -1,3 +1,23 @@
+## December 21 Triangle Grid archived and card edits
+
+Triangle Grid moves to Under Construction at the owner's request. The public
+catalog now has 17 styles. Its routes, query strings, saved sessions and shared
+designs open Solid. Its model, controls and compact share index stay in source.
+The Fibonacci Sequence card drops its last sentence, and the Runway card notes
+the design won the student bar design competition during the brand launch.
+See [bar information cards](bar_information_cards.md).
+
+## December 21 Ring Wavefunction zoom
+
+Ring Wavefunction has a ZOOM slider under PARAMETERS. It narrows how much of
+the ring spans the bar, from the full 360° at 1× (the default and the earlier
+artwork) to a quarter ring, 90°, at 4×. The upper limit keeps more than one and
+a half wavelengths of the shortest mode in view; closer views flattened into
+gentle arcs in rendered checks. Preview, header, SVG/PNG and GIF share the zoom.
+The query field is `quantumZoom` and earlier share codes open at 1×. See the
+[model notes](quantum_model.md) and [rendered examples](review-images/ring-zoom/).
+User acceptance and physical-device checks remain pending.
+
 ## December 17 public catalog and mobile panels
 
 The editor now offers 18 styles. Data Graph, Neural Network, Rabi, Truss

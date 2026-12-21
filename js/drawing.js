@@ -1101,7 +1101,7 @@ function createCapturedGifRenderer(snapshot, framePlan) {
     } else if (snapshot.currentShader === 22) {
       const pattern = createWaveQuantumPatternGeometry({
         barStartX: 0, barY: geometry.barY, exactBarWidth: geometry.width, barHeight: geometry.barHeight,
-        quantumPhase: framePlan.getQuantumPhase(progress)
+        quantumPhase: framePlan.getQuantumPhase(progress), quantumZoom: values.quantumZoom
       });
       for (const polygon of pattern.polygons) {
         ctx.beginPath(); ctx.moveTo(polygon[0].x, polygon[0].y);

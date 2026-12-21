@@ -79,15 +79,16 @@ test('GIF freezes the current phase, model speed, direction, theme, size and com
   expect(r.state.values.quantumPhase).toBe(0.9); // Export never seeks or pauses live controls.
 });
 
-test.each(['bar', 'logo'])('GIF draws the same three fixed model polygons at the captured %s viewport', composition => {
+test.each([['bar', 1], ['logo', 1], ['bar', 3.5]])('GIF draws the same three fixed model polygons at the captured %s viewport, zoom %s', (composition, zoom) => {
   const { r, calls, canvas } = setup();
   r.state.composition = composition;
+  r.state.values.quantumZoom = zoom;
   const snapshot = r.captureLogoExportSnapshot({ format: 'gif' });
   const plan = loops.getLoopingGifFramePlan(snapshot.family, snapshot.values);
   const renderer = r.createCapturedGifRenderer(snapshot, plan);
   for (const progress of [0, 0.037, 0.5, 0.999, 1]) {
     calls.length = 0; renderer.renderFrame(0, progress);
-    const expected = createWaveQuantumPatternGeometry({ barStartX: 0, barY: 132.4885, exactBarWidth: 250, barHeight: 18, quantumPhase: plan.getQuantumPhase(progress) });
+    const expected = createWaveQuantumPatternGeometry({ barStartX: 0, barY: 132.4885, exactBarWidth: 250, barHeight: 18, quantumPhase: plan.getQuantumPhase(progress), quantumZoom: zoom });
     const points = calls.filter(([name]) => ['moveTo', 'lineTo'].includes(name)).map(([, x, y]) => ({ x, y }));
     expect(points).toEqual(expected.polygons.flat());
     expect(calls.filter(([name]) => name === 'closePath')).toHaveLength(3);
