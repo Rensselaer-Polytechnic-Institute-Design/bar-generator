@@ -929,7 +929,8 @@ function captureLogoExportSnapshot(options = {}) {
   if (nucleotideBlocker) throw new Error(nucleotideBlocker);
   const scheme = colors[currentColorMode] || colors.black;
   const foreground = scheme?.fg || '#000000';
-  const background = window.logoExportUI.includeBackground?.() ? scheme?.bg || '#ffffff' : null;
+  // Print fills the paper so light ink never lands on unprinted white stock.
+  const background = options.format === 'print' || window.logoExportUI.includeBackground?.() ? scheme?.bg || '#ffffff' : null;
   if (options.format === 'jpg' && !background) throw new Error('Include the theme background to export JPG.');
   // Still files and clipboard images retain their resting phase. Ring GIFs
   // capture the exact live phase without changing playback or saved settings.

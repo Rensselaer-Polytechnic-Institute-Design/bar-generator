@@ -15,7 +15,7 @@
   <link rel="preload" href="assets/fonts/RPIGeist-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/RPIGeist-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/RPIGeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="css/style.css?v=20261217-artemis-arrows" rel="stylesheet" type="text/css" />
+  <link href="css/style.css?v=20261221-print" rel="stylesheet" type="text/css" />
   <link href="css/editor-accessibility.css?v=20261217-artemis-arrows" rel="stylesheet" type="text/css">
   <link href="css/studio.css?v=20261217-sheet-motion" rel="stylesheet">
   <script src="js/utils/editorAccessibility.js?v=20261110-larger-controls-release"></script>
@@ -234,6 +234,18 @@
               <button id="save-all" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span class="option-label">Download all (ZIP)</span>
               </button>
+              <div id="print-actions" class="export_print" role="group" aria-labelledby="print-label" hidden>
+                <label id="print-label" class="export_size-label" for="print-paper">Print</label>
+                <div class="export_pair">
+                  <select id="print-paper" class="export_print-paper" aria-describedby="print-note">
+                    <option value="card">Card sticker</option>
+                    <option value="square">Square sticker</option>
+                    <option value="postcard">Postcard</option>
+                  </select>
+                  <button id="print-design" class="save-option" type="button"><svg class="export_action-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span class="option-label">Print</span></button>
+                </div>
+                <p id="print-note" class="export_note"></p>
+              </div>
             </div>
             <p id="export-input-note" class="export_host-note" role="status" hidden></p>
             <div id="export-progress" class="export_progress" hidden>
@@ -1207,7 +1219,8 @@
   <script src="js/utils/exportOptions.js?v=20261217-editor-dock"></script>
   <script src="js/utils/transparentGif.js?v=20261208-shared-export-size"></script>
   <script src="js/utils/embedSupport.js?v=20261103-save-removal"></script>
-  <script src="js/utils/exportUi.js?v=20261217-share-editor"></script>
+  <script src="js/utils/eventMode.js?v=20261221-event"></script>
+  <script src="js/utils/exportUi.js?v=20261221-print"></script>
   <script src="js/utils/barInformation.js?v=20261221-ticker-text"></script>
   <script>BarInformation.sync();</script>
   <script src="js/utils/animationPalette.js?v=20261103-save-removal"></script>
@@ -1218,7 +1231,8 @@
   <script src="js/utils/mobileStudio.js?v=20261217-sheet-motion"></script>
   <script src="js/main.js?v=20261221-ticker-ratio"></script>
   <script src="js/utils/logoClipboard.js?v=20261209-current-bar-swatches"></script>
-  <script src="js/drawing.js?v=20261221-ticker-ratio"></script>
+  <script src="js/drawing.js?v=20261221-print"></script>
+  <script src="js/utils/logoPrint.js?v=20261221-print"></script>
   <script>
     window.addEventListener('load', () => {
       if (window.__RPI_LAUNCHER_SAMPLING__) {

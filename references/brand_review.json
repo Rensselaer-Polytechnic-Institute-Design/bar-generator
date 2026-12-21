@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-21",
-  "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
+  "reviewer": "Anthropic model (claude-opus-5-6) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "6933a91bda21d4b522e113d839d8e453af4e5b1482a1b03e480be2a2affead98",
+  "changeFingerprint": "7587e34e001858e7d3385fdde71bea40bca0b9cef4868e77d0452a4b546bfaa3",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "Adds a ZOOM control to Ring Wavefunction so people can inspect the same analytic wavefunction at closer range. It explains the real encoding (how many degrees of the ring the bar spans) rather than decorating, in line with the participatory, technically precise identity. The same PR archives Triangle Grid to Under Construction and edits two About cards at the owner's request; the archive follows the existing hidden-style mechanism.",
+      "rationale": "Adds printing so visitors at admissions events can leave with a design they made, in line with the participatory identity. Sizes and limits cite Canon's specifications.",
       "sources": [
         "home",
         "about-our-brand",
@@ -17,7 +17,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "New strings: ZOOM label, '1×' style readout, hint 'The bar shows the whole ring, all 360°.' / 'The bar shows N° of the 360° ring.', aria-valuetext and an editor label. Plain, specific and evidence-based; no claims, slogans or institution naming. Documentation states the 4× limit is a readability choice, not a mathematical one. Fibonacci Sequence drops its last caveat sentence; Runway adds the owner-supplied sentence 'This design won the student bar design competition during the brand launch.' That claim is recorded as the owner's statement in bar_information_cards.md; no separate published source was checked.",
+      "rationale": "New strings: Print, Card sticker, Square sticker, Postcard, the sheet size, '[Color] fills the paper', 'Print dialog opened.' and 'Match the paper size in the print dialog.' Plain and specific; the status does not claim a sheet was printed. Event mode adds 'Event mode', 'Exit', and a plain recovery message on /event/.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -25,7 +25,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Reuses the existing native range slider, editable value display, control-hint and PARAMETERS section pattern used by other bars, placed before MOTION like Ticker and Waveform. No new colors, fonts, tokens or classes. Rendered at 1400x900 and 390x844 in headless Chromium; keyboard arrows step 0.1× and End reaches 4×; aria-valuetext states the visible span. Reset enables when zoom differs from 1×. Reduced motion is unaffected because zoom does not animate. Triangle Grid is removed from the style picker, Home and switcher; its routes and links recover to Solid, verified in headless Chromium (retiredStylesSmoke passed with triangle-grid added, 17 Home rows, no console errors).",
+      "rationale": "Adds a labelled native select and one button after the download actions, using existing tokens, fonts and button styles. Rendered at 1440x900 and 390x844 in Chromium. Tab, arrow and Space operate it. Disabled during other exports; shown only in event mode and never when embedded. The event label is black on white with a 44px Exit target, and moves above the dock on compact screens.",
       "sources": [
         "design-principles",
         "color",
@@ -35,7 +35,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "Bar viewport, 250x18 reference domain, amplitude bound, ribbon thickness and primitive polygons are unchanged; zoom only selects which ring positions are sampled across the fixed width, centred on the same point. 1× is byte-identical to the previous geometry. Preview, header, SVG/PNG/clipboard and GIF all pass quantumZoom to one shared geometry function; tests confirm SVG and GIF polygons match the zoomed geometry and that the GIF cycle is unchanged. Zooming in lowers pattern density, which helps at small sizes (Pattern: consider viewing distance and density). No edge strips or per-frame fitting. Triangle Grid geometry and exports are unchanged in source but unreachable from the public editor; getMotionControlConfig keeps its retained controls wired so startup does not fail.",
+      "rationale": "Print reuses the SVG capture with official vectors, one uniform scale and unchanged pattern coordinates. Tests hold clear space at or above 0.25 in and logo width above 0.75 in on every sheet; the 8-label sheet is excluded because it cannot meet both. The documented color pair always fills the paper. Detailed patterns still need physical review at sticker size.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -55,7 +55,7 @@
     },
     "governance": {
       "status": "not-applicable",
-      "rationale": "Brand sources, policy, adapters and the guard are unchanged. The change is recorded in quantum_model.md, bar_science_notes.md and project_status.md.",
+      "rationale": "Brand sources, policy, adapters and the guard are unchanged. The change is recorded in print_exports.md and project_status.md.",
       "sources": []
     }
   },
@@ -76,10 +76,10 @@
     "disposition": "No change relies on an interpretation open in the conflict register; nothing adds edge paint, color or assets."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-pattern-encoding-change",
-  "approvalRationale": "Adds a view control to an existing generated pattern, archives one style and edits two About texts, all at the owner's request. No new color, asset, motif or logo geometry; the Ring Wavefunction default view is unchanged.",
-  "approvalEvidence": "Requested by the project owner in the project thread on December 21, 2026. No formal institutional approval claimed. User acceptance is pending.",
-  "publicationScope": "Public generator Ring Wavefunction ZOOM control, Triangle Grid archive, Fibonacci and Runway About text, tests and documentation.",
+  "approvalStatus": "not-required-for-export-option",
+  "approvalRationale": "Adds an output option for existing artwork at the owner's request. No new color, asset, motif or logo geometry.",
+  "approvalEvidence": "Requested by the project owner in the project thread on December 21, 2026. The owner reported that printing looks good and approved the event mode structure. Acceptance of event mode is pending. No formal institutional approval claimed.",
+  "publicationScope": "Public generator event mode, its Print group, tests and documentation.",
   "checks": [
     {
       "name": "brand-policy",
@@ -89,17 +89,17 @@
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "Full Jest suite on Node 22.23.5 from origin/main 7bc4fa0 plus this change: 1,362 tests pass, including new zoom tests and updated archive expectations."
+      "evidence": "Full Jest suite on Node 22.23.5 from origin/main d2d8439 plus this change: 1,371 tests pass, including print and event mode tests."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Headless Chromium on /generator/wave-quantum/ at 1400x900 and 390x844: slider, readout and hint render under PARAMETERS; zoom 1, 2, 3 and 4 visually inspected; ArrowRight and End keys work; ?quantumZoom=3 and a v1 share link restore the value; Reset returns to 1×; no console errors. Physical devices and screen readers not tested. Triangle Grid archive: retiredStylesSmoke passed on Chromium; /generator/triangle-grid/ and ?style=triangle-grid open Solid; Fibonacci and Runway cards show the new text."
+      "evidence": "Chromium: Print absent on the normal site and in a frame; on after /event/, kept across styles, absent from a copied link in a new session, cleared by keyboard Exit. Launcher and editor inspected at 1440x900, 390x844 and 844x390. exportMenuHierarchySmoke passed at six viewports. Safari, Firefox and screen readers not tested."
     },
     {
       "name": "preview-export-parity",
       "result": "passed",
-      "evidence": "In the browser, the GIF snapshot captured quantumZoom=3 with an unchanged 4.28 s cycle and the SVG fragment differs from 1×; unit tests confirm SVG and GIF polygons equal the shared zoomed geometry. Decoded GIF files were not separately inspected."
+      "evidence": "The real Print button produced one-page PDFs for all three sheets through Chromium's Save as PDF, visually inspected. Tests confirm print artwork equals SVG artwork for every family. The owner reported that printing looks good."
     }
   ]
 }

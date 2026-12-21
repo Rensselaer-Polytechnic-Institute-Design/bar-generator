@@ -7,8 +7,8 @@
     const button = byId(downloadIds[format]);
     return button && !button.hidden && !button.disabled;
   });
-  const downloadLabel = format => format === 'all' ? 'ZIP' : format.toUpperCase();
-  const controls = () => [...Object.values(downloadIds), 'save-all', 'export-size-select', 'export-size-large', 'export-size-medium', 'export-size-standard', 'copy-svg', 'copy-png', 'design-copy', 'design-share', 'export-composition-logo', 'export-composition-bar', 'export-background-transparent', 'export-include-background'].map(byId).filter(Boolean);
+  const downloadLabel = format => format === 'all' ? 'ZIP' : format === 'print' ? 'print' : format.toUpperCase();
+  const controls = () => [...Object.values(downloadIds), 'save-all', 'export-size-select', 'export-size-large', 'export-size-medium', 'export-size-standard', 'copy-svg', 'copy-png', 'print-paper', 'print-design', 'design-copy', 'design-share', 'export-composition-logo', 'export-composition-bar', 'export-background-transparent', 'export-include-background'].map(byId).filter(Boolean);
   const text = (id, value) => { const element = byId(id); if (element) element.textContent = value; };
   function size() { const value = byId('export-size-select')?.value; return value === 'standard' || value === 'medium' ? value : 'large'; }
   function includeBackground() { return Boolean(byId('export-include-background')?.checked); }
@@ -144,6 +144,7 @@
       if (restoreFocus) trigger?.focus({ preventScroll: true });
     }
     root.logoClipboard?.sync(credits);
+    root.logoPrint?.sync(credits);
     root.barShareController?.syncSharing?.(credits);
     for (const id of [...Object.values(downloadIds), 'save-all']) {
       const button = byId(id);
@@ -206,7 +207,7 @@
     if (active !== job) return;
     const family = root.BarInformation?.descriptions?.[snapshot.family]?.title || snapshot.family;
     job.sourceLabel = `${family ? `${family} ` : ''}${downloadLabel(job.format)}`;
-    job.dimensions = job.format === 'svg' ? 'Scalable vector' : pixelSize(snapshot.dimensions);
+    job.dimensions = job.paper ? job.paper : job.format === 'svg' ? 'Scalable vector' : pixelSize(snapshot.dimensions);
     job.compositionLabel = snapshot.composition && root.logoExportOptions?.compositionLabel(snapshot.composition);
     text('export-detail', `${job.compositionLabel ? `${job.compositionLabel} · ` : ''}${job.dimensions} · ${snapshot.background ? 'preview background' : 'transparent background'}${snapshot.gifPolicy?.note ? ` · ${snapshot.gifPolicy.note}` : ''}`);
   }
@@ -251,7 +252,7 @@
     text('export-message', value);
     byId('export-cancel').hidden = true;
     byId('export-meter').removeAttribute('aria-valuetext');
-    const complete = ['started', 'requested', 'copied'].includes(outcome);
+    const complete = ['started', 'requested', 'copied', 'printed'].includes(outcome);
     meter(complete ? 1 : 0);
     if (!complete) {
       if (byId('export-track')) byId('export-track').hidden = true;
@@ -259,7 +260,7 @@
       text('export-detail', outcome === 'cancelled' ? 'No file was downloaded.' : 'Choose an action above to try again.');
     } else {
       text('export-percent', outcome === 'copied' ? 'Copied' : 'Ready');
-      const guidance = outcome === 'copied' ? 'Ready to paste.' : 'Check your browser’s downloads.';
+      const guidance = outcome === 'copied' ? 'Ready to paste.' : outcome === 'printed' ? 'Match the paper size in the print dialog.' : 'Check your browser’s downloads.';
       text('export-detail', `${job.fileDetail || job.dimensions || job.format.toUpperCase()} · ${guidance}`);
     }
     if (outcome === 'cancelled') {

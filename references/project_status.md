@@ -1,3 +1,13 @@
+## December 21 Print in event mode
+
+Export has a Print group with Card sticker, Square sticker and Postcard sizes
+for the Canon SELPHY CP1500. It sends the SVG capture to the browser's print
+dialog, one design per sheet, with the color pair's background filling the
+paper. Print shows only in event mode, which staff turn on for one browser tab at
+`/event/`. The normal site and the Brand Hub never show it. The owner accepted
+Print; event mode awaits their test. Safari, Firefox and phones are untested.
+See [printing](print_exports.md).
+
 ## December 21 Triangle Grid archived and card edits
 
 Triangle Grid moves to Under Construction at the owner's request. The public
