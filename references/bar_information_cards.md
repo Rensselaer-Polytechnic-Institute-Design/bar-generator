@@ -16,6 +16,10 @@ as 2 against 3. New About text, worded by the owner:
 Like a polyrhythm, both rows have a number of repeating units, but are
 displayed at scale together."
 
+Later the same day, the owner renamed the visible slider labels to **Top Ticks
+per Repeat** and **Bottom Ticks per Repeat** (shown in capitals in the control
+panel). URL fields and element IDs are unchanged.
+
 ## December 21, 2026 Ring Wavefunction simplified
 
 At the owner's request, the Ring Wavefunction card drops the guitar-string
