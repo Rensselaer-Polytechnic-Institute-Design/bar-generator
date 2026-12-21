@@ -72,18 +72,18 @@ test('legacy motion rates migrate narrowly before strict share validation', () =
   } finally { global.loopingGifUtils = previous; }
 });
 
-test('Ticker validates width against the restored count ratio rather than the previous page maximum', () => {
+test('Ticker bottom tick counts restore, and legacy width values cap at five', () => {
   const previous = global.getTickerWidthRatioMax;
   global.getTickerWidthRatioMax = require('../js/utils/tickerDisplay').getTickerWidthRatioMax;
-  const manifest = { 'ticker-ratio-slider': {type:'range',min:1,max:5,step:1}, 'ticker-width-ratio-slider': {type:'range',min:1,max:3,step:1} };
+  const manifest = { 'ticker-ratio-slider': {type:'range',min:1,max:5,step:1}, 'ticker-width-ratio-slider': {type:'range',min:1,max:5,step:1} };
   try {
-    const state = {v:1,controls:{'ticker-ratio-slider':'5','ticker-width-ratio-slider':'9'}};
-    expect(decodeState(encodeState(state,manifest),manifest).controls['ticker-width-ratio-slider']).toBe('9');
-    expect(() => encodeState({...state,controls:{...state.controls,'ticker-ratio-slider':'2'}},manifest)).toThrow(/out-of-range/);
-    for (const [count, oldWidth, width] of [['1', '2', '1'], ['5', '10', '9']]) {
+    const state = {v:1,controls:{'ticker-ratio-slider':'2','ticker-width-ratio-slider':'3'}};
+    expect(decodeState(encodeState(state,manifest),manifest).controls['ticker-width-ratio-slider']).toBe('3');
+    // Older links stored a bottom width ratio up to 10 in the same field.
+    for (const [count, oldWidth, bottom] of [['1', '2', '2'], ['5', '10', '5'], ['4', '7', '5'], ['3', '4', '4']]) {
       const controls = { 'ticker-ratio-slider': count, 'ticker-width-ratio-slider': oldWidth };
       const oldLink = '#bar=' + Buffer.from(JSON.stringify({ v: 1, controls })).toString('base64url');
-      expect(decodeState(oldLink, manifest).controls).toEqual({ ...controls, 'ticker-width-ratio-slider': width });
+      expect(decodeState(oldLink, manifest).controls).toEqual({ ...controls, 'ticker-width-ratio-slider': bottom });
     }
   } finally {
     if (previous === undefined) delete global.getTickerWidthRatioMax;

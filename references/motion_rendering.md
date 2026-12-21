@@ -37,7 +37,7 @@ The new header keeps the official path data in a persistent SVG letter layer. On
 | Family | Meaning of SPEED | Minimum | Default | Maximum | Fastest visible local repeat at maximum |
 | --- | --- | --- | --- | --- | --- |
 | Ruler | Major-pattern recurrences per display second | 0.2 | 0.3 | 0.6 | Up to 10 minor divisions × 0.6 = 6 crossings/s |
-| Ticker | Bottom-row tick recurrences per display second | 0.2 | 0.4 | 0.8 | Up to 5 top ticks × 0.8 = 4 crossings/s |
+| Ticker | Repeats per display second | 0.2 | 0.4 | 0.8 | Up to 5 ticks in either row × 0.8 = 4 crossings/s |
 | Waveform | Temporal waveform cycles per display second | 0.2 | 0.3 | 1.0 | One full temporal cycle/s at each fixed position |
 
 At the default 24-frame/s GIF plan, the maximum Ruler rate moves the densest minor tick by one quarter interval per frame; Ticker stays below one sixth, and Waveform gets 24 samples per cycle. Other capture settings and encoded frame-delay rounding can affect sampling.

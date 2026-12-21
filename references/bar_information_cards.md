@@ -1,5 +1,22 @@
 # Bar information cards
 
+## December 21, 2026 Ticker as a two-row ratio
+
+Research for the owner: Ticker began as a count ratio between two rows. Its
+controls were "Count Ratio" (N:1 top to bottom ticks) and "Width Ratio" (issue
+#217, PR #236), and until November 4 it played polyrhythmic audio (bar science
+notes). PR #237 renamed the controls Top Ticks and Bottom Span, and the About
+text followed the mechanics instead of the ratio.
+
+At the owner's request, the bottom control is now **Bottom Ticks**: the number
+of evenly spaced bottom ticks per repeat, so the two rows read as a ratio such
+as 2 against 3. New About text:
+
+"Ticker compares two rows that count at different rates, like a polyrhythm: two
+beats repeating together. In each repeat, the top row has one number of evenly
+spaced ticks and the bottom row another, so 2 against 3 sets the ratio. The
+pattern does not measure time or distance."
+
 ## December 21, 2026 Ring Wavefunction simplified
 
 At the owner's request, the Ring Wavefunction card drops the guitar-string

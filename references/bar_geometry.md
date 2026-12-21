@@ -20,7 +20,9 @@ Ruler, Ticker, Waveform and Numeric now preserve their own tick/sample/cell coor
 Ruler has exactly REPEATS major intervals across the domain, each split into DIVISIONS equal intervals. Marks are centered at those coordinates and clipped naturally at the viewport. The zero-offset still and animated geometry are identical. Unsupported or zero-ink encodings still cannot silently export a mark with no bar; the UI explains the recovery action.
 
 Ticker lays out T top ticks across the fixed bar width, with T − 1 equal
-spaces between them. The first and last top ticks therefore reach the
+spaces between them. Since December 21, 2026 the bottom row divides each repeat
+into its own B evenly spaced ticks (a two-row ratio, A against B), each half of
+its own beat wide; the top-row pitch below is unchanged. The first and last top ticks therefore reach the
 viewport edges at rest. The same pitch applies through motion and looping
 GIF export. The loop travels one full repeat and moving ticks clip naturally
 at the viewport, so neither edge is guaranteed to carry ink during motion.

@@ -3,11 +3,11 @@
   "reviewedOn": "2026-12-21",
   "reviewer": "Anthropic model (claude-opus-5-5) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "1c5001970e8a2438bee364dc05b8b5946aab7924eb2a2a1cd2235eabda3d13a8",
+  "changeFingerprint": "eff93ca016ba119aeb3fbfdafa95fed78f31d56191f6b33666b6676a82254e82",
   "areas": {
     "foundations": {
       "status": "reviewed",
-      "rationale": "Keeps the Ruler's stroke hierarchy where it reads clearly and switches crowded scales to even strokes, so the scale stays precise and legible at every density.",
+      "rationale": "Restores Ticker's original idea, a ratio between two counts like a polyrhythm, so the pattern encodes a clear, explainable system rather than an arbitrary width.",
       "sources": [
         "home",
         "about-our-brand",
@@ -17,7 +17,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "No interface text changes. bar_science_notes.md and project_status.md describe the owner's switching rule in plain, specific language.",
+      "rationale": "Ticker About text, control label (BOTTOM TICKS), hint and screen-reader text explain the two-row ratio with a relatable polyrhythm comparison and keep the 'does not measure time or distance' qualification. Curious, plain and specific.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -25,7 +25,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Only the Ruler artwork changes. Controls, colors, fonts, keyboard access and reduced motion are unchanged. THICKNESS still makes marks thicker; at the switch point the thickest stroke narrows to the shared width by design.",
+      "rationale": "One existing slider is relabeled and re-ranged (1-5 bottom ticks, default 3); it uses the same native range control, typed-value editor, keyboard access and visible focus. Colors, fonts and reduced motion are unchanged. Rendered in Chromium at 1440x900.",
       "sources": [
         "design-principles",
         "color",
@@ -35,7 +35,7 @@
     },
     "bar-and-exports": {
       "status": "reviewed",
-      "rationale": "Ruler geometry changes for preview, header and all exports together because they share createRulerPatternGeometry. Spread-out scales are unchanged. Crowded scales (empty space at the thickest stroke <= that stroke) use one width, 0.65 of the thickest stroke. Heights, positions, endpoint containment within the 250 x 18 domain and primitive rectangles are unchanged in kind. Unit tests cover every divisions/units/thickness combination for the switch, one width when crowded, a hierarchy otherwise and a gap above 0.3 of the spacing.",
+      "rationale": "Ticker geometry changes for preview, header and all exports together via createTickerPatternGeometry: B evenly spaced bottom ticks per repeat, each half its beat, primitive rectangles inside the fixed 250 x 18 viewport with natural clipping. Top-row pitch, resting edges, loop period and motion speed caps (now stated for either row) are unchanged. SVG-geometry and header-sampling tests updated; archived Home ticker SVGs regenerated from the live generator.",
       "sources": [
         "logo-system",
         "the-bar",
@@ -50,12 +50,12 @@
     },
     "assets-and-approvals": {
       "status": "not-applicable",
-      "rationale": "No asset, font or license changes.",
+      "rationale": "No new asset, font or license. The three archived ticker marquee SVGs are regenerated generator output.",
       "sources": []
     },
     "governance": {
       "status": "not-applicable",
-      "rationale": "Brand sources, policy and guard are unchanged. Records the rule in bar_science_notes.md and project_status.md and refreshes this review.",
+      "rationale": "Brand sources, policy and guard are unchanged. Records the redesign in bar_science_notes.md, bar_geometry.md, motion_rendering.md, bar_information_cards.md and project_status.md, and refreshes this review.",
       "sources": []
     }
   },
@@ -73,13 +73,13 @@
       "B09",
       "B10"
     ],
-    "disposition": "The copy change does not rely on any interpretation open in the conflict register and changes no geometry, color, asset or export."
+    "disposition": "The Ticker redesign relies on no interpretation open in the conflict register; it adds no edge paint and keeps the fixed geometry."
   },
   "requiresFormalApproval": false,
-  "approvalStatus": "not-required-for-ruler-stroke-consistency",
-  "approvalRationale": "Applies the owner's rule for issue #295 to existing Ruler marks. No new color, asset, motif or logo geometry.",
-  "approvalEvidence": "Requested by the project owner in issue #295 and refined in the project thread on December 21, 2026. No formal institutional approval claimed. User acceptance is pending.",
-  "publicationScope": "Public generator Ruler geometry (preview, header, exports), its unit tests and documentation.",
+  "approvalStatus": "not-required-for-pattern-encoding-change",
+  "approvalRationale": "Changes how an existing generated pattern encodes its two counts, at the owner's request. No new color, asset, motif or logo geometry.",
+  "approvalEvidence": "Requested by the project owner in the project thread on December 21, 2026. No formal institutional approval claimed. User acceptance is pending.",
+  "publicationScope": "Public generator Ticker geometry, control, About text, share-link migration, archived Home samples, tests and documentation.",
   "checks": [
     {
       "name": "brand-policy",
@@ -89,17 +89,17 @@
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "All tests passed on Node 22.23.5 from origin/main b63a52e plus this change, including a new test over all division, unit and thickness settings."
+      "evidence": "All 1,358 tests passed on Node 22.23.5 from origin/main 94ef3e7 plus this change. New tests cover A-against-B placement in geometry and SVG for 2:3, 3:2, 4:5 and 1:5, legacy value capping, and share-link migration."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Headless Chromium 1440x900, /generator/ruler/ with 16 units, 8 divisions, white on black (the issue's settings). Thickness 3 is crowded: before, four widths 1.12-2.03 units with a 0.36-unit minimum gap; after, one 1.32-unit width with a 0.62-unit gap. Thickness 1 is spread out and keeps its original hierarchy (0.38-0.68 units). Keyboard, contrast and reduced motion unaffected."
+      "evidence": "Headless Chromium 1440x900 at 2x on /generator/ticker/ with the default (2 against 3), 3 against 2 and 4 against 5: the bar shows the two evenly spaced rows; the control reads BOTTOM TICKS with max 5; the About text matches. Keyboard and reduced motion use the unchanged slider component; not separately re-tested."
     },
     {
       "name": "preview-export-parity",
       "result": "passed",
-      "evidence": "Preview, header and SVG/PNG/GIF use the same createRulerPatternGeometry; the existing standalone SVG test confirms each rect matches the geometry at thickness 0.5, 1 and 3."
+      "evidence": "Preview, header and SVG/PNG/GIF share createTickerPatternGeometry; the SVG test checks every rendered bottom rect against the geometry. Archived Home ticker SVGs were regenerated from the live page and passed the capture script's comparison."
     }
   ]
 }

@@ -276,7 +276,7 @@ test('default descriptions reflect authored values, not the current edited value
   expect(describe(h.fields['waveform-type-slider'])).toBe('Sine');
   expect(describe(h.fields['lines-variant-slider'])).toBe('MD');
   expect(describe(h.fields['ticker-ratio-slider'])).toBe('2');
-  expect(describe(h.fields['ticker-width-ratio-slider'])).toBe('1.5');
+  expect(describe(h.fields['ticker-width-ratio-slider'])).toBe('3');
   expect(describe(h.fields['quantum-phase'])).toBe('0.0%');
   expect(describe(h.fields['waveform-reverse-toggle'])).toBe('Off');
   h.fields['ticker-ratio-slider'].value = 5;

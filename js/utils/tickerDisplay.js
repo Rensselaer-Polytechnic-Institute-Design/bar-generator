@@ -9,7 +9,7 @@ function applyTickerWidthRatioBounds(countRatioElement, widthRatioElement) {
 
   const max = resolveTickerWidthRatioMax(countRatioElement?.value);
   widthRatioElement.max = String(max);
-  widthRatioElement.disabled = max === 1;
+  widthRatioElement.disabled = false;
 
   const currentValue = parseInt(widthRatioElement.value, 10);
   if (!Number.isFinite(currentValue) || currentValue < 1) {
@@ -19,8 +19,9 @@ function applyTickerWidthRatioBounds(countRatioElement, widthRatioElement) {
   }
 }
 
-function getTickerBottomSpan(widthRatio) {
-  return (Number(widthRatio) + 1) / 2;
+// The legacy name is kept for callers; the value is now the bottom tick count.
+function getTickerBottomSpan(bottomTicks) {
+  return Number(bottomTicks);
 }
 
 function setTickerWidthRatioDisplayValue(sliderElement, displayElement) {
@@ -30,11 +31,11 @@ function setTickerWidthRatioDisplayValue(sliderElement, displayElement) {
 
   const span = getTickerBottomSpan(sliderElement.value);
   displayElement.textContent = String(span);
-  sliderElement.setAttribute?.('aria-valuetext', `${span} top ticks spanned`);
+  sliderElement.setAttribute?.('aria-valuetext', `${span} bottom ${span === 1 ? 'tick' : 'ticks'} per repeat`);
   if (displayElement.getAttribute?.('role') === 'button') {
     displayElement.tabIndex = sliderElement.disabled ? -1 : 0;
     displayElement.setAttribute('aria-disabled', String(sliderElement.disabled));
-    displayElement.setAttribute('title', sliderElement.disabled ? 'Fixed span for one top tick' : 'Click to enter a value');
+    displayElement.setAttribute('title', 'Click to enter a value');
     displayElement.classList.toggle('slider_value-text', sliderElement.disabled);
     displayElement.classList.toggle('slider_value-display', !sliderElement.disabled);
   }

@@ -3778,6 +3778,7 @@ The audit found and locally repaired preference-change edge cases: relaxing redu
 *   **Export Consistency:** Introduced shared SVG bar pattern generator (`js/utils/barPattern.js`) as single source of truth for non-solid bar exports.
 
 ## 7. Known Issues / Notes
+*   December 21, 2026: Ticker is now a two-row ratio (owner direction): Top Ticks and Bottom Ticks (1–5 each) divide every repeat evenly, like a polyrhythm. Bottom Span is retired; its URL field and control ID now hold the bottom count, and older width values cap at 5. See bar_science_notes.md.
 *   December 21, 2026: Ruler keeps its stroke hierarchy on spread-out scales, but switches every mark to one width when the gap between ticks is no wider than the thickest stroke (owner rule, issue #295). See bar_science_notes.md.
 *   December 17, 2026: Neural Network moved to Under Construction at the owner's request. It remains routable but is no longer on Home. Circles is now titled Blue Noise and Circles Gradient Halftone Gradient; routes are unchanged. See bar_information_cards.md.
 *   Official complete-vector geometry is integrated across preview, header and exports, with a 250-unit basis, 18-unit bar height and fixed 21-unit gap. See [geometry](bar_geometry.md) and [integration verification](integration_qa.md) for the measured coverage and remaining manual-review limits.

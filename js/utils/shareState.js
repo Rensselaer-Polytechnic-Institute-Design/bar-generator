@@ -182,8 +182,9 @@
         controls[id] = raw;
       } else if (spec.type === 'range' || spec.type === 'number') {
         let number = typeof raw === 'string' && raw.trim() ? Number(raw) : NaN;
-        // Older snapshots allowed a solid bottom row at these two count ratios.
-        if (hasTickerLimit && ((tickerCount === 1 && number === 2) || (tickerCount === 5 && number === 10))) {
+        // Older snapshots stored a bottom width ratio (up to 10) in this field.
+        // It now holds the bottom tick count; larger legacy values cap at the max.
+        if (hasTickerLimit && Number.isFinite(number) && number > spec.max) {
           number = spec.max;
         }
         if (!Number.isFinite(number) || number < spec.min || number > spec.max) throw new Error('This share link has an out-of-range control.');
@@ -213,7 +214,7 @@
   const designs = [
     ["solid",{}],
     ["ruler",{"ruler-repeats-slider":"10","ruler-divisions-select":"10","ruler-thickness-slider":"1"}],
-    ["ticker",{"ticker-slider":"34","ticker-ratio-slider":"2","ticker-width-ratio-slider":"2","ticker-motion-toggle":true,"ticker-reverse-toggle":false,"ticker-speed-slider":"0.4"}],
+    ["ticker",{"ticker-slider":"34","ticker-ratio-slider":"2","ticker-width-ratio-slider":"3","ticker-motion-toggle":true,"ticker-reverse-toggle":false,"ticker-speed-slider":"0.4"}],
     ["binary",{"binary-input":"RPI"}],
     ["waveform",{"waveform-type-slider":"0","waveform-snap-toggle":false,"waveform-note-slider":"24","waveform-motion-toggle":true,"waveform-reverse-toggle":false,"waveform-speed-slider":"0.3"}],
     ["circles",{"circles-density-slider":"50","circles-size-variation-slider":"0","circles-fill-select":"stroke"}],
