@@ -399,18 +399,21 @@ function createRulerPatternGeometry(options = {}) {
   // every major mark is complete and identical instead of clipped to half width.
   const divisions = rulerRepeats * rulerUnits;
   const thickness = rulerScaleModel.normalizeThickness(options.rulerThickness);
+  // Every mark shares one stroke width (issue #295); height alone shows the
+  // unit hierarchy. The 0.65 scale keeps a visible gap at the densest scale
+  // and THICKNESS 3: width stays at or below about 0.68 of the tick spacing.
   const nominalSpacing = exactBarWidth / divisions;
-  const tickWidth = Math.min(barHeight / 18, nominalSpacing * 0.35)
-    * thickness / (1 + 0.35 * thickness / divisions);
+  const widthScale = 0.65;
+  const tickWidth = Math.min(barHeight / 18, nominalSpacing * 0.35) * widthScale
+    * thickness / (1 + 0.35 * widthScale * thickness / divisions);
   const tickSpacing = (exactBarWidth - tickWidth) / divisions;
   const repeatWidth = tickSpacing * rulerUnits;
   const heights = [1, 0.7, 0.5, 0.35, 0.22];
-  const widths = [1, 0.8, 0.65, 0.55, 0.5];
   const rects = [];
   for (let index = 0; index <= divisions; index++) {
     const level = rulerScaleModel.tickLevel(index, rulerUnits);
     const height = barHeight * heights[level];
-    const width = tickWidth * widths[level];
+    const width = tickWidth;
     rects.push({
       x: barStartX + tickWidth / 2 + index * tickSpacing - width / 2,
       y: barY + barHeight - height, width, height
