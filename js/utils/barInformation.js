@@ -34,7 +34,7 @@
   },
   "ticker": {
     "title": "Ticker",
-    "text": "Ticker compares two rows that count at different rates, like a polyrhythm: two beats repeating together. In each repeat, the top row has one number of evenly spaced ticks and the bottom row another, so 2 against 3 sets the ratio. The pattern does not measure time or distance."
+    "text": "Ticker compares two rows of repeating units that count at different rates. Like a polyrhythm, both rows have a number of repeating units, but are displayed at scale together."
   },
   "binary": {
     "title": "Binary",

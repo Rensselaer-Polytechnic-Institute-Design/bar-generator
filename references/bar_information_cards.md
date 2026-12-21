@@ -10,12 +10,11 @@ text followed the mechanics instead of the ratio.
 
 At the owner's request, the bottom control is now **Bottom Ticks**: the number
 of evenly spaced bottom ticks per repeat, so the two rows read as a ratio such
-as 2 against 3. New About text:
+as 2 against 3. New About text, worded by the owner:
 
-"Ticker compares two rows that count at different rates, like a polyrhythm: two
-beats repeating together. In each repeat, the top row has one number of evenly
-spaced ticks and the bottom row another, so 2 against 3 sets the ratio. The
-pattern does not measure time or distance."
+"Ticker compares two rows of repeating units that count at different rates.
+Like a polyrhythm, both rows have a number of repeating units, but are
+displayed at scale together."
 
 ## December 21, 2026 Ring Wavefunction simplified
 
