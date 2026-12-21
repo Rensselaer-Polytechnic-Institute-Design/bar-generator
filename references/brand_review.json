@@ -44,14 +44,27 @@
       ]
     },
     "media": {
-      "status": "not-applicable",
-      "rationale": "No photography, video, seal, spirit mark, email or gallery material changes.",
-      "sources": []
+      "status": "reviewed",
+      "rationale": "The only files under assets/images are the three regenerated ticker marquee SVGs: generated primitive-rectangle bar artwork in the approved palette, not photography, video, seal, spirit mark, email or gallery material. No audio files changed; the ticker polyrhythm audio path is unchanged.",
+      "sources": [
+        "photography",
+        "video",
+        "spirit-marks",
+        "seal",
+        "email-signature",
+        "inspiration-gallery-1"
+      ]
     },
     "assets-and-approvals": {
-      "status": "not-applicable",
-      "rationale": "No new asset, font or license. The three archived ticker marquee SVGs are regenerated generator output.",
-      "sources": []
+      "status": "reviewed",
+      "rationale": "The three archived ticker marquee SVGs are regenerated output of this project's own generator (scripts/generateMarqueeAssets.js), containing only primitive rectangles in the approved palette. No new third-party asset, font or license; asset_licensing.md is unaffected.",
+      "sources": [
+        "logo-system",
+        "the-bar",
+        "typography",
+        "seal",
+        "spirit-marks"
+      ]
     },
     "governance": {
       "status": "not-applicable",
