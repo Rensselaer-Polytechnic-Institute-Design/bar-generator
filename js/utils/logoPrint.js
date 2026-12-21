@@ -67,6 +67,7 @@ svg { display: block; position: absolute; top: 0; left: 0; }
   }
 
   async function print() {
+    if (!root.eventMode?.isActive()) return null;
     const job = root.logoExportUI.begin('print');
     if (!job) return null;
     job.triggerId = 'print-design';
@@ -93,8 +94,9 @@ svg { display: block; position: absolute; top: 0; left: 0; }
   function sync(credits = false) {
     const group = document.getElementById('print-actions');
     if (!group) return;
-    // The Brand Hub frame does not allow dialogs, so print() is ignored there.
-    group.hidden = credits || Boolean(root.embedSupport?.isEmbedded());
+    // Event mode is never active in an embedded page. The Brand Hub frame does
+    // not allow dialogs, so print() would be ignored there.
+    group.hidden = credits || !root.eventMode?.isActive();
     const blocked = Boolean(root.logoExportUI?.isBusy() || root.logoExportUI?.exportBlocker?.());
     for (const id of ['print-design', 'print-paper']) document.getElementById(id).disabled = blocked;
     const background = root.themeModeUtils?.COLOR_SCHEMES?.[document.getElementById('color-mode-select')?.value]?.backgroundName;

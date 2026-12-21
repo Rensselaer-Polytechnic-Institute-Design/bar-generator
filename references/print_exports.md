@@ -28,13 +28,27 @@ space on each side, under 10 mm remains, below the 0.75 in minimum logo width.
 - The color pair's background always fills the paper, whatever Background says.
   White ink on a transparent page would disappear on white stock, and other
   inks on bare paper would not be a documented color pair.
-- Print is hidden when the generator is embedded. The Brand Hub block's sandbox
-  omits `allow-modals`, and browsers ignore `print()` without it.
+- Print appears only in event mode, described below.
 - Mission Control stays preview only.
 
 `js/utils/logoPrint.js` builds one page in a hidden frame, so the editor's own
 layout never reflows for print. The browser does not report whether a sheet was
 printed, so the status says only that the dialog opened.
+
+## Event mode
+
+The owner asked to keep Print out of the Brand Hub and the everyday public site.
+Staff open `/event/`, which turns on event mode and continues to the launcher.
+The mode is a `sessionStorage` flag, so it follows style changes in that tab and
+ends when the tab closes. An Event mode label with an Exit button shows while it
+is on. Links copied from Export are normal links and open without Print.
+
+- `js/utils/eventMode.js` owns the flag. Tools for events check
+  `eventMode.isActive()`; there is one codebase and no event branch.
+- The mode never activates in an embedded page, including an embedded `/event/`.
+  The Brand Hub block's sandbox also omits `allow-modals`, and browsers ignore
+  `print()` without it. No block change is needed.
+- The address is unlisted (`noindex`), not private. Anyone who has it can use it.
 
 ## Limits
 
@@ -48,5 +62,11 @@ square sticker.
 
 Chromium 1440 × 900: the real Print button, run through the browser's silent
 Save as PDF destination, produced one page per sheet at the expected size with
-page backgrounds switched off. Not yet tested: the SELPHY CP1500, macOS or
-Windows print dialogs, Safari, Firefox and phones.
+page backgrounds switched off. The owner tried Print and
+reported on December 21 that it looks good, without naming the sheet, paper or
+dialog settings. Event mode was added afterwards and awaits their test. Not yet
+tested by us: macOS or Windows print dialogs, Safari, Firefox and phones.
+
+Event mode in Chromium: absent on the normal site, on after `/event/`, kept
+across styles, absent from a copied link in a new session, absent when embedded,
+and cleared by Exit from the keyboard.

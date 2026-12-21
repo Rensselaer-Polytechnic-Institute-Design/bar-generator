@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-21",
   "reviewer": "Anthropic model (claude-opus-5-6) via Claude Code, self-review",
   "sourceSnapshot": "2026-11-17",
-  "changeFingerprint": "aa63581d159e94de0e5e71540862412930fde947c3814799a734de24f061096f",
+  "changeFingerprint": "7587e34e001858e7d3385fdde71bea40bca0b9cef4868e77d0452a4b546bfaa3",
   "areas": {
     "foundations": {
       "status": "reviewed",
@@ -17,7 +17,7 @@
     },
     "copy": {
       "status": "reviewed",
-      "rationale": "New strings: Print, Card sticker, Square sticker, Postcard, the sheet size, '[Color] fills the paper', 'Print dialog opened.' and 'Match the paper size in the print dialog.' Plain and specific; the status does not claim a sheet was printed.",
+      "rationale": "New strings: Print, Card sticker, Square sticker, Postcard, the sheet size, '[Color] fills the paper', 'Print dialog opened.' and 'Match the paper size in the print dialog.' Plain and specific; the status does not claim a sheet was printed. Event mode adds 'Event mode', 'Exit', and a plain recovery message on /event/.",
       "sources": [
         "naming-conventions",
         "voice-tone"
@@ -25,7 +25,7 @@
     },
     "interface": {
       "status": "reviewed",
-      "rationale": "Adds a labelled native select and one button after the download actions, using existing tokens, fonts and button styles. Rendered at 1440x900 and 390x844 in Chromium. Tab, arrow and Space operate it. Disabled during other exports; hidden when embedded.",
+      "rationale": "Adds a labelled native select and one button after the download actions, using existing tokens, fonts and button styles. Rendered at 1440x900 and 390x844 in Chromium. Tab, arrow and Space operate it. Disabled during other exports; shown only in event mode and never when embedded. The event label is black on white with a 44px Exit target, and moves above the dock on compact screens.",
       "sources": [
         "design-principles",
         "color",
@@ -78,8 +78,8 @@
   "requiresFormalApproval": false,
   "approvalStatus": "not-required-for-export-option",
   "approvalRationale": "Adds an output option for existing artwork at the owner's request. No new color, asset, motif or logo geometry.",
-  "approvalEvidence": "Requested by the project owner in the project thread on December 21, 2026. No formal institutional approval claimed. User acceptance and a physical print are pending.",
-  "publicationScope": "Public generator Export menu Print group, tests and documentation.",
+  "approvalEvidence": "Requested by the project owner in the project thread on December 21, 2026. The owner reported that printing looks good and approved the event mode structure. Acceptance of event mode is pending. No formal institutional approval claimed.",
+  "publicationScope": "Public generator event mode, its Print group, tests and documentation.",
   "checks": [
     {
       "name": "brand-policy",
@@ -89,17 +89,17 @@
     {
       "name": "unit-tests",
       "result": "passed",
-      "evidence": "Full Jest suite on Node 22.23.5 from origin/main d2d8439 plus this change, including new print tests. Three shell version tests failed on the first run; the versions were corrected and those suites passed."
+      "evidence": "Full Jest suite on Node 22.23.5 from origin/main d2d8439 plus this change: 1,371 tests pass, including print and event mode tests."
     },
     {
       "name": "rendered-ui",
       "result": "passed",
-      "evidence": "Chromium at 1440x900 and 390x844: Print group rendered and inspected; keyboard operation; hidden inside a sandboxed frame; exportMenuHierarchySmoke passed at six viewports. Safari, Firefox, physical devices and screen readers not tested."
+      "evidence": "Chromium: Print absent on the normal site and in a frame; on after /event/, kept across styles, absent from a copied link in a new session, cleared by keyboard Exit. Launcher and editor inspected at 1440x900, 390x844 and 844x390. exportMenuHierarchySmoke passed at six viewports. Safari, Firefox and screen readers not tested."
     },
     {
       "name": "preview-export-parity",
       "result": "passed",
-      "evidence": "The real Print button produced one-page PDFs for all three sheets through Chromium's Save as PDF, visually inspected. Tests confirm print artwork equals SVG artwork for every family. No physical print was made."
+      "evidence": "The real Print button produced one-page PDFs for all three sheets through Chromium's Save as PDF, visually inspected. Tests confirm print artwork equals SVG artwork for every family. The owner reported that printing looks good."
     }
   ]
 }
