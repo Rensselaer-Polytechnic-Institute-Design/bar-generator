@@ -49,7 +49,7 @@ const evidence = process.env.RPI_EVIDENCE_DIR;
         assert(await page.locator('#export-scroll').evaluate(el => el.scrollWidth <= el.clientWidth));
       };
       const linkActions = await page.locator('#design-share').isVisible() ? ['Copy link', 'Share'] : ['Copy link'];
-      assert.deepEqual(await actions(), [...linkActions, 'Download PNG', 'Copy PNG', 'Download SVG', 'Copy SVG', 'Download JPG', 'Download GIF', 'Download all (ZIP)']);
+      assert.deepEqual(await actions(), [...linkActions, 'Download PNG', 'Copy PNG', 'Download SVG', 'Copy SVG', 'Download JPG', 'Download GIF', 'Download all (ZIP)', 'Print']);
       assert.equal(await menu.getByText('Dimensions include clear space.', { exact: true }).count(), 0);
       await fit();
       const contrast = await menu.evaluate(menu => {
